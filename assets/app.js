@@ -10,7 +10,7 @@
       title: '白馬谷接駁巴士 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・轉乘查詢',
       tabPlan: '路線查詢', tabLines: '各路線時刻表', tabInfo: '票價・資訊',
       from: '上車站', to: '下車站', date: '日期', departAfter: '出發時間（之後）', allDay: '顯示全天',
-      choose: '— 請選擇車站 —', now: '現在', skiPick: '點選下方站點設為：', hubLbl: '主要站點', skiLbl2: '⛷ 滑雪場', skiFrom: '上車站', skiTo: '下車站', tagFrom: '上車', tagTo: '下車', skiGroup: '⛷ 滑雪場', skiTag: '滑雪場', direct: '直達班次', transfer: '轉乘方案', freq: '循環接駁',
+      choose: '— 請選擇車站 —', now: '現在', arrS: '到', depS: '發', skiPick: '點選下方站點設為：', hubLbl: '主要站點', skiLbl2: '⛷ 滑雪場', skiFrom: '上車站', skiTo: '下車站', tagFrom: '上車', tagTo: '下車', skiGroup: '⛷ 滑雪場', skiTag: '滑雪場', direct: '直達班次', transfer: '轉乘方案', freq: '循環接駁',
       noResult: '這一天沒有符合條件的班次。', pickBoth: '請選擇上車站與下車站。', same: '上車站與下車站相同。',
       noService: '這一天沒有行駛中的路線（運行期間約為 2026/12/12～2027/3/31）。',
       board: '上車', alight: '下車', min: '分', xferAt: '在此轉乘，等候 {m} 分',
@@ -33,7 +33,7 @@
       title: '白馬バレー シャトルバス 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・乗換検索',
       tabPlan: '乗換検索', tabLines: '路線別時刻表', tabInfo: '運賃・案内',
       from: '乗車バス停', to: '降車バス停', date: '日付', departAfter: '出発時刻（以降）', allDay: '終日表示',
-      choose: '— バス停を選択 —', now: '現在', skiPick: '下のバス停をタップして設定：', hubLbl: '主要バス停', skiLbl2: '⛷ スキー場', skiFrom: '乗車', skiTo: '降車', tagFrom: '乗車', tagTo: '降車', skiGroup: '⛷ スキー場', skiTag: 'スキー場', direct: '直通便', transfer: '乗換ルート', freq: '循環シャトル',
+      choose: '— バス停を選択 —', now: '現在', arrS: '着', depS: '発', skiPick: '下のバス停をタップして設定：', hubLbl: '主要バス停', skiLbl2: '⛷ スキー場', skiFrom: '乗車', skiTo: '降車', tagFrom: '乗車', tagTo: '降車', skiGroup: '⛷ スキー場', skiTag: 'スキー場', direct: '直通便', transfer: '乗換ルート', freq: '循環シャトル',
       noResult: 'この日は条件に合う便がありません。', pickBoth: '乗車・降車バス停を選択してください。', same: '乗車と降車のバス停が同じです。',
       noService: 'この日は運行している路線がありません（運行期間はおおむね 2026/12/12～2027/3/31）。',
       board: '乗車', alight: '降車', min: '分', xferAt: 'ここで乗換、待ち時間 {m} 分',
@@ -56,7 +56,7 @@
       title: 'Hakuba Valley Shuttle Bus', subtitle: 'Timetable 2026-27 · Journey planner',
       tabPlan: 'Journey', tabLines: 'Timetables', tabInfo: 'Fares & Info',
       from: 'From', to: 'To', date: 'Date', departAfter: 'Depart after', allDay: 'Whole day',
-      choose: '— Select a stop —', now: 'Now', skiPick: 'Tap a stop below to set it as:', hubLbl: 'Main stops', skiLbl2: '⛷ Ski resorts', skiFrom: 'From', skiTo: 'To', tagFrom: 'From', tagTo: 'To', skiGroup: '⛷ Ski resorts', skiTag: 'Ski resort', direct: 'Direct services', transfer: 'With a transfer', freq: 'Continuous shuttle',
+      choose: '— Select a stop —', now: 'Now', arrS: 'arr.', depS: 'dep.', skiPick: 'Tap a stop below to set it as:', hubLbl: 'Main stops', skiLbl2: '⛷ Ski resorts', skiFrom: 'From', skiTo: 'To', tagFrom: 'From', tagTo: 'To', skiGroup: '⛷ Ski resorts', skiTag: 'Ski resort', direct: 'Direct services', transfer: 'With a transfer', freq: 'Continuous shuttle',
       noResult: 'No matching services on this day.', pickBoth: 'Please choose both stops.', same: 'Boarding and alighting stops are the same.',
       noService: 'No lines run on this date (season is roughly 2026/12/12 – 2027/3/31).',
       board: 'Board', alight: 'Alight', min: 'min', xferAt: 'Transfer here, wait {m} min',
@@ -126,6 +126,7 @@
     return out.join(' ');
   }
   // estimated time at index i (known, else last known earlier time)
+  function arrOf(e) { return e[3] || e[1]; } // arrival time at a stop (some stops list arrival and departure)
   function estTime(st, i) {
     for (var k = i; k >= 0; k--) if (st[k][1]) return { m: toMin(st[k][1]), exact: k === i };
     return null;
@@ -152,7 +153,7 @@
     active.forEach(function (tr) {
       tripSegments(tr, from, to).forEach(function (sg) {
         var dep = estTime(tr.st, sg.i); if (!dep) return;
-        var arr = tr.st[sg.j][1] ? toMin(tr.st[sg.j][1]) : null;
+        var arr = arrOf(tr.st[sg.j]) ? toMin(arrOf(tr.st[sg.j])) : null;
         direct.push({ legs: [{ tr: tr, i: sg.i, j: sg.j }], dep: dep.m, depExact: dep.exact, arr: arr });
       });
     });
@@ -173,7 +174,7 @@
         for (var k = i + 1; k < st.length; k++) {
           if (st[k][0] === from) break;
           if (st[k][2] === 1 || !st[k][1] || st[k][0] === to) continue;
-          var tA = toMin(st[k][1]);
+          var tA = toMin(arrOf(st[k]));
           var cands = byBoardStop[st[k][0]] || [];
           var best = null;
           cands.forEach(function (c) {
@@ -184,8 +185,8 @@
             if (tB < tA + MIN_XFER) return;
             for (var j = c.k + 1; j < B.st.length; j++) {
               if (B.st[j][0] === B.st[c.k][0]) break;
-              if (B.st[j][0] === to && B.st[j][2] !== 1 && B.st[j][1]) {
-                var arr = toMin(B.st[j][1]);
+              if (B.st[j][0] === to && B.st[j][2] !== 1 && arrOf(B.st[j])) {
+                var arr = toMin(arrOf(B.st[j]));
                 if (!best || arr < best.arr || (arr === best.arr && tB > best.tB)) best = { B: B, kb: c.k, j: j, arr: arr, tB: tB };
                 break;
               }
@@ -221,7 +222,7 @@
     var a = st[leg.i], b = st[leg.j];
     var depE = estTime(st, leg.i);
     var depTxt = a[1] ? a[1] : (depE ? '<span class="approx" title="' + esc(t('approxTip')) + '">' + t('approx') + ' ' + fmtMin(depE.m) + '</span>' : '');
-    var arrTxt = b[1] ? b[1] : '<span class="approx">—</span>';
+    var arrTxt = arrOf(b) ? arrOf(b) : '<span class="approx">—</span>';
     var nstops = leg.j - leg.i;
     var subName = sub ? (L(sub)) : '';
     return '<div class="lt">' + depTxt + '</div><div class="ls">' + stopHtml(a[0]) + ' <small>' + esc(stopAlt(a[0])) + '</small></div>' +
@@ -370,11 +371,12 @@
         if (isSki(sidx)) hl = hl ? ' class="hl ski"' : ' class="ski"';
         h += '<tr' + hl + '><td class="stop">' + stopHtml(sidx, 'span') + '<small>' + esc(stopAlt(sidx)) + '</small></td>';
         cols.forEach(function (x) {
-          var v = x.c.t[ri], f = x.c.f[ri];
+          var v = x.c.t[ri], f = x.c.f[ri], av = x.c.a && x.c.a[ri];
           var fl = f === 1 ? '<span class="fl">▲</span>' : f === 2 ? '<span class="fl">●</span>' : '';
           var cls = (x.on ? '' : 'off ');
           if (v == null) h += '<td class="' + cls + 'no">—</td>';
           else if (v === '') h += '<td class="' + cls + 'dn">' + fl + '↓</td>';
+          else if (av) h += '<td class="' + cls + '"><span class="ad">' + av + ' ' + t('arrS') + '</span>' + fl + v + ' ' + t('depS') + '</td>';
           else h += '<td class="' + cls + '">' + fl + v + '</td>';
         });
         h += '</tr>';

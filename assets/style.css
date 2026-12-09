@@ -124,3 +124,4 @@ table.tt tr.hl.ski td, table.tt tr.hl.ski .stop { background: #fff7d6; }
 .chiplbl { font-size: .78rem; color: var(--muted); font-weight: 700; margin: 8px 0 5px; }
 .hubchips button { border-color: #b9c6cf; background: #f4f7f9; color: var(--ink); font-size: .9rem; }
 .hubchips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+table.tt .ad { display: block; font-size: .72rem; color: var(--muted); font-weight: 500; }

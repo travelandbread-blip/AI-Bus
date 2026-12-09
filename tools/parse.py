@@ -46,6 +46,13 @@ for h in sorted(headers, key=lambda h: (h[0], h[1])):
             t = l[4].replace('\u0336','').strip()
             if l[0] < h[0] + 30 and not TIME.match(t) and t not in '▲●': continue
             r['items'].append(((l[0]+l[2])/2, l[0], t))
+        # a cell that holds both an arrival and a departure time ("Dep./発  Arr./着")
+        r['arr'] = []
+        if any(i[2].startswith('Dep.') for i in r['items']):
+            for l in L:
+                t = l[4].replace('\u0336', '').strip()
+                if px0 <= l[0] <= px1 and TIME.match(t) and 3.2 <= (l[1]+l[3])/2 - cy < 8:
+                    r['arr'].append(((l[0]+l[2])/2, t))
     blocks.append(dict(hdr=h, cols=C, rows=rows))
 json.dump(blocks, open(sys.argv[2], 'w'), ensure_ascii=False, indent=0)
 for b in blocks:

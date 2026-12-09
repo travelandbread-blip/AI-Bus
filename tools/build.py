@@ -58,6 +58,13 @@ for bi, b in enumerate(B):
             if abs(cols[ci]['x'] - x) > 12: print('WARN far', sub, r['en'], t, file=sys.stderr)
             if (ci, ri) in grid: print('WARN dup', sub, r['en'], t, file=sys.stderr)
             grid[(ci, ri)] = '%02d:%s' % (int(m.group(1)), m.group(2))
+    arrgrid = {}
+    for ri, r in enumerate(b['rows']):
+        for x, t in r.get('arr', []):
+            m = TIME.match(t)
+            ci = min(range(len(cols)), key=lambda i: abs(cols[i]['x'] - x))
+            arrgrid[(ci, ri)] = '%02d:%s' % (int(m.group(1)), m.group(2))
+            print('ARR', sub, r['en'], cols[ci]['label'], arrgrid[(ci, ri)], 'dep', grid.get((ci, ri)), file=sys.stderr)
     def flag(ri, ci):
         c = cols[ci]; f = 0
         for x, s, fl in b['rows'][ri]['_marks']:
@@ -74,6 +81,8 @@ for bi, b in enumerate(B):
         else:
             order = sorted(timed, key=lambda ri: (grid[(ci, ri)], ri))
             st = [[sid(b['rows'][ri]['en'], b['rows'][ri]['ja']), grid[(ci, ri)], flag(ri, ci)] for ri in order]
+            for k, ri in enumerate(order):
+                if (ci, ri) in arrgrid: st[k].append(arrgrid[(ci, ri)])
             nr = len(b['rows'])
             term = nr - 1 if c['sec'] == 0 else 0
             if term not in timed and (max(timed) == nr - 2 if c['sec'] == 0 else min(timed) == 1) and flag(term, ci) == 2 and order[-1] == (nr - 2 if c['sec'] == 0 else 1):
@@ -97,7 +106,7 @@ for bi, b in enumerate(B):
         if len(timed) == 1 or any(x[1] is None for x in st):
             for ri in order if len(timed) == 1 else [term]:
                 served.setdefault(ri, '')
-        g['cols'].append(dict(n=c['label'], d=days, t=[served.get(ri) for ri in g['ro']], f=[flag(ri, ci) for ri in g['ro']], tr=len(trips) - 1))
+        g['cols'].append(dict(n=c['label'], d=days, t=[served.get(ri) for ri in g['ro']], a=([arrgrid.get((ci, ri)) for ri in g['ro']] if any((ci, ri) in arrgrid for ri in g['ro']) else None), f=[flag(ri, ci) for ri in g['ro']], tr=len(trips) - 1))
 for g in groups: g.pop('k'); g.pop('ro')
 json.dump(dict(stops=stoplist, trips=trips, groups=groups), open(sys.argv[2], 'w'), ensure_ascii=False)
 print(len(stoplist), 'stops', len(trips), 'trips')

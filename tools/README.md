@@ -8,6 +8,7 @@ python3 tools/extract.py 26-27-New-Timetable_v2.pdf /tmp/lines.json
 python3 tools/parse.py   /tmp/lines.json /tmp/blocks.json   # 依表頭座標切出每張表
 python3 tools/build.py   /tmp/blocks.json /tmp/raw.json     # 組成每一班車與站點
 python3 tools/finalize.py /tmp/raw.json assets/data.js      # 合併路線資訊與中文站名
+python3 tools/verify.py   /tmp/lines.json /tmp/raw.json      # 檢查：PDF 每個時間都在資料中、找出異常車程
 ```
 
 - `build.py` 的 `MAP` 以表頭座標對應路線（如 `T1`）；PDF 版面變動時需更新。
