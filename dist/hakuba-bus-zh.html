@@ -739,6 +739,18 @@ window.TT={"version":"2026-27 v2","skiOrder":[10,20,23,51,26,18,19,41,13,40,6,75
   $('#planForm').addEventListener('submit', function (e) { e.preventDefault(); });
   applyLang();
   showTab(curTab);
+
+  // When embedded in an iframe (e.g. a WordPress post), tell the host page our
+  // height so its embed snippet can size the frame to fit. Only a number is sent.
+  if (window.parent !== window) {
+    var lastH = 0;
+    var postH = function () {
+      var h = Math.ceil(document.body.getBoundingClientRect().height);
+      if (h !== lastH) { lastH = h; try { window.parent.postMessage({ hvHeight: h }, '*'); } catch (e) {} }
+    };
+    if (window.ResizeObserver) new ResizeObserver(postH).observe(document.body);
+    window.addEventListener('load', postH); postH();
+  }
 })();
 </script>
 </body>
