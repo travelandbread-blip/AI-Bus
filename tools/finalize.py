@@ -18,7 +18,7 @@ def S(id, zh_, en, period=None): return dict(id=id, zh=zh_, en=en, period=period
 
 routes = [
  R('V', '#2f8aa0', '前往各滑雪場（白馬谷接駁巴士）', 'Bound for all ski resorts', ['2026-12-14', '2027-03-26'],
-   ['0261-72-3155（僅日語 / Japanese only）'], 'paid',
+   ['0261-72-3155（Japanese only / 日本語のみ）'], 'paid',
    [S('V1', '八方 ↔ 爺岳', 'Happo ↔ Jigatake', ['2026-12-26', '2027-03-14']),
     S('V2', 'Cortina ↔ 白馬五龍', 'Cortina ↔ Hakuba GORYU', ['2026-12-14', '2027-03-26'])],
    fare={'zh': '大人 ¥1,000／兒童 ¥500（持白馬谷全山共通季票／全山共通纜車券者免費；車上不收現金，請線上付款或感應付款）',
@@ -30,12 +30,12 @@ routes = [
  R('N', '#a3733f', '前往白馬乘鞍溫泉滑雪場', 'Bound for Hakuba Norikura Onsen Snow Resort', ['2026-12-26', '2027-02-28'],
    ['0261-82-2821'], 'free', [S('N1', 'Echoland 發，經八方', 'From Echoland via Happo')]),
  R('T', '#3fb3d9', '前往栂池山岳度假村', 'Bound for Tsugaike Mountain Resort', ['2026-12-18', '2027-03-28'],
-   ['T1/T2: 0261-72-3280', 'T3: 050-1809-2606', '失物 Lost & Found: 050-1809-2606'], 'free',
+   ['T1/T2: 0261-72-3280', 'T3: 050-1809-2606', 'Lost & Found / 失物・忘れ物: 050-1809-2606'], 'free',
    [S('T1', '美空野發，經 Echoland・八方・落倉', 'From Misorano via Echoland・Happo・Ochikura'),
     S('T2', '八方（纜車）發，經和田野・八方・落倉', 'From Happo (Gondola) via Wadano・Happo・Ochikura'),
     S('T3', '八方（咲花）發，經和田野・八方・落倉', 'From Happo (Sakka) via Wadano・Happo・Ochikura')]),
  R('E', '#4f86b5', '前往白馬岩岳滑雪場 & 白馬八方尾根滑雪場', 'Bound for Hakuba Iwatake Snow Field & Hakuba Happo-One Snow Resort', ['2026-12-18', '2027-03-28'],
-   ['0261-72-3280', '失物 Lost & Found: 0261-72-3066'], 'free',
+   ['0261-72-3280', 'Lost & Found / 失物・忘れ物: 0261-72-3066'], 'free',
    [S('E1', 'Echoland 發，經瑞穗・八方', 'From Echoland via Mizuho・Happo'),
     S('E2', '美空野發，經八方口・八方', 'From Misorano via Happo-guchi・Happo'),
     S('E3', '蕨平發，經 JR 白馬站・八方口・八方', 'From Warabidaira via JR Hakuba・Happo-guchi・Happo'),
@@ -48,7 +48,7 @@ routes = [
     S('I3', '和田野發，經岩岳地區', 'From Wadano via Iwatake Area')],
    notes=[{'zh': 'I3：Rakuten STAY VILLA 白馬站自 1 月中旬起停靠。', 'en': 'I3: Rakuten STAY VILLA Hakuba stop from mid January.'}]),
  R('H', '#2d4f9e', '前往白馬八方尾根滑雪場', 'Bound for Hakuba Happo-One Snow Resort', ['2026-12-19', '2027-03-28'],
-   ['0261-72-7872', '失物 Lost & Found: 0261-72-3066'], 'free',
+   ['0261-72-7872', 'Lost & Found / 失物・忘れ物: 0261-72-3066'], 'free',
    [S('H1', '八方尾根循環巴士（順時針）', 'Happo-One Snow Resort Loop Bus (Clockwise)'),
     S('H2', '八方尾根循環巴士（逆時針）', 'Happo-One Snow Resort Loop Bus (Counterclockwise)'),
     S('H3', '美空野發，經 Echoland・八方', 'From Misorano via Echoland・Happo')]),
@@ -83,7 +83,7 @@ routes = [
    ['0261-85-4150'], 'night', [S('KN', '小谷 ↔ 白馬八方', 'Between Otari and Hakuba Happo')],
    fare={'zh': '大人 ¥500／兒童 ¥250', 'en': 'Adults ¥500 / Children ¥250'}),
  R('HAS', '#e2722f', '白馬 Après-ski 接駁', 'Hakuba Après-ski Shuttle', ['2026-12-18', '2027-02-28'],
-   ['0261-75-7898（不提供英語，09:00–18:00 / No English, 9:00–18:00）'], 'night', [S('HAS', '白馬八方 ↔ Echoland', 'Between Hakuba Happo ↔ Echoland')],
+   ['0261-75-7898（No English / 英語不可, 9:00–18:00）'], 'night', [S('HAS', '白馬八方 ↔ Echoland', 'Between Hakuba Happo ↔ Echoland')],
    fare={'zh': '大人、兒童皆 ¥500', 'en': 'Adult / Children ¥500 each'},
    notes=[{'zh': '16:00～23:00 兩台小巴持續來回，約每 10 分鐘一班（無固定時刻表）。', 'en': '16:00–23:00 continuous shuttle with 2 minibuses, about every 10 minutes (no fixed timetable).'}]),
 ]
@@ -94,11 +94,19 @@ taxi = [
  dict(zh='Alpico 計程車', en='Alpico Taxi', area='白馬 / Hakuba', tel='0261-72-2236'),
  dict(zh='Alps 第一交通', en='Alps Daiichi Kotsu', area='HAKUBA VALLEY', tel='0261-22-2121'),
  dict(zh='JAMJAM 計程車', en='JAMJAM Taxi', area='HAKUBA VALLEY', tel='0261-85-2899'),
- dict(zh='小谷觀光計程車', en='Otari Kanko Taxi', area='小谷 / Otari', tel='0261-82-2045（僅日語 / Japanese only）'),
+ dict(zh='小谷觀光計程車', en='Otari Kanko Taxi', area='小谷 / Otari', tel='0261-82-2045（Japanese only / 日本語のみ）'),
 ]
+ja = json.load(open(os.path.join(here, 'ja.json'), encoding='utf-8'))
+for r in routes:
+    r['ja'] = ja['routes'][r['id']]
+    for sb in r['subs']: sb['ja'] = ja['subs'][sb['id']]
+    if r['fare']: r['fare']['ja'] = ja['fares'][r['id']]
+    for n, txt in zip(r['notes'], ja['notes'].get(r['id'], [])): n['ja'] = txt
+    assert all('ja' in n for n in r['notes']), r['id']
+for x, name in zip(taxi, ja['taxi']): x['ja'] = name
 for g in raw['groups']:
     for c in g['cols']: c.pop('tr', None)
-out = dict(version='2026-27 v2', skiOrder=ski_order, areas=[dict(id=a[0], zh=a[1], en=a[2]) for a in areas['_areas']], stops=raw['stops'], routes=routes, trips=raw['trips'], groups=raw['groups'], freq=freq, taxi=taxi,
+out = dict(version='2026-27 v2', skiOrder=ski_order, areas=[dict(id=a[0], zh=a[1], en=a[2], ja=ja['areas'][a[0]]) for a in areas['_areas']], stops=raw['stops'], routes=routes, trips=raw['trips'], groups=raw['groups'], freq=freq, taxi=taxi,
            v2days=dict(M=[['2026-12-23', '2027-03-08']], S=[['2026-12-14', '2026-12-22'], ['2027-03-09', '2027-03-20']], L=[['2027-03-21', '2027-03-26']]))
 s = json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('"from_"', '"from"')
 open(sys.argv[2], 'w', encoding='utf-8').write('/* Hakuba Valley Shuttle Bus 2026-27 timetable data (generated by tools/finalize.py) */\nwindow.TT=' + s + ';\n')

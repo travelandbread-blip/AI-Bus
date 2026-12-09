@@ -29,6 +29,29 @@
       source: '資料來源：Hakuba Valley Shuttle Bus 2026-27 New Timetable（v2）。如有變動以官方公告為準。',
       days: { M: '12/23–3/8', S: '●', L: '★' }, dayOff: '本日不行駛', notRun: '此日期無行駛'
     },
+    ja: {
+      title: '白馬バレー シャトルバス 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・乗換検索',
+      tabPlan: '乗換検索', tabLines: '路線別時刻表', tabInfo: '運賃・案内',
+      from: '乗車バス停', to: '降車バス停', date: '日付', departAfter: '出発時刻（以降）', allDay: '終日表示',
+      choose: '— バス停を選択 —', now: '現在', skiPick: '⛷ スキー場　タップして設定：', skiFrom: '乗車', skiTo: '降車', tagFrom: '乗車', tagTo: '降車', skiGroup: '⛷ スキー場', skiTag: 'スキー場', direct: '直通便', transfer: '乗換ルート', freq: '循環シャトル',
+      noResult: 'この日は条件に合う便がありません。', pickBoth: '乗車・降車バス停を選択してください。', same: '乗車と降車のバス停が同じです。',
+      noService: 'この日は運行している路線がありません（運行期間はおおむね 2026/12/12～2027/3/31）。',
+      board: '乗車', alight: '降車', min: '分', xferAt: 'ここで乗換、待ち時間 {m} 分',
+      approx: '発車時刻目安', approxTip: '始発の出発時刻のみ記載。早めにお待ちください',
+      directTag: '直通', xferTag: '乗換1回', every: '約{n}分間隔 {a}～{b}',
+      freeRule: '★ 無料スキー場シャトルバスは原則スキー場発着～ご宿泊施設間のみご利用可能で、無料シャトル同士の乗り換えはできません。▲ 乗車のみ、● 降車のみ。乗換ルートは有料路線（V / KN）を含む組み合わせのみ表示します。',
+      laterDay: 'これ以降の便はありません。「終日表示」をチェックしてください。',
+      onlyDate: '指定日に運行する便のみ表示', earlierHidden: '（それ以前の {n} 便を非表示）',
+      stops: '停留所', trip: '便', period: '運行期間', phone: '電話', fare: '運賃', freeFare: '無料（スキー場シャトル）',
+      legend: '凡例', lgBoard: '▲ 乗車のみ', lgAlight: '● 降車のみ', lgDown: '↓ 始発時刻を目安に途中停車', lgNo: '— 停車しません',
+      v2Legend: 'V2 便の記号：記号なし＝12/23～3/8 のみ、● ＝12/14～22・3/9～20 も運行、★ ＝3/21～26 も運行。X-2 便は ●／★ の期間のみ運行。',
+      taxi: 'タクシー', company: '会社', area: 'エリア', contact: '連絡先',
+      passTitle: '白馬バレー全山共通券', passText: '白馬バレー全山共通シーズン券または全山共通リフト券をお持ちの方は、シャトルバスを無料でご利用いただけます。ご乗車の際は、車内に設置された端末または係員が持つ端末にシーズン券・リフト券をタッチしてください。全山共通リフト券での無料利用はスキー場を利用する日のみで、バスのみ利用の場合も1日分カウントされます。オンラインでチャージされた方は確認メールをご提示ください。',
+      catPaid: '有料路線', catFree: '無料スキー場シャトルバス', catNight: 'ナイトバス',
+      disclaimer: '※ 時刻表は目安です。天候や道路状況、交通混雑などにより遅延が発生する場合がございます。各バス停では時刻表に記載された出発時間を目安にお待ちください。Hakuba Valley の QR コードよりバスのリアルタイム位置情報をご確認いただけます。',
+      source: '出典：Hakuba Valley Shuttle Bus 2026-27 New Timetable（v2）。変更がある場合は公式発表が優先されます。',
+      days: { M: '12/23–3/8', S: '●', L: '★' }, dayOff: '本日運休', notRun: 'この日は運行しません'
+    },
     en: {
       title: 'Hakuba Valley Shuttle Bus', subtitle: 'Timetable 2026-27 · Journey planner',
       tabPlan: 'Journey', tabLines: 'Timetables', tabInfo: 'Fares & Info',
@@ -54,9 +77,9 @@
     }
   };
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-  var lang = store.get('hvLang') || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  var lang = (I18N[store.get('hvLang')] && store.get('hvLang')) || ((function (n) { n = (n || '').toLowerCase(); return n.indexOf('zh') === 0 ? 'zh' : n.indexOf('ja') === 0 ? 'ja' : 'en'; })(navigator.language));
   var params = new URLSearchParams(location.search);
-  if (params.get('lang') === 'en' || params.get('lang') === 'zh') lang = params.get('lang');
+  if (I18N[params.get('lang')]) lang = params.get('lang');
   function t(k, vars) {
     var s = I18N[lang][k]; if (s == null) s = k;
     if (vars) Object.keys(vars).forEach(function (v) { s = s.replace('{' + v + '}', vars[v]); });
@@ -67,14 +90,15 @@
   // ---------- data helpers ----------
   var routeById = {}; TT.routes.forEach(function (r) { routeById[r.id] = r; });
   var subById = {}; TT.routes.forEach(function (r) { r.subs.forEach(function (s) { subById[s.id] = s; }); });
-  function stopName(i) { var s = TT.stops[i]; return lang === 'zh' ? s.zh : s.en; }
+  function L(o) { return o[lang] || o.en; }
+  function stopName(i) { var s = TT.stops[i]; return lang === 'zh' ? s.zh : lang === 'ja' ? (s.ja || s.en) : s.en; }
   function isSki(i) { return TT.stops[i].a === 'ski'; }
   function stopHtml(i, tag) {
     tag = tag || 'b';
     var n = esc(stopName(i));
     return isSki(i) ? '<' + tag + ' class="ski">⛷ ' + n + '</' + tag + '>' : '<' + tag + '>' + n + '</' + tag + '>';
   }
-  function stopAlt(i) { var s = TT.stops[i]; return lang === 'zh' ? s.en : (s.ja || s.zh); }
+  function stopAlt(i) { var s = TT.stops[i]; return lang === 'en' ? (s.ja || s.zh) : s.en; }
   function toMin(hm) { if (!hm) return null; var p = hm.split(':'); return +p[0] * 60 + +p[1]; }
   function fmtMin(m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
   function inRange(d, a, b) { return d >= a && d <= b; }
@@ -96,7 +120,7 @@
   function dayLabel(d) {
     if (!d) return '';
     var out = [];
-    if (d.indexOf('M') < 0) out.push(lang === 'zh' ? '期間限定' : 'Shoulder only');
+    if (d.indexOf('M') < 0) out.push({ zh: '期間限定', ja: '期間限定', en: 'Shoulder only' }[lang]);
     if (d.indexOf('S') >= 0) out.push('●');
     if (d.indexOf('L') >= 0) out.push('★');
     return out.join(' ');
@@ -199,7 +223,7 @@
     var depTxt = a[1] ? a[1] : (depE ? '<span class="approx" title="' + esc(t('approxTip')) + '">' + t('approx') + ' ' + fmtMin(depE.m) + '</span>' : '');
     var arrTxt = b[1] ? b[1] : '<span class="approx">—</span>';
     var nstops = leg.j - leg.i;
-    var subName = sub ? (lang === 'zh' ? sub.zh : sub.en) : '';
+    var subName = sub ? (L(sub)) : '';
     return '<div class="lt">' + depTxt + '</div><div class="ls">' + stopHtml(a[0]) + ' <small>' + esc(stopAlt(a[0])) + '</small></div>' +
       '<div class="bus">' + badge(leg.tr.l, leg.tr.s) + '<span>' + esc(subName) + (leg.tr.n ? ' · ' + t('trip') + ' ' + esc(leg.tr.n) : '') + (leg.tr.d ? ' ' + esc(dayLabel(leg.tr.d)) : '') + ' · ' + nstops + ' ' + (lang === 'en' && nstops === 1 ? 'stop' : t('stops')) + '</span></div>' +
       '<div class="lt">' + arrTxt + '</div><div class="ls">' + stopHtml(b[0]) + ' <small>' + esc(stopAlt(b[0])) + '</small></div>';
@@ -233,8 +257,8 @@
       h += '<div class="sectitle">' + t('freq') + '</div>';
       res.freq.forEach(function (f) {
         var r = routeById[f.l];
-        h += '<div class="itin"><div class="sum">' + badge(f.l) + '<b>' + esc(lang === 'zh' ? r.zh : r.en) + '</b></div><div class="leg" style="grid-template-columns:1fr">' +
-          t('every', { n: f.every, a: f.from, b: f.to }) + (r.fare ? ' · ' + esc(r.fare[lang]) : '') + '</div></div>';
+        h += '<div class="itin"><div class="sum">' + badge(f.l) + '<b>' + esc(L(r)) + '</b></div><div class="leg" style="grid-template-columns:1fr">' +
+          t('every', { n: f.every, a: f.from, b: f.to }) + (r.fare ? ' · ' + esc(L(r.fare)) : '') + '</div></div>';
       });
     }
     h += '<div class="sectitle">' + t('direct') + '</div>';
@@ -250,7 +274,7 @@
 
   // ---------- stop selects ----------
   function fillStops() {
-    var loc = lang === 'zh' ? 'zh-Hant' : 'en';
+    var loc = { zh: 'zh-Hant', ja: 'ja', en: 'en' }[lang];
     var byArea = {};
     TT.stops.forEach(function (st, i) { (byArea[st.a] = byArea[st.a] || []).push(i); });
     Object.keys(byArea).forEach(function (a) { byArea[a].sort(function (x, y) { return stopName(x).localeCompare(stopName(y), loc); }); });
@@ -258,7 +282,7 @@
     var ski = TT.areas.filter(function (a) { return a.id === 'ski'; });
     function opts(order) {
       return order.map(function (a) {
-        var lbl = a.id === 'ski' ? t('skiGroup') : (lang === 'zh' ? a.zh : a.en);
+        var lbl = a.id === 'ski' ? t('skiGroup') : (L(a));
         return '<optgroup label="' + esc(lbl) + '">' + (byArea[a.id] || []).map(function (i) {
           var alt = stopAlt(i);
           return '<option value="' + i + '">' + (isSki(i) ? '⛷ ' : '') + esc(stopName(i)) + (alt && alt !== stopName(i) ? ' · ' + esc(alt) : '') + '</option>';
@@ -304,12 +328,12 @@
     var date = $('#date').value;
     $('#lineDateLbl').textContent = date;
     var cat = r.cat === 'paid' ? t('catPaid') : r.cat === 'night' ? t('catNight') : t('catFree');
-    $('#lineHead').innerHTML = '<h2>' + badge(r.id, 'Line-' + r.id) + ' ' + esc(lang === 'zh' ? r.zh : r.en) + '</h2>' +
+    $('#lineHead').innerHTML = '<h2>' + badge(r.id, 'Line-' + r.id) + ' ' + esc(L(r)) + '</h2>' +
       '<div class="meta">' + cat + ' · ' + t('period') + ' ' + r.period.join(' ～ ') + ' · ☎ ' + r.phone.map(esc).join(' / ') +
-      (r.fare ? '<br>' + t('fare') + '：' + esc(r.fare[lang]) : '') + '</div>' +
-      r.notes.map(function (n) { return '<div class="note">' + esc(n[lang]) + '</div>'; }).join('');
+      (r.fare ? '<br>' + t('fare') + '：' + esc(L(r.fare)) : '') + '</div>' +
+      r.notes.map(function (n) { return '<div class="note">' + esc(L(n)) + '</div>'; }).join('');
     $('#subChips').innerHTML = r.subs.length > 1 ? r.subs.map(function (s) {
-      return '<button type="button" data-sub="' + s.id + '" style="--c:' + r.color + '" class="' + (s.id === curSub ? 'on' : '') + '">' + s.id + ' ' + esc(lang === 'zh' ? s.zh : s.en) + '</button>';
+      return '<button type="button" data-sub="' + s.id + '" style="--c:' + r.color + '" class="' + (s.id === curSub ? 'on' : '') + '">' + s.id + ' ' + esc(L(s)) + '</button>';
     }).join('') : '';
     var onlyDate = $('#lineDateOnly').checked;
     var hlFrom = $('#from').value === '' ? -1 : +$('#from').value, hlTo = $('#to').value === '' ? -1 : +$('#to').value;
@@ -318,7 +342,7 @@
     var groups = TT.groups.filter(function (g) { return g.s === curSub; });
     if (curLine === 'HAS') {
       var f = TT.freq[0];
-      h += '<div class="ttwrap"><h3>' + esc(lang === 'zh' ? sub.zh : sub.en) + '</h3><div style="padding:12px 14px">' +
+      h += '<div class="ttwrap"><h3>' + esc(L(sub)) + '</h3><div style="padding:12px 14px">' +
         f.stops.map(function (i) { return '<b>' + esc(stopName(i)) + '</b> <small>' + esc(stopAlt(i)) + '</small>'; }).join(' ⇄ ') +
         '<p>' + t('every', { n: f.every, a: f.from, b: f.to }) + '</p></div></div>';
     }
@@ -329,10 +353,10 @@
       });
       if (onlyDate) cols = cols.filter(function (x) { return x.on; });
       var first = g.rows[0][0], lastS = g.rows[g.rows.length - 1][0];
-      var title = esc(lang === 'zh' ? sub.zh : sub.en) + ' — ' + esc(stopName(first)) + ' → ' + esc(stopName(lastS));
+      var title = esc(L(sub)) + ' — ' + esc(stopName(first)) + ' → ' + esc(stopName(lastS));
       h += '<div class="ttwrap"><h3>' + badge(g.l, g.s) + ' ' + title + '</h3>';
       if (!cols.length) { h += '<div class="empty">' + t('notRun') + '</div></div>'; return; }
-      h += '<div class="ttscroll"><table class="tt"><thead><tr><th class="stop">' + (lang === 'zh' ? '站名' : 'Stop') + '</th>' +
+      h += '<div class="ttscroll"><table class="tt"><thead><tr><th class="stop">' + ({ zh: '站名', ja: 'バス停', en: 'Stop' }[lang]) + '</th>' +
         cols.map(function (x) { return '<th class="' + (x.on ? '' : 'off') + '">' + esc(x.c.n) + (x.c.d ? '<span class="dc">' + esc(dayLabel(x.c.d)) + '</span>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>';
       g.rows.forEach(function (row, ri) {
         var sidx = row[0];
@@ -362,14 +386,14 @@
     var h = '<div class="card info"><h2>' + t('passTitle') + '</h2><p>' + t('passText') + '</p></div>';
     h += '<div class="card info"><h2>' + t('fare') + ' / ' + t('phone') + '</h2>';
     TT.routes.forEach(function (r) {
-      h += '<div class="routeinfo"><div>' + badge(r.id, 'Line-' + r.id) + '</div><div><b>' + esc(lang === 'zh' ? r.zh : r.en) + '</b><div class="meta">' +
-        t('period') + ' ' + r.period.join(' ～ ') + '<br>' + t('fare') + '：' + esc(r.fare ? r.fare[lang] : t('freeFare')) + '<br>☎ ' +
+      h += '<div class="routeinfo"><div>' + badge(r.id, 'Line-' + r.id) + '</div><div><b>' + esc(L(r)) + '</b><div class="meta">' +
+        t('period') + ' ' + r.period.join(' ～ ') + '<br>' + t('fare') + '：' + esc(r.fare ? L(r.fare) : t('freeFare')) + '<br>☎ ' +
         r.phone.map(function (p) { var num = p.match(/0\d{2,3}-\d{2,4}-\d{4}/); return num ? '<a href="tel:' + num[0].replace(/-/g, '') + '">' + esc(p) + '</a>' : esc(p); }).join('<br>☎ ') +
         '</div></div></div>';
     });
     h += '</div>';
     h += '<div class="card info"><h2>' + t('taxi') + '</h2><table><tr><th>' + t('company') + '</th><th>' + t('area') + '</th><th>' + t('contact') + '</th></tr>' +
-      TT.taxi.map(function (x) { var num = x.tel.match(/0\d{2,3}-\d{2,4}-\d{4}/)[0]; return '<tr><td>' + esc(lang === 'zh' ? x.zh : x.en) + '</td><td>' + esc(x.area) + '</td><td><a href="tel:' + num.replace(/-/g, '') + '">' + esc(x.tel) + '</a></td></tr>'; }).join('') +
+      TT.taxi.map(function (x) { var num = x.tel.match(/0\d{2,3}-\d{2,4}-\d{4}/)[0]; return '<tr><td>' + esc(L(x)) + '</td><td>' + esc(x.area) + '</td><td><a href="tel:' + num.replace(/-/g, '') + '">' + esc(x.tel) + '</a></td></tr>'; }).join('') +
       '</table><p class="meta">Uber Taxi App</p></div>';
     h += '<div class="card info"><h2>' + t('legend') + '</h2><p class="legend"><span>' + t('lgBoard') + '</span><span>' + t('lgAlight') + '</span></p><p>' + t('freeRule') + '</p><p>' + t('v2Legend') + '</p></div>';
     $('#infoBody').innerHTML = h;
@@ -378,10 +402,10 @@
   // ---------- chrome ----------
   var curTab = params.get('tab') || 'plan';
   function applyLang() {
-    document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+    document.documentElement.lang = { zh: 'zh-Hant', ja: 'ja', en: 'en' }[lang];
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     $$('.lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
-    document.title = lang === 'zh' ? '白馬谷接駁巴士時刻表 2026-27｜Hakuba Valley Shuttle Bus' : 'Hakuba Valley Shuttle Bus Timetable 2026-27';
+    document.title = { zh: '白馬谷接駁巴士時刻表 2026-27｜Hakuba Valley Shuttle Bus', ja: '白馬バレー シャトルバス時刻表 2026-27', en: 'Hakuba Valley Shuttle Bus Timetable 2026-27' }[lang];
     fillStops(); renderAll();
   }
   function showTab(id) {

@@ -13,4 +13,5 @@ python3 tools/finalize.py /tmp/raw.json assets/data.js      # 合併路線資訊
 - `build.py` 的 `MAP` 以表頭座標對應路線（如 `T1`）；PDF 版面變動時需更新。
 - 路線名稱、運行期間、票價、電話、注意事項寫在 `finalize.py`。
 - 站點區域分組在 `areas.json`（`ski` 為滑雪場，順序即滑雪場按鈕順序）。
+- 日文路線名稱、票價、注意事項、區域名稱在 `ja.json`（日文站名直接取自 PDF）。
 - 中文站名在 `zh.json`（新站名未翻譯時會顯示日文）。

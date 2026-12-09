@@ -1,6 +1,6 @@
 # 白馬谷接駁巴士時刻表 / Hakuba Valley Shuttle Bus Timetable 2026-27
 
-純靜態網頁（HTML + JS，無需伺服器程式），中文 / English 切換。
+純靜態網頁（HTML + JS，無需伺服器程式），中文 / 日本語 / English 切換。
 
 - **路線查詢**：選擇上車站、下車站、日期與時間（可按「現在」），列出直達班次與一次轉乘方案。上車站依區域分組（Echoland・美空野、白馬八方巴士總站周邊、JR 白馬站・八方口・瑞穗、和田野…），滑雪場以 ⛷ 粗體標示，並可一鍵設為上車站或下車站。
 - **各路線時刻表**：14 條路線（V, N, T, E, I, H, R, F, G, L, O, GO, KN, HAS）的完整時刻表，可只顯示指定日期行駛的班次。
@@ -23,7 +23,7 @@ assets/data.js
 <iframe src="/hakuba-bus/index.html?lang=zh" style="width:100%;height:900px;border:0" loading="lazy"></iframe>
 ```
 
-網址參數：`lang=zh|en`、`tab=plan|lines|info`、`line=V`、`date=2027-01-15`。
+網址參數：`lang=zh|ja|en`、`tab=plan|lines|info`、`line=V`、`date=2027-01-15`。
 
 ## 規則說明
 
