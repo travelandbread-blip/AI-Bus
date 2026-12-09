@@ -10,7 +10,7 @@
       title: '白馬谷接駁巴士 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・轉乘查詢',
       tabPlan: '路線查詢', tabLines: '各路線時刻表', tabInfo: '票價・資訊',
       from: '上車站', to: '下車站', date: '日期', departAfter: '出發時間（之後）', allDay: '顯示全天',
-      choose: '— 請選擇車站 —', now: '現在', skiPick: '⛷ 滑雪場（點選設為下車站）', skiGroup: '⛷ 滑雪場', skiTag: '滑雪場', direct: '直達班次', transfer: '轉乘方案', freq: '循環接駁',
+      choose: '— 請選擇車站 —', now: '現在', skiPick: '⛷ 滑雪場　點選設為：', skiFrom: '上車站', skiTo: '下車站', tagFrom: '上車', tagTo: '下車', skiGroup: '⛷ 滑雪場', skiTag: '滑雪場', direct: '直達班次', transfer: '轉乘方案', freq: '循環接駁',
       noResult: '這一天沒有符合條件的班次。', pickBoth: '請選擇上車站與下車站。', same: '上車站與下車站相同。',
       noService: '這一天沒有行駛中的路線（運行期間約為 2026/12/12～2027/3/31）。',
       board: '上車', alight: '下車', min: '分', xferAt: '在此轉乘，等候 {m} 分',
@@ -33,7 +33,7 @@
       title: 'Hakuba Valley Shuttle Bus', subtitle: 'Timetable 2026-27 · Journey planner',
       tabPlan: 'Journey', tabLines: 'Timetables', tabInfo: 'Fares & Info',
       from: 'From', to: 'To', date: 'Date', departAfter: 'Depart after', allDay: 'Whole day',
-      choose: '— Select a stop —', now: 'Now', skiPick: '⛷ Ski resorts (tap to set as destination)', skiGroup: '⛷ Ski resorts', skiTag: 'Ski resort', direct: 'Direct services', transfer: 'With a transfer', freq: 'Continuous shuttle',
+      choose: '— Select a stop —', now: 'Now', skiPick: '⛷ Ski resorts — tap to set as:', skiFrom: 'From', skiTo: 'To', tagFrom: 'From', tagTo: 'To', skiGroup: '⛷ Ski resorts', skiTag: 'Ski resort', direct: 'Direct services', transfer: 'With a transfer', freq: 'Continuous shuttle',
       noResult: 'No matching services on this day.', pickBoth: 'Please choose both stops.', same: 'Boarding and alighting stops are the same.',
       noService: 'No lines run on this date (season is roughly 2026/12/12 – 2027/3/31).',
       board: 'Board', alight: 'Alight', min: 'min', xferAt: 'Transfer here, wait {m} min',
@@ -272,11 +272,21 @@
     });
     renderSkiChips();
   }
+  var skiTarget = 'to';
   function renderSkiChips() {
-    var to = $('#to').value;
+    var from = $('#from').value, to = $('#to').value;
     $('#skiLbl').textContent = t('skiPick');
+    $$('#skiTarget button').forEach(function (b) {
+      var k = b.getAttribute('data-target');
+      b.textContent = k === 'from' ? t('skiFrom') : t('skiTo');
+      b.classList.toggle('on', k === skiTarget);
+      b.setAttribute('aria-pressed', k === skiTarget);
+    });
     $('#skiChips').innerHTML = TT.skiOrder.map(function (i) {
-      return '<button type="button" data-stop="' + i + '" class="' + (String(i) === to ? 'on' : '') + '">' + esc(stopName(i)) + '</button>';
+      var v = String(i), isF = v === from, isT = v === to;
+      var cur = skiTarget === 'from' ? isF : isT;
+      var tag = isF ? '<span class="ctag">' + t('tagFrom') + '</span>' : isT ? '<span class="ctag">' + t('tagTo') + '</span>' : '';
+      return '<button type="button" data-stop="' + i + '" class="' + (cur ? 'on' : (isF || isT) ? 'used' : '') + '">' + tag + esc(stopName(i)) + '</button>';
     }).join('');
   }
 
@@ -417,7 +427,17 @@
     $('#time').value = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
     $('#allday').checked = false; renderAll();
   });
-  $('#skiChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { $('#to').value = b.getAttribute('data-stop'); renderAll(); } });
+  $('#skiChips').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var v = b.getAttribute('data-stop'), other = skiTarget === 'from' ? '#to' : '#from';
+    $('#' + skiTarget).value = v;
+    if ($(other).value === v) $(other).value = '';
+    renderAll();
+  });
+  $('#skiTarget').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    skiTarget = b.getAttribute('data-target'); renderSkiChips();
+  });
   $('#swap').addEventListener('click', function () { var a = $('#from').value; $('#from').value = $('#to').value; $('#to').value = a; renderAll(); });
   $('#lineChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { curLine = b.getAttribute('data-line'); curSub = null; renderLines(); } });
   $('#subChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { curSub = b.getAttribute('data-sub'); renderLines(); } });
