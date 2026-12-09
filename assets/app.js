@@ -7,6 +7,8 @@
   // ---------- i18n ----------
   var I18N = {
     zh: {
+      credit: '由 長野玩家・旅行麵包 Travel & Bread 整理製作',
+      about: '關於 Travel & Bread →',
       title: '白馬谷接駁巴士 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・轉乘查詢',
       tabPlan: '路線查詢', tabLines: '各路線時刻表', tabInfo: '票價・資訊',
       from: '上車站', to: '下車站', date: '日期', departAfter: '出發時間（之後）', allDay: '顯示全天',
@@ -34,6 +36,8 @@
       days: { M: '12/23–3/8', S: '●', L: '★' }, dayOff: '本日不行駛', notRun: '此日期無行駛'
     },
     ja: {
+      credit: '長野玩家・旅行麵包（Travel & Bread）作成',
+      about: 'Travel & Bread について →',
       title: '白馬バレー シャトルバス 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・乗換検索',
       tabPlan: '乗換検索', tabLines: '路線別時刻表', tabInfo: '運賃・案内',
       from: '乗車バス停', to: '降車バス停', date: '日付', departAfter: '出発時刻（以降）', allDay: '終日表示',
@@ -61,6 +65,8 @@
       days: { M: '12/23–3/8', S: '●', L: '★' }, dayOff: '本日運休', notRun: 'この日は運行しません'
     },
     en: {
+      credit: 'Made by Travel & Bread (長野玩家・旅行麵包)',
+      about: 'About Travel & Bread →',
       title: 'Hakuba Valley Shuttle Bus', subtitle: 'Timetable 2026-27 · Journey planner',
       tabPlan: 'Journey', tabLines: 'Timetables', tabInfo: 'Fares & Info',
       from: 'From', to: 'To', date: 'Date', departAfter: 'Depart after', allDay: 'Whole day',

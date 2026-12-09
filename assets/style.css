@@ -18,9 +18,17 @@ button, input, select { font: inherit; color: inherit; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 10px; background: var(--accent); color: #fff; }
 .top h1 { margin: 0; font-size: 1.25rem; letter-spacing: .01em; }
 .top .sub { margin: 2px 0 0; font-size: .82rem; opacity: .9; }
-.lang { display: flex; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; overflow: hidden; flex-shrink: 0; }
-.lang button { background: none; border: 0; color: #fff; padding: 5px 12px; cursor: pointer; }
-.lang button.on { background: #fff; color: var(--accent); font-weight: 600; }
+.brandbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+.brandbar .logo { height: 56px; width: auto; display: block; }
+@media (max-width: 420px) { .brandbar .logo { height: 46px; } }
+.lang { display: flex; border: 1.5px solid var(--accent); border-radius: 999px; overflow: hidden; flex-shrink: 0; }
+.lang button { background: #fff; border: 0; color: var(--accent); padding: 6px 12px; cursor: pointer; font-weight: 600; min-height: 34px; }
+.lang button.on { background: var(--accent); color: #fff; }
+.foot .credit { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.foot .credit { flex-wrap: wrap; }
+.foot .credit img { height: 30px; width: auto; }
+.foot .about { margin-left: auto; padding: 6px 12px; border: 1.5px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.foot .about:hover { background: var(--accent); color: #fff; }
 
 .tabs { display: flex; background: var(--accent); padding: 0 8px; gap: 4px; position: sticky; top: 0; z-index: 5; }
 .tabs button { flex: 1; background: none; border: 0; color: rgba(255,255,255,.85); padding: 10px 6px; cursor: pointer; border-bottom: 3px solid transparent; font-weight: 600; }

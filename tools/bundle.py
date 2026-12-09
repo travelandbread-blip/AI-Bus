@@ -8,6 +8,9 @@ for p in ('assets/data.js', 'assets/app.js'):
 html = html.replace('<link rel="stylesheet" href="assets/style.css">', '<style>\n' + rd('assets/style.css') + '</style>')
 html = html.replace('<script src="assets/data.js"></script>', '<script>\n' + rd('assets/data.js') + '</script>')
 html = html.replace('<script src="assets/app.js"></script>', '<script>\n' + rd('assets/app.js') + '</script>')
+import base64
+logo = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(root, 'assets/logo.webp'), 'rb').read()).decode()
+html = html.replace('src="assets/logo.webp"', 'src="' + logo + '"')
 assert 'assets/' not in html
 os.makedirs(os.path.join(root, 'dist'), exist_ok=True)
 # hakuba-bus.html picks the language from the browser; -zh/-ja/-en default to one language
