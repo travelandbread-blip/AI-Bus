@@ -541,7 +541,7 @@
       mustTitle: '特別注意：大部分班次需要預約',
       must: [
         '<b class="ok">免預約：</b>長野站東口 ↔ 白馬八方巴士總站的「直達車」（中途不停），去程每天 {d1} 班、回程 {d2} 班，到站牌直接搭乘即可。',
-        '<b class="ng">需預約：</b>要到岩岳、栂池、乘鞍、Cortina 等地的班次，全部都需要預約；從白馬各站（直達車除外）回長野的班次也全部需要預約。',
+        '<b class="ng">需預約：</b>要到岩岳、栂池、乘鞍、Cortina 等地的班次，全部都需要預約；從白馬各站（除八方巴士總站出發的直達車之外）回長野的班次也全部需要預約。',
         '<b class="ok">例外：</b>去程前往白馬，17:10、18:20 長野站發車的班次不需預約，可到白馬五龍、JR 白馬站、Snow Peak 和八方巴士總站。',
         '<b class="ng">預約網站只能在日本境內連線使用</b>（海外網路無法開啟）。還沒抵達日本、無法預約時，請搭乘免預約的直達車。',
         '預約請在始發站發車 30 分鐘前完成；客滿時只能改搭下一班，請提早到站牌。'
@@ -575,7 +575,7 @@
       mustTitle: 'ご注意：ほとんどの便は予約制です',
       must: [
         '<b class="ok">予約不要：</b>長野駅東口 ↔ 白馬八方バスターミナルの「直通便」（途中停車なし）。長野発 {d1} 便・白馬発 {d2} 便。バス停で直接ご乗車いただけます。',
-        '<b class="ng">予約制：</b>岩岳・栂池・乗鞍・コルチナ方面の便はすべて予約制です。白馬各停留所から長野へ向かう便も、直通便を除きすべて予約制です。',
+        '<b class="ng">予約制：</b>岩岳・栂池・乗鞍・コルチナ方面の便はすべて予約制です。白馬各停留所から長野へ向かう便も、白馬八方バスターミナル発の直通便を除きすべて予約制です。',
         '<b class="ok">例外：</b>長野駅 17:10・18:20 発の便は予約不要で、白馬五竜・白馬駅・スノーピーク・八方バスターミナルに停車します。',
         '<b class="ng">予約サイトは日本国内からのみ利用できます</b>（海外のネットワークからは開けません）。来日前で予約できない場合は、予約不要の直通便をご利用ください。',
         '予約は始発の発車 30 分前まで。満席の場合は次の便のご案内となります。バス停にはお早めにお越しください。'
@@ -609,7 +609,7 @@
       mustTitle: 'Important: most buses need a reservation',
       must: [
         '<b class="ok">No reservation:</b> the “Direct” buses between Nagano Sta. East exit and Hakuba Happo Bus Terminal (non-stop) — {d1} a day to Hakuba, {d2} to Nagano. Just go to the stop.',
-        '<b class="ng">Reservation required:</b> every bus to Iwatake, Tsugaike, Norikura or Cortina, and every bus from Hakuba stops back to Nagano except the Direct ones.',
+        '<b class="ng">Reservation required:</b> every bus to Iwatake, Tsugaike, Norikura or Cortina, and every bus from Hakuba stops back to Nagano except the Direct buses from Hakuba Happo Bus Terminal.',
         '<b class="ok">Exception:</b> the 17:10 and 18:20 buses from Nagano need no reservation; they stop at Hakuba Goryu, Hakuba Sta., Snow Peak and Happo Bus Terminal.',
         '<b class="ng">The booking site only works from inside Japan</b> (it does not open from overseas networks). If you cannot book before you arrive, take a Direct bus.',
         'Book at least 30 minutes before the bus leaves its first stop. If a bus is full you will have to take the next one, so arrive early.'
