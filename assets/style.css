@@ -94,14 +94,15 @@ table.tt td.no { color: #c3ccd3; }
 table.tt td.dn { color: var(--muted); }
 table.tt td.off { opacity: .3; }
 table.tt tr.hl td, table.tt tr.hl .stop { background: #fff7d6; }
-table.tt .fl { font-size: .7rem; color: var(--muted); margin-right: 2px; }
+table.tt .fl { display: block; font-size: .68rem; color: #a0561a; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+table.tt td.dn { color: var(--muted); font-size: .8rem; }
 .dc { display: block; font-size: .7rem; color: #a0561a; }
 
 .info h2 { font-size: 1.05rem; margin: 0 0 8px; }
 .info table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 .info td, .info th { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: top; }
 .info a { color: var(--accent); }
-.legend span { display: inline-block; margin-right: 14px; }
+.legend span { display: block; margin: 3px 0; }
 .routeinfo { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
 .routeinfo:last-child { border-bottom: 0; }
 .routeinfo .meta { color: var(--muted); font-size: .84rem; }
@@ -153,3 +154,4 @@ ul.rules li { margin: 6px 0; }
 html.embedded, html.embedded body { background: transparent; }
 html.embedded .card { box-shadow: none; border: 1px solid var(--line); }
 html.embedded .foot { padding-bottom: 8px; }
+table.tt .rowfl { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: #fbeee2; vertical-align: 1px; }

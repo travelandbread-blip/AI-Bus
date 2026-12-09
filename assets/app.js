@@ -27,14 +27,14 @@
       laterDay: '之後沒有班次了，可勾選「顯示全天」。',
       onlyDate: '只顯示該日期行駛的班次', earlierHidden: '（已隱藏 {n} 個較早的班次）',
       stops: '站', trip: '班', period: '運行期間', phone: '電話', fare: '票價', freeFare: '免費（滑雪場接駁）',
-      legend: '圖例', lgBoard: '▲ 僅上車', lgAlight: '● 僅下車', lgDown: '↓ 依起點發車時間，途經停靠', lgNo: '— 不停靠',
-      v2Legend: 'V2 班次標記：無標記＝僅 12/23～3/8；● ＝ 12/14～22、3/9～20 也行駛；★ ＝ 3/21～26 也行駛；X-2 班次僅在 ● / ★ 期間行駛。',
+      legend: '說明', lgBoard: '「僅上車」「僅下車」：該班在這站只能上車或只能下車。', lgDown: '「停靠」：會停這站，但沒有公布時間，請依起點發車時間提早候車。', lgNo: '—：不停靠。', cellBoard: '僅上車', cellAlight: '僅下車', cellPass: '停靠',
+      v2Legend: 'V2 每個班次的行駛日期不同，日期寫在時刻表的班次編號下方；查詢時會自動只列出當天有開的班次。',
       taxi: '計程車', company: '公司', area: '地區', contact: '聯絡',
       passTitle: '白馬谷全山共通票', passText: '持白馬谷全山共通季票或全山共通纜車券可免費搭乘接駁巴士，上車時請將票卡感應車上或工作人員的讀卡機。使用全山共通纜車券時，僅限滑雪當天免費；即使只搭巴士不滑雪，仍會扣除一天。線上儲值者請出示確認信。',
       catPaid: '付費路線', catFree: '免費滑雪場接駁巴士', catNight: '夜間巴士',
       disclaimer: '※ 時刻表僅供參考，可能因天候、路況或交通壅塞而延誤，請依表定時間提早至站牌候車。可掃描 Hakuba Valley QR code 查看巴士即時位置。',
       source: '資料來源：Hakuba Valley Shuttle Bus 2026-27 New Timetable（v2）。如有變動以官方公告為準。',
-      days: { M: '12/23–3/8', S: '●', L: '★' }, dayOff: '本日不行駛', notRun: '此日期無行駛'
+      dayOff: '本日不行駛', notRun: '此日期無行駛'
     },
     ja: {
       credit: '長野玩家・旅行麵包（Travel & Bread）作成',
@@ -57,14 +57,14 @@
       laterDay: 'これ以降の便はありません。「終日表示」をチェックしてください。',
       onlyDate: '指定日に運行する便のみ表示', earlierHidden: '（それ以前の {n} 便を非表示）',
       stops: '停留所', trip: '便', period: '運行期間', phone: '電話', fare: '運賃', freeFare: '無料（スキー場シャトル）',
-      legend: '凡例', lgBoard: '▲ 乗車のみ', lgAlight: '● 降車のみ', lgDown: '↓ 始発時刻を目安に途中停車', lgNo: '— 停車しません',
-      v2Legend: 'V2 便の記号：記号なし＝12/23～3/8 のみ、● ＝12/14～22・3/9～20 も運行、★ ＝3/21～26 も運行。X-2 便は ●／★ の期間のみ運行。',
+      legend: '説明', lgBoard: '「乗車のみ」「降車のみ」：その便はこのバス停で乗車または降車のみ可能です。', lgDown: '「停車」：停車しますが時刻は未掲載です。始発時刻を目安に早めにお待ちください。', lgNo: '—：停車しません。', cellBoard: '乗車のみ', cellAlight: '降車のみ', cellPass: '停車',
+      v2Legend: 'V2 は便ごとに運行日が異なります。運行日は時刻表の便番号の下に記載しています。検索では当日運行する便だけを表示します。',
       taxi: 'タクシー', company: '会社', area: 'エリア', contact: '連絡先',
       passTitle: '白馬バレー全山共通券', passText: '白馬バレー全山共通シーズン券または全山共通リフト券をお持ちの方は、シャトルバスを無料でご利用いただけます。ご乗車の際は、車内に設置された端末または係員が持つ端末にシーズン券・リフト券をタッチしてください。全山共通リフト券での無料利用はスキー場を利用する日のみで、バスのみ利用の場合も1日分カウントされます。オンラインでチャージされた方は確認メールをご提示ください。',
       catPaid: '有料路線', catFree: '無料スキー場シャトルバス', catNight: 'ナイトバス',
       disclaimer: '※ 時刻表は目安です。天候や道路状況、交通混雑などにより遅延が発生する場合がございます。各バス停では時刻表に記載された出発時間を目安にお待ちください。Hakuba Valley の QR コードよりバスのリアルタイム位置情報をご確認いただけます。',
       source: '出典：Hakuba Valley Shuttle Bus 2026-27 New Timetable（v2）。変更がある場合は公式発表が優先されます。',
-      days: { M: '12/23–3/8', S: '●', L: '★' }, dayOff: '本日運休', notRun: 'この日は運行しません'
+      dayOff: '本日運休', notRun: 'この日は運行しません'
     },
     en: {
       credit: 'Made by Travel & Bread (長野玩家・旅行麵包)',
@@ -87,14 +87,14 @@
       laterDay: 'No later services. Tick “Whole day” to see all.',
       onlyDate: 'Only services running on', earlierHidden: '({n} earlier services hidden)',
       stops: 'stops', trip: 'Trip', period: 'Operation period', phone: 'Phone', fare: 'Fare', freeFare: 'Free (ski resort shuttle)',
-      legend: 'Legend', lgBoard: '▲ Boarding only', lgAlight: '● Alighting only', lgDown: '↓ Stops en route (time not published)', lgNo: '— Does not stop',
-      v2Legend: 'V2 service marks: no mark = 12/23–3/8 only; ● = also 12/14–22 & 3/9–20; ★ = also 3/21–26; X-2 services run only in the ● / ★ periods.',
+      legend: 'Key', lgBoard: '“On only” / “Off only”: at this stop that bus only picks up or only drops off.', lgDown: '“Stops”: the bus stops here but no time is published — wait early, based on the first departure time.', lgNo: '—: does not stop.', cellBoard: 'on only', cellAlight: 'off only', cellPass: 'stops',
+      v2Legend: 'V2 services run on different dates; each one’s dates are shown under its number in the timetable. Journey search only lists services running on the chosen day.',
       taxi: 'Taxi', company: 'Company', area: 'Area', contact: 'Contact',
       passTitle: 'Hakuba Valley All-Mountain Pass', passText: 'Holders of a Hakuba Valley All-Mountain Season Pass or All-Mountain Lift Pass can use the shuttle bus free of charge — tap your pass on the reader on the bus or held by staff. With an All-Mountain Lift Pass it is free only on days you ski; even if you only ride the bus, one day is deducted. If you recharged online, show your confirmation email.',
       catPaid: 'Paid line', catFree: 'Free ski-resort shuttle', catNight: 'Night bus',
       disclaimer: '* The timetable is for reference only. Delays may occur due to weather, road conditions or traffic. Please wait at each stop according to the scheduled time. Scan the Hakuba Valley QR code for real-time bus locations.',
       source: 'Source: Hakuba Valley Shuttle Bus 2026-27 New Timetable (v2). Official notices take precedence.',
-      days: { M: '12/23–3/8', S: '●', L: '★' }, dayOff: 'Not running today', notRun: 'Not running on this date'
+      dayOff: 'Not running today', notRun: 'Not running on this date'
     }
   };
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -138,14 +138,28 @@
     }
     return true;
   }
+  // V2 running dates as text, e.g. 'MS' -> '12/14–3/20' (no symbols, which
+  // could be mistaken for the board/alight marks).
   function dayLabel(d) {
     if (!d) return '';
-    var out = [];
-    if (d.indexOf('M') < 0) out.push({ zh: '期間限定', ja: '期間限定', en: 'Shoulder only' }[lang]);
-    if (d.indexOf('S') >= 0) out.push('●');
-    if (d.indexOf('L') >= 0) out.push('★');
-    return out.join(' ');
+    var r = [];
+    d.split('').forEach(function (c) { (TT.v2days[c] || []).forEach(function (x) { r.push([x[0], x[1]]); }); });
+    r.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+    var m = [];
+    r.forEach(function (x) {
+      var last = m[m.length - 1];
+      if (last) {
+        var nx = new Date(last[1] + 'T00:00:00Z'); nx.setUTCDate(nx.getUTCDate() + 1);
+        if (x[0] <= nx.toISOString().slice(0, 10)) { if (x[1] > last[1]) last[1] = x[1]; return; }
+      }
+      m.push([x[0], x[1]]);
+    });
+    function md(s) { return +s.slice(5, 7) + '/' + +s.slice(8, 10); }
+    return m.map(function (x) {
+      return md(x[0]) + '–' + (x[0].slice(5, 7) === x[1].slice(5, 7) ? +x[1].slice(8, 10) : md(x[1]));
+    }).join(lang === 'en' ? ', ' : '、');
   }
+
   // estimated time at index i (known, else last known earlier time)
   function arrOf(e) { return e[3] || e[1]; } // arrival time at a stop (some stops list arrival and departure)
   function estTime(st, i) {
@@ -247,7 +261,7 @@
     var nstops = leg.j - leg.i;
     var subName = sub ? (L(sub)) : '';
     return '<div class="lt">' + depTxt + '</div><div class="ls">' + stopHtml(a[0]) + ' <small>' + esc(stopAlt(a[0])) + '</small></div>' +
-      '<div class="bus">' + badge(leg.tr.l, leg.tr.s) + (r.cat === 'free' ? '<span class="ftag">' + t('freeTag') + '</span>' : '<span class="ftag paid">' + t('paidTag') + '</span>') + '<span>' + esc(subName) + (leg.tr.n ? ' · ' + t('trip') + ' ' + esc(leg.tr.n) : '') + (leg.tr.d ? ' ' + esc(dayLabel(leg.tr.d)) : '') + ' · ' + nstops + ' ' + (lang === 'en' && nstops === 1 ? 'stop' : t('stops')) + '</span></div>' +
+      '<div class="bus">' + badge(leg.tr.l, leg.tr.s) + (r.cat === 'free' ? '<span class="ftag">' + t('freeTag') + '</span>' : '<span class="ftag paid">' + t('paidTag') + '</span>') + '<span>' + esc(subName) + (leg.tr.n ? ' · ' + t('trip') + ' ' + esc(leg.tr.n) : '') + ' · ' + nstops + ' ' + (lang === 'en' && nstops === 1 ? 'stop' : t('stops')) + '</span></div>' +
       '<div class="lt">' + arrTxt + '</div><div class="ls">' + stopHtml(b[0]) + ' <small>' + esc(stopAlt(b[0])) + '</small></div>';
   }
   function itinHtml(x) {
@@ -402,13 +416,17 @@
         var sidx = row[0];
         var hl = (sidx === hlFrom || sidx === hlTo) ? ' class="hl"' : '';
         if (isSki(sidx)) hl = hl ? ' class="hl ski"' : ' class="ski"';
-        h += '<tr' + hl + '><td class="stop">' + stopHtml(sidx, 'span') + '<small>' + esc(stopAlt(sidx)) + '</small></td>';
+        // A board/alight-only flag shared by every bus in the row is shown once, by the stop name.
+        var fs = cols.filter(function (x) { return x.c.t[ri] != null; }).map(function (x) { return x.c.f[ri] || 0; });
+        var rowF = fs.length && fs.every(function (f) { return f === fs[0]; }) ? fs[0] : 0;
+        var rowTag = rowF === 1 ? '<span class="fl rowfl">' + t('cellBoard') + '</span>' : rowF === 2 ? '<span class="fl rowfl">' + t('cellAlight') + '</span>' : '';
+        h += '<tr' + hl + '><td class="stop">' + stopHtml(sidx, 'span') + rowTag + '<small>' + esc(stopAlt(sidx)) + '</small></td>';
         cols.forEach(function (x) {
-          var v = x.c.t[ri], f = x.c.f[ri], av = x.c.a && x.c.a[ri];
-          var fl = f === 1 ? '<span class="fl">▲</span>' : f === 2 ? '<span class="fl">●</span>' : '';
+          var v = x.c.t[ri], f = rowF ? 0 : x.c.f[ri], av = x.c.a && x.c.a[ri];
+          var fl = f === 1 ? '<span class="fl">' + t('cellBoard') + '</span>' : f === 2 ? '<span class="fl">' + t('cellAlight') + '</span>' : '';
           var cls = (x.on ? '' : 'off ');
           if (v == null) h += '<td class="' + cls + 'no">—</td>';
-          else if (v === '') h += '<td class="' + cls + 'dn">' + fl + '↓</td>';
+          else if (v === '') h += '<td class="' + cls + 'dn">' + fl + t('cellPass') + '</td>';
           else if (av) h += '<td class="' + cls + '"><span class="ad">' + av + ' ' + t('arrS') + '</span>' + fl + v + ' ' + t('depS') + '</td>';
           else h += '<td class="' + cls + '">' + fl + v + '</td>';
         });
@@ -416,7 +434,7 @@
       });
       h += '</tbody></table></div></div>';
     });
-    h += '<div class="card legend"><span>' + t('lgBoard') + '</span><span>' + t('lgAlight') + '</span><span>' + t('lgDown') + '</span><span>' + t('lgNo') + '</span>' +
+    h += '<div class="card legend"><span>' + t('lgBoard') + '</span><span>' + t('lgDown') + '</span><span>' + t('lgNo') + '</span>' +
       (curLine === 'V' ? '<p>' + t('v2Legend') + '</p>' : '') + '</div>';
     $('#lineTables').innerHTML = h;
     syncUrl();
@@ -438,7 +456,7 @@
       '</table><p class="meta">Uber Taxi App</p></div>';
     h += '<div class="card info"><h2>' + t('legend') + '</h2><ul class="rules">' +
       '<li><span class="ftag">' + t('freeTag') + '</span> ' + t('freeRule') + '</li>' +
-      '<li>' + t('lgBoard') + '　' + t('lgAlight') + '</li>' +
+      '<li>' + t('lgBoard') + '</li>' +
       '<li>' + t('v2Legend') + '</li></ul></div>';
     $('#infoBody').innerHTML = h;
   }
