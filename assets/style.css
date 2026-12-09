@@ -31,7 +31,7 @@ button, input, select { font: inherit; color: inherit; }
 .foot .about:hover { background: var(--accent); color: #fff; }
 
 .tabs { display: flex; background: var(--accent); padding: 0 8px; gap: 4px; position: sticky; top: 0; z-index: 5; }
-.tabs button { flex: 1; background: none; border: 0; color: rgba(255,255,255,.85); padding: 10px 6px; cursor: pointer; border-bottom: 3px solid transparent; font-weight: 600; }
+.tabs button { flex: 1; min-width: 0; background: none; border: 0; color: rgba(255,255,255,.85); padding: 10px 6px; cursor: pointer; border-bottom: 3px solid transparent; font-weight: 600; }
 .tabs button.on { color: #fff; border-bottom-color: #fff; }
 
 main { max-width: 980px; margin: 0 auto; padding: 12px; }
@@ -138,3 +138,11 @@ table.tt .ad { display: block; font-size: .72rem; color: var(--muted); font-weig
 .ftag.paid { background: #fdf0e3; color: #a0561a; }
 ul.rules { margin: 0; padding-left: 1.1em; }
 ul.rules li { margin: 6px 0; }
+
+.aboutcard { text-align: center; padding: 28px 20px; }
+.aboutcard .aboutlogo { width: 220px; max-width: 70%; height: auto; }
+.aboutcard h2 { font-size: 1.1rem; margin: 14px 0 8px; }
+.aboutcard p { max-width: 34em; margin: 0 auto 18px; line-height: 1.7; color: var(--muted, #555); }
+.aboutbtn { display: inline-block; padding: 10px 20px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+.aboutbtn:hover { filter: brightness(1.08); }
+@media (max-width: 420px) { .tabs { padding: 0 4px; gap: 2px; } .tabs button { padding: 10px 2px; font-size: .86rem; } }
