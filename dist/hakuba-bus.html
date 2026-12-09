@@ -134,6 +134,11 @@ table.tt tr.hl.ski td, table.tt tr.hl.ski .stop { background: #fff7d6; }
 .hubchips button { border-color: #b9c6cf; background: #f4f7f9; color: var(--ink); font-size: .9rem; }
 .hubchips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 table.tt .ad { display: block; font-size: .72rem; color: var(--muted); font-weight: 500; }
+
+.ftag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: #e3f4e8; color: #1f7a3d; white-space: nowrap; }
+.ftag.paid { background: #fdf0e3; color: #a0561a; }
+ul.rules { margin: 0; padding-left: 1.1em; }
+ul.rules li { margin: 6px 0; }
 </style>
 </head>
 <body>
@@ -218,7 +223,11 @@ window.TT={"version":"2026-27 v2","skiOrder":[10,20,23,51,26,18,19,41,13,40,6,75
       board: '上車', alight: '下車', min: '分', xferAt: '在此轉乘，等候 {m} 分',
       approx: '依發車時間', approxTip: '只標示起點發車時間，請提早候車',
       directTag: '直達', xferTag: '轉乘 1 次', every: '約每 {n} 分鐘一班 {a}～{b}',
-      freeRule: '★ 免費滑雪場接駁巴士原則上只限「住宿設施 ↔ 滑雪場」使用，不可在免費接駁巴士之間轉乘；▲ 僅上車、● 僅下車。轉乘方案只列出包含付費路線（V / KN）的組合。',
+      freeRule: '免費滑雪場接駁巴士只能在「住宿附近的站點」和「滑雪場」之間搭乘，不能轉乘其他免費接駁巴士。',
+      freeTag: '免費接駁', paidTag: '付費',
+      freeNote: '標示「免費接駁」的班次：只能在住宿附近的站點和滑雪場之間搭乘，不能轉乘其他免費接駁巴士。',
+      xferNote: '轉乘方案都會搭配一段付費巴士（V 線或 KN 夜間巴士）。',
+      noneHint: '找不到班次時：免費接駁巴士只往返「住宿區 ↔ 滑雪場」，可以試著把上車站或下車站改成滑雪場。',
       laterDay: '之後沒有班次了，可勾選「顯示全天」。',
       onlyDate: '只顯示該日期行駛的班次', earlierHidden: '（已隱藏 {n} 個較早的班次）',
       stops: '站', trip: '班', period: '運行期間', phone: '電話', fare: '票價', freeFare: '免費（滑雪場接駁）',
@@ -241,7 +250,11 @@ window.TT={"version":"2026-27 v2","skiOrder":[10,20,23,51,26,18,19,41,13,40,6,75
       board: '乗車', alight: '降車', min: '分', xferAt: 'ここで乗換、待ち時間 {m} 分',
       approx: '発車時刻目安', approxTip: '始発の出発時刻のみ記載。早めにお待ちください',
       directTag: '直通', xferTag: '乗換1回', every: '約{n}分間隔 {a}～{b}',
-      freeRule: '★ 無料スキー場シャトルバスは原則スキー場発着～ご宿泊施設間のみご利用可能で、無料シャトル同士の乗り換えはできません。▲ 乗車のみ、● 降車のみ。乗換ルートは有料路線（V / KN）を含む組み合わせのみ表示します。',
+      freeRule: '無料スキー場シャトルバスは「宿泊施設周辺のバス停」と「スキー場」の間のみ利用でき、無料シャトル同士の乗り換えはできません。',
+      freeTag: '無料シャトル', paidTag: '有料',
+      freeNote: '「無料シャトル」の便は、宿泊施設周辺のバス停とスキー場の間のみ利用でき、他の無料シャトルへの乗り換えはできません。',
+      xferNote: '乗換ルートには必ず有料バス（V 線または KN ナイトバス）が含まれます。',
+      noneHint: '便が見つからない場合：無料シャトルは「宿泊エリア ↔ スキー場」のみ運行しています。乗車または降車をスキー場にしてお試しください。',
       laterDay: 'これ以降の便はありません。「終日表示」をチェックしてください。',
       onlyDate: '指定日に運行する便のみ表示', earlierHidden: '（それ以前の {n} 便を非表示）',
       stops: '停留所', trip: '便', period: '運行期間', phone: '電話', fare: '運賃', freeFare: '無料（スキー場シャトル）',
@@ -264,7 +277,11 @@ window.TT={"version":"2026-27 v2","skiOrder":[10,20,23,51,26,18,19,41,13,40,6,75
       board: 'Board', alight: 'Alight', min: 'min', xferAt: 'Transfer here, wait {m} min',
       approx: 'after', approxTip: 'Only the first departure time is published — wait early',
       directTag: 'Direct', xferTag: '1 transfer', every: 'About every {n} min, {a}–{b}',
-      freeRule: '★ Free ski-resort shuttles are basically for travel between your accommodation and the ski resort only; transfers between free shuttles are not allowed. ▲ boarding only, ● alighting only. Transfer options shown always include a paid line (V / KN).',
+      freeRule: 'Free ski-resort shuttles only run between stops near your accommodation and the ski resort, and you cannot transfer between free shuttles.',
+      freeTag: 'Free shuttle', paidTag: 'Paid',
+      freeNote: 'Services marked “Free shuttle” only run between stops near your accommodation and the ski resort; you cannot transfer to another free shuttle.',
+      xferNote: 'Every transfer option includes one paid bus (Line V or the KN night bus).',
+      noneHint: 'Nothing found? Free shuttles only run between lodging areas and ski resorts — try setting the From or To stop to a ski resort.',
       laterDay: 'No later services. Tick “Whole day” to see all.',
       onlyDate: 'Only services running on', earlierHidden: '({n} earlier services hidden)',
       stops: 'stops', trip: 'Trip', period: 'Operation period', phone: 'Phone', fare: 'Fare', freeFare: 'Free (ski resort shuttle)',
@@ -428,7 +445,7 @@ window.TT={"version":"2026-27 v2","skiOrder":[10,20,23,51,26,18,19,41,13,40,6,75
     var nstops = leg.j - leg.i;
     var subName = sub ? (L(sub)) : '';
     return '<div class="lt">' + depTxt + '</div><div class="ls">' + stopHtml(a[0]) + ' <small>' + esc(stopAlt(a[0])) + '</small></div>' +
-      '<div class="bus">' + badge(leg.tr.l, leg.tr.s) + '<span>' + esc(subName) + (leg.tr.n ? ' · ' + t('trip') + ' ' + esc(leg.tr.n) : '') + (leg.tr.d ? ' ' + esc(dayLabel(leg.tr.d)) : '') + ' · ' + nstops + ' ' + (lang === 'en' && nstops === 1 ? 'stop' : t('stops')) + '</span></div>' +
+      '<div class="bus">' + badge(leg.tr.l, leg.tr.s) + (r.cat === 'free' ? '<span class="ftag">' + t('freeTag') + '</span>' : '<span class="ftag paid">' + t('paidTag') + '</span>') + '<span>' + esc(subName) + (leg.tr.n ? ' · ' + t('trip') + ' ' + esc(leg.tr.n) : '') + (leg.tr.d ? ' ' + esc(dayLabel(leg.tr.d)) : '') + ' · ' + nstops + ' ' + (lang === 'en' && nstops === 1 ? 'stop' : t('stops')) + '</span></div>' +
       '<div class="lt">' + arrTxt + '</div><div class="ls">' + stopHtml(b[0]) + ' <small>' + esc(stopAlt(b[0])) + '</small></div>';
   }
   function itinHtml(x) {
@@ -468,10 +485,11 @@ window.TT={"version":"2026-27 v2","skiOrder":[10,20,23,51,26,18,19,41,13,40,6,75
     if (res.direct.length) h += res.direct.map(itinHtml).join('');
     else h += '<div class="empty">' + (res.hiddenDirect ? t('laterDay') : t('noResult')) + '</div>';
     if (res.xfer.length) {
-      h += '<div class="sectitle">' + t('transfer') + '</div>' + res.xfer.slice(0, 12).map(itinHtml).join('');
+      h += '<div class="sectitle">' + t('transfer') + '</div><div class="note info">' + t('xferNote') + '</div>' + res.xfer.slice(0, 12).map(itinHtml).join('');
     }
     var usesFree = res.direct.concat(res.xfer).some(function (x) { return x.legs.some(function (l) { return routeById[l.tr.l].cat === 'free'; }); });
-    if (usesFree || !res.xfer.length) h += '<div class="note info">' + t('freeRule') + '</div>';
+    if (!res.direct.length && !res.xfer.length && !res.hiddenDirect) h += '<div class="note info">' + t('noneHint') + '</div>';
+    else if (usesFree) h += '<div class="note info">' + t('freeNote') + '</div>';
     out.innerHTML = h;
   }
 
@@ -605,7 +623,10 @@ window.TT={"version":"2026-27 v2","skiOrder":[10,20,23,51,26,18,19,41,13,40,6,75
     h += '<div class="card info"><h2>' + t('taxi') + '</h2><table><tr><th>' + t('company') + '</th><th>' + t('area') + '</th><th>' + t('contact') + '</th></tr>' +
       TT.taxi.map(function (x) { var num = x.tel.match(/0\d{2,3}-\d{2,4}-\d{4}/)[0]; return '<tr><td>' + esc(L(x)) + '</td><td>' + esc(x.area) + '</td><td><a href="tel:' + num.replace(/-/g, '') + '">' + esc(x.tel) + '</a></td></tr>'; }).join('') +
       '</table><p class="meta">Uber Taxi App</p></div>';
-    h += '<div class="card info"><h2>' + t('legend') + '</h2><p class="legend"><span>' + t('lgBoard') + '</span><span>' + t('lgAlight') + '</span></p><p>' + t('freeRule') + '</p><p>' + t('v2Legend') + '</p></div>';
+    h += '<div class="card info"><h2>' + t('legend') + '</h2><ul class="rules">' +
+      '<li><span class="ftag">' + t('freeTag') + '</span> ' + t('freeRule') + '</li>' +
+      '<li>' + t('lgBoard') + '　' + t('lgAlight') + '</li>' +
+      '<li>' + t('v2Legend') + '</li></ul></div>';
     $('#infoBody').innerHTML = h;
   }
 
