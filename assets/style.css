@@ -99,3 +99,17 @@ table.tt .fl { font-size: .7rem; color: var(--muted); margin-right: 2px; }
 .routeinfo .meta { color: var(--muted); font-size: .84rem; }
 
 .foot { max-width: 980px; margin: 0 auto; padding: 4px 16px 28px; color: var(--muted); font-size: .8rem; }
+
+/* ski resort emphasis */
+.ski { color: #0b5d8f; font-weight: 800; }
+.skipick { margin-top: 10px; }
+.skilbl { font-size: .82rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+.skichips { display: flex; flex-wrap: wrap; gap: 6px; }
+.skichips button { border: 1.5px solid #9cc7e0; background: #eef7fc; color: #0b5d8f; border-radius: 999px; padding: 6px 11px; font-weight: 700; font-size: .85rem; cursor: pointer; min-height: 34px; }
+.skichips button.on { background: #0b5d8f; color: #fff; border-color: #0b5d8f; }
+table.tt tr.ski td, table.tt tr.ski .stop { background: #eef7fc; }
+table.tt tr.ski td { font-weight: 700; }
+table.tt tr.hl.ski td, table.tt tr.hl.ski .stop { background: #fff7d6; }
+.timerow { display: flex; gap: 6px; }
+.timerow input { flex: 1; min-width: 0; }
+.nowbtn { flex: none; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 8px; padding: 0 12px; font-weight: 700; cursor: pointer; min-height: 42px; }

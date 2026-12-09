@@ -10,7 +10,7 @@
       title: '白馬谷接駁巴士 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・轉乘查詢',
       tabPlan: '路線查詢', tabLines: '各路線時刻表', tabInfo: '票價・資訊',
       from: '上車站', to: '下車站', date: '日期', departAfter: '出發時間（之後）', allDay: '顯示全天',
-      choose: '— 請選擇車站 —', direct: '直達班次', transfer: '轉乘方案', freq: '循環接駁',
+      choose: '— 請選擇車站 —', now: '現在', skiPick: '⛷ 滑雪場（點選設為下車站）', skiGroup: '⛷ 滑雪場', skiTag: '滑雪場', direct: '直達班次', transfer: '轉乘方案', freq: '循環接駁',
       noResult: '這一天沒有符合條件的班次。', pickBoth: '請選擇上車站與下車站。', same: '上車站與下車站相同。',
       noService: '這一天沒有行駛中的路線（運行期間約為 2026/12/12～2027/3/31）。',
       board: '上車', alight: '下車', min: '分', xferAt: '在此轉乘，等候 {m} 分',
@@ -33,7 +33,7 @@
       title: 'Hakuba Valley Shuttle Bus', subtitle: 'Timetable 2026-27 · Journey planner',
       tabPlan: 'Journey', tabLines: 'Timetables', tabInfo: 'Fares & Info',
       from: 'From', to: 'To', date: 'Date', departAfter: 'Depart after', allDay: 'Whole day',
-      choose: '— Select a stop —', direct: 'Direct services', transfer: 'With a transfer', freq: 'Continuous shuttle',
+      choose: '— Select a stop —', now: 'Now', skiPick: '⛷ Ski resorts (tap to set as destination)', skiGroup: '⛷ Ski resorts', skiTag: 'Ski resort', direct: 'Direct services', transfer: 'With a transfer', freq: 'Continuous shuttle',
       noResult: 'No matching services on this day.', pickBoth: 'Please choose both stops.', same: 'Boarding and alighting stops are the same.',
       noService: 'No lines run on this date (season is roughly 2026/12/12 – 2027/3/31).',
       board: 'Board', alight: 'Alight', min: 'min', xferAt: 'Transfer here, wait {m} min',
@@ -68,6 +68,12 @@
   var routeById = {}; TT.routes.forEach(function (r) { routeById[r.id] = r; });
   var subById = {}; TT.routes.forEach(function (r) { r.subs.forEach(function (s) { subById[s.id] = s; }); });
   function stopName(i) { var s = TT.stops[i]; return lang === 'zh' ? s.zh : s.en; }
+  function isSki(i) { return TT.stops[i].a === 'ski'; }
+  function stopHtml(i, tag) {
+    tag = tag || 'b';
+    var n = esc(stopName(i));
+    return isSki(i) ? '<' + tag + ' class="ski">⛷ ' + n + '</' + tag + '>' : '<' + tag + '>' + n + '</' + tag + '>';
+  }
   function stopAlt(i) { var s = TT.stops[i]; return lang === 'zh' ? s.en : (s.ja || s.zh); }
   function toMin(hm) { if (!hm) return null; var p = hm.split(':'); return +p[0] * 60 + +p[1]; }
   function fmtMin(m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
@@ -194,9 +200,9 @@
     var arrTxt = b[1] ? b[1] : '<span class="approx">—</span>';
     var nstops = leg.j - leg.i;
     var subName = sub ? (lang === 'zh' ? sub.zh : sub.en) : '';
-    return '<div class="lt">' + depTxt + '</div><div class="ls"><b>' + esc(stopName(a[0])) + '</b> <small>' + esc(stopAlt(a[0])) + '</small></div>' +
+    return '<div class="lt">' + depTxt + '</div><div class="ls">' + stopHtml(a[0]) + ' <small>' + esc(stopAlt(a[0])) + '</small></div>' +
       '<div class="bus">' + badge(leg.tr.l, leg.tr.s) + '<span>' + esc(subName) + (leg.tr.n ? ' · ' + t('trip') + ' ' + esc(leg.tr.n) : '') + (leg.tr.d ? ' ' + esc(dayLabel(leg.tr.d)) : '') + ' · ' + nstops + ' ' + (lang === 'en' && nstops === 1 ? 'stop' : t('stops')) + '</span></div>' +
-      '<div class="lt">' + arrTxt + '</div><div class="ls"><b>' + esc(stopName(b[0])) + '</b> <small>' + esc(stopAlt(b[0])) + '</small></div>';
+      '<div class="lt">' + arrTxt + '</div><div class="ls">' + stopHtml(b[0]) + ' <small>' + esc(stopAlt(b[0])) + '</small></div>';
   }
   function itinHtml(x) {
     var depTxt = x.depExact ? fmtMin(x.dep) : '<span class="approx">' + t('approx') + '</span> ' + fmtMin(x.dep);
@@ -244,15 +250,34 @@
 
   // ---------- stop selects ----------
   function fillStops() {
-    var order = TT.stops.map(function (s, i) { return i; }).sort(function (a, b) { return stopName(a).localeCompare(stopName(b), lang === 'zh' ? 'zh-Hant' : 'en'); });
-    ['#from', '#to'].forEach(function (sel) {
-      var el = $(sel), v = el.value;
-      el.innerHTML = '<option value="">' + t('choose') + '</option>' + order.map(function (i) {
-        var alt = stopAlt(i);
-        return '<option value="' + i + '">' + esc(stopName(i)) + (alt && alt !== stopName(i) ? ' · ' + esc(alt) : '') + '</option>';
+    var loc = lang === 'zh' ? 'zh-Hant' : 'en';
+    var byArea = {};
+    TT.stops.forEach(function (st, i) { (byArea[st.a] = byArea[st.a] || []).push(i); });
+    Object.keys(byArea).forEach(function (a) { byArea[a].sort(function (x, y) { return stopName(x).localeCompare(stopName(y), loc); }); });
+    var areas = TT.areas.filter(function (a) { return a.id !== 'ski'; });
+    var ski = TT.areas.filter(function (a) { return a.id === 'ski'; });
+    function opts(order) {
+      return order.map(function (a) {
+        var lbl = a.id === 'ski' ? t('skiGroup') : (lang === 'zh' ? a.zh : a.en);
+        return '<optgroup label="' + esc(lbl) + '">' + (byArea[a.id] || []).map(function (i) {
+          var alt = stopAlt(i);
+          return '<option value="' + i + '">' + (isSki(i) ? '⛷ ' : '') + esc(stopName(i)) + (alt && alt !== stopName(i) ? ' · ' + esc(alt) : '') + '</option>';
+        }).join('') + '</optgroup>';
       }).join('');
+    }
+    [['#from', areas.concat(ski)], ['#to', ski.concat(areas)]].forEach(function (x) {
+      var el = $(x[0]), v = el.value;
+      el.innerHTML = '<option value="">' + t('choose') + '</option>' + opts(x[1]);
       el.value = v;
     });
+    renderSkiChips();
+  }
+  function renderSkiChips() {
+    var to = $('#to').value;
+    $('#skiLbl').textContent = t('skiPick');
+    $('#skiChips').innerHTML = TT.skiOrder.map(function (i) {
+      return '<button type="button" data-stop="' + i + '" class="' + (String(i) === to ? 'on' : '') + '">' + esc(stopName(i)) + '</button>';
+    }).join('');
   }
 
   // ---------- timetables ----------
@@ -277,7 +302,7 @@
       return '<button type="button" data-sub="' + s.id + '" style="--c:' + r.color + '" class="' + (s.id === curSub ? 'on' : '') + '">' + s.id + ' ' + esc(lang === 'zh' ? s.zh : s.en) + '</button>';
     }).join('') : '';
     var onlyDate = $('#lineDateOnly').checked;
-    var hlFrom = +$('#from').value, hlTo = +$('#to').value;
+    var hlFrom = $('#from').value === '' ? -1 : +$('#from').value, hlTo = $('#to').value === '' ? -1 : +$('#to').value;
     var sub = subById[curSub];
     var h = '';
     var groups = TT.groups.filter(function (g) { return g.s === curSub; });
@@ -302,7 +327,8 @@
       g.rows.forEach(function (row, ri) {
         var sidx = row[0];
         var hl = (sidx === hlFrom || sidx === hlTo) ? ' class="hl"' : '';
-        h += '<tr' + hl + '><td class="stop">' + esc(stopName(sidx)) + '<small>' + esc(stopAlt(sidx)) + '</small></td>';
+        if (isSki(sidx)) hl = hl ? ' class="hl ski"' : ' class="ski"';
+        h += '<tr' + hl + '><td class="stop">' + stopHtml(sidx, 'span') + '<small>' + esc(stopAlt(sidx)) + '</small></td>';
         cols.forEach(function (x) {
           var v = x.c.t[ri], f = x.c.f[ri];
           var fl = f === 1 ? '<span class="fl">▲</span>' : f === 2 ? '<span class="fl">●</span>' : '';
@@ -355,7 +381,7 @@
     renderAll();
   }
   function renderAll() {
-    if (curTab === 'plan') renderPlan();
+    if (curTab === 'plan') { renderPlan(); renderSkiChips(); }
     else if (curTab === 'lines') renderLines();
     else renderInfo();
     syncUrl();
@@ -385,6 +411,13 @@
   $$('.tabs button').forEach(function (b) { b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); }); });
   ['#from', '#to', '#time', '#allday'].forEach(function (s) { $(s).addEventListener('change', renderAll); });
   $('#date').addEventListener('change', function () { if ($('#date').value !== today) $('#allday').checked = true; renderAll(); });
+  $('#nowBtn').addEventListener('click', function () {
+    var d = new Date(); today = todayStr();
+    $('#date').value = today;
+    $('#time').value = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    $('#allday').checked = false; renderAll();
+  });
+  $('#skiChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { $('#to').value = b.getAttribute('data-stop'); renderAll(); } });
   $('#swap').addEventListener('click', function () { var a = $('#from').value; $('#from').value = $('#to').value; $('#to').value = a; renderAll(); });
   $('#lineChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { curLine = b.getAttribute('data-line'); curSub = null; renderLines(); } });
   $('#subChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { curSub = b.getAttribute('data-sub'); renderLines(); } });

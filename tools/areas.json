@@ -1,0 +1,22 @@
+{
+"_areas": [
+  ["ski", "滑雪場", "Ski resorts"],
+  ["echo", "Echoland・美空野區", "Echoland / Misorano area"],
+  ["happo", "白馬八方巴士總站周邊", "Hakuba Happo Bus Terminal area"],
+  ["sta", "JR 白馬站・八方口・瑞穗區", "JR Hakuba Sta. / Happo-guchi / Mizuho area"],
+  ["wadano", "和田野區", "Wadano area"],
+  ["iwatake", "岩岳・落倉區", "Iwatake / Ochikura area"],
+  ["goryu", "五龍・神城・Hakuba47 區", "Goryu / Kamishiro / Hakuba47 area"],
+  ["north", "栂池・乘鞍・小谷區", "Tsugaike / Norikura / Otari area"],
+  ["omachi", "大町・大町溫泉鄉區", "Omachi / Omachi Onsenkyo area"]
+],
+"ski": ["Happo Nakiyama Slope","Happo Gondola Lift","Happo Sakka Slope","Happo Kokusai Slope Evergreen","Hakuba Iwatake Snow Field","Tsugaike Gondola Lift","Kanenonaruoka Slope","Hakuba Cortina Snow Resort","Hakuba Norikura Onsen Snow Resort","Hakuba47 Mountain Resort","ABLE Hakuba GORYU ESCAL PLAZA","ABLE Hakuba GORYU IIMORI","White Resort HAKUBA SANOSAKA","Kashimayari Ski Resort Family Park (Nakatsuna Slope)","Kashimayari Ski Resort Family Park (Central Slope)","Jigatake Snow Resort"],
+"echo": ["Echoland (SPICY)","Echoland Main Str.","La Vigne Hakuba North Parking","Traumerei","Cultured","Jade Chalet","Misorano Rotary","Misorano Ent. (Ryusei Kaen)","Ryusei Kaen","Alpine Chalets Hakuba","Pension Minamijujisei","Hotel Oak Forest","Skala Inn","Courtyard By Marriott Hakuba","Hakuba Amber Resort by Jade Villa","Seven Eleven","Goryu Hon-dorinishi","Meteor","Hakuba Inn Bloom Parking"],
+"happo": ["Hakuba Happo Bus Terminal","Mount","Happo No.3 Parking","Happo No.3 Parking B","The Happo","Yamano Hotel","Panorama Hotel","Lion Café"],
+"sta": ["JR Hakuba Sta.","Hakuba Highland Hotel","Hotel Hakuba","Shirouma Pal House","Minamiya","Snowlines Lodge","Hotel La Vigne Hakuba"],
+"wadano": ["Hakuba Mominoki Hotel","Hakuba Tokyu Hotel","Gakuto Villas","SPICY Rentals Wadano,upper side","La Naige","Koharu Resort Hotel & Suites","Wadano Gateway","Hotel Ogiya","Hotel Keyakino-ki","Rakuten STAY VILLA Hakuba","Double Black Hotel"],
+"iwatake": ["Ochikura Jizo-mae","Sierra Resort Hotel Hakuba","Kirikubo Ent.","Shinden Kouminkan","The Gakusui","Suisha Goya","High Village Hakuba"],
+"north": ["Tsugaike Ent. (Uchikawa Sports)","Satomi","JR Minami Otari Sta."],
+"goryu": ["Kanemaru","Kitaharakan","JR Kamishiro Sta.","Hakuba Goryu Bus Stop","Goryu No.7 Parking","Hakuba Forest Ent.","Pals Inn Raicho","Rantanrirun","Bosco","Cook","Hotel St. Malte","Mont Blanc Hakuba","Nonnel","Juro Onsen","Hakuba47 Ent."],
+"omachi": ["ANA Holiday Inn Resort Shinano Omachi Kuroyon","Omachi Onsenkyo Ent.(Kurobeji)","Omachi Onsenkyo (Tateyama Prince Hotel Intersection)","Omachi Onsenkyo","JR Shinano Omachi Sta.","Yupuru Kizakiko","Kurobeji","Yakushinoyu","Kai Alps Hotel","Omachi Onsenkyo Ent.(Cafe Hinoki)","Alpine Route Hotel / Kanouya","Kurobe View Hotel","Ryokusuitei Keisui","Kurobe Kanko Hotel"]
+}
