@@ -11,7 +11,7 @@
       showMore: '顯示其餘 {n} 班 ▾',
       about: '關於 Travel & Bread →',
       title: '白馬谷接駁巴士 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・轉乘查詢',
-      tabPlan: '路線查詢', tabLines: '各路線時刻表', tabInfo: '票價・資訊', tabAbout: '關於我們', aboutTitle: '長野玩家・旅行麵包 Travel & Bread', aboutText: '這個時刻表由長野玩家・旅行麵包整理製作，希望幫助大家在白馬順利搭車、玩得開心。更多長野與白馬的旅遊資訊，歡迎到我們的網站。', aboutBtn: '前往 Travel & Bread 網站 →',
+      tabPlan: '路線查詢', tabLines: '各路線時刻表', tabInfo: '票價・資訊', tabExpress: '長野⇄白馬', tabAbout: '關於我們', aboutTitle: '長野玩家・旅行麵包 Travel & Bread', aboutText: '這個時刻表由長野玩家・旅行麵包整理製作，希望幫助大家在白馬順利搭車、玩得開心。更多長野與白馬的旅遊資訊，歡迎到我們的網站。', aboutBtn: '前往 Travel & Bread 網站 →',
       from: '上車站', to: '下車站', date: '日期', departAfter: '出發時間（之後）', allDay: '顯示全天',
       choose: '— 請選擇車站 —', now: '現在', arrS: '到', depS: '發', skiPick: '點選下方站點設為：', hubLbl: '主要站點', skiLbl2: '⛷ 滑雪場', skiFrom: '上車站', skiTo: '下車站', tagFrom: '上車', tagTo: '下車', skiGroup: '⛷ 滑雪場', skiTag: '滑雪場', direct: '直達班次', transfer: '轉乘方案', freq: '循環接駁',
       noResult: '這一天沒有符合條件的班次。', pickBoth: '請選擇上車站與下車站。', same: '上車站與下車站相同。',
@@ -41,7 +41,7 @@
       showMore: '残り {n} 便を表示 ▾',
       about: 'Travel & Bread について →',
       title: '白馬バレー シャトルバス 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・乗換検索',
-      tabPlan: '乗換検索', tabLines: '路線別時刻表', tabInfo: '運賃・案内', tabAbout: '私たちについて', aboutTitle: '長野玩家・旅行麵包 Travel & Bread', aboutText: 'この時刻表は長野玩家・旅行麵包（Travel & Bread）が作成しました。白馬でのバス移動に役立てば幸いです。長野・白馬の旅行情報は私たちのウェブサイトへどうぞ。', aboutBtn: 'Travel & Bread のサイトへ →',
+      tabPlan: '乗換検索', tabLines: '路線別時刻表', tabInfo: '運賃・案内', tabExpress: '長野⇄白馬', tabAbout: '私たちについて', aboutTitle: '長野玩家・旅行麵包 Travel & Bread', aboutText: 'この時刻表は長野玩家・旅行麵包（Travel & Bread）が作成しました。白馬でのバス移動に役立てば幸いです。長野・白馬の旅行情報は私たちのウェブサイトへどうぞ。', aboutBtn: 'Travel & Bread のサイトへ →',
       from: '乗車バス停', to: '降車バス停', date: '日付', departAfter: '出発時刻（以降）', allDay: '終日表示',
       choose: '— バス停を選択 —', now: '現在', arrS: '着', depS: '発', skiPick: '下のバス停をタップして設定：', hubLbl: '主要バス停', skiLbl2: '⛷ スキー場', skiFrom: '乗車', skiTo: '降車', tagFrom: '乗車', tagTo: '降車', skiGroup: '⛷ スキー場', skiTag: 'スキー場', direct: '直通便', transfer: '乗換ルート', freq: '循環シャトル',
       noResult: 'この日は条件に合う便がありません。', pickBoth: '乗車・降車バス停を選択してください。', same: '乗車と降車のバス停が同じです。',
@@ -71,7 +71,7 @@
       showMore: 'Show {n} more ▾',
       about: 'About Travel & Bread →',
       title: 'Hakuba Valley Shuttle Bus', subtitle: 'Timetable 2026-27 · Journey planner',
-      tabPlan: 'Journey', tabLines: 'Timetables', tabInfo: 'Fares & Info', tabAbout: 'About Us', aboutTitle: 'Travel & Bread (長野玩家・旅行麵包)', aboutText: 'This timetable was put together by Travel & Bread to help you get around Hakuba by bus. For more travel tips on Nagano and Hakuba, visit our website.', aboutBtn: 'Visit Travel & Bread →',
+      tabPlan: 'Journey', tabLines: 'Timetables', tabInfo: 'Fares & Info', tabExpress: 'Nagano ⇄ Hakuba', tabAbout: 'About Us', aboutTitle: 'Travel & Bread (長野玩家・旅行麵包)', aboutText: 'This timetable was put together by Travel & Bread to help you get around Hakuba by bus. For more travel tips on Nagano and Hakuba, visit our website.', aboutBtn: 'Visit Travel & Bread →',
       from: 'From', to: 'To', date: 'Date', departAfter: 'Depart after', allDay: 'Whole day',
       choose: '— Select a stop —', now: 'Now', arrS: 'arr.', depS: 'dep.', skiPick: 'Tap a stop below to set it as:', hubLbl: 'Main stops', skiLbl2: '⛷ Ski resorts', skiFrom: 'From', skiTo: 'To', tagFrom: 'From', tagTo: 'To', skiGroup: '⛷ Ski resorts', skiTag: 'Ski resort', direct: 'Direct services', transfer: 'With a transfer', freq: 'Continuous shuttle',
       noResult: 'No matching services on this day.', pickBoth: 'Please choose both stops.', same: 'Boarding and alighting stops are the same.',
@@ -462,7 +462,7 @@
   }
 
   // ---------- chrome ----------
-  var curTab = ['plan', 'lines', 'info', 'about'].indexOf(params.get('tab')) >= 0 ? params.get('tab') : 'plan';
+  var curTab = ['plan', 'lines', 'info', 'express', 'about'].indexOf(params.get('tab')) >= 0 ? params.get('tab') : 'plan';
   function applyLang() {
     document.documentElement.lang = { zh: 'zh-Hant', ja: 'ja', en: 'en' }[lang];
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
@@ -480,6 +480,7 @@
     if (curTab === 'plan') { renderPlan(); renderSkiChips(); }
     else if (curTab === 'lines') renderLines();
     else if (curTab === 'info') renderInfo();
+    else if (curTab === 'express') renderExpress();
     syncUrl();
   }
   function syncUrl() {
@@ -530,6 +531,165 @@
   $('#swap').addEventListener('click', function () { var a = $('#from').value; $('#from').value = $('#to').value; $('#to').value = a; renderAll(); });
   $('#lineChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { curLine = b.getAttribute('data-line'); curSub = null; renderLines(); } });
   $('#subChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { curSub = b.getAttribute('data-sub'); renderLines(); } });
+
+  // ---------- Nagano <-> Hakuba express bus (Alpico) ----------
+  var EXT = {
+    zh: {
+      title: '長野 ↔ 白馬 高速巴士專區',
+      lead: '從東京前往白馬，常見的方式是先搭北陸新幹線到長野站，再從長野站東口轉乘 Alpico 特急巴士前往白馬。巴士可到白馬八方巴士總站及白馬周邊地區。冬季時刻表適用期間：{p}。',
+      mustTitle: '特別注意：大部分班次需要預約',
+      must: [
+        '<b class="ok">免預約：</b>長野站東口 ↔ 白馬八方巴士總站的「直達車」（中途不停），去程每天 {d1} 班、回程 {d2} 班，到站牌直接搭乘即可。',
+        '<b class="ng">需預約：</b>要到岩岳、栂池、乘鞍、Cortina 等地的班次，全部都需要預約；從白馬各站（直達車除外）回長野的班次也全部需要預約。',
+        '<b class="ok">例外：</b>去程長野站 17:10、18:20 發的班次不需預約，可到白馬五龍、JR 白馬站、Snow Peak 和八方巴士總站。',
+        '<b class="ng">預約網站只能在日本境內連線使用</b>（海外網路無法開啟）。還沒抵達日本、無法預約時，請搭乘免預約的直達車。',
+        '預約請在始發站發車 30 分鐘前完成；客滿時只能改搭下一班，請提早到站牌。'
+      ],
+      ruleTitle: '只能用在長野 ↔ 白馬之間',
+      rule: '往白馬方向的車，白馬各站只能下車；往長野方向的車，白馬各站只能上車。在白馬村內移動（例如白馬站到栂池），請改搭白馬谷接駁巴士。',
+      rulePlan: '查詢白馬村內接駁巴士 →',
+      down: '長野 → 白馬', up: '白馬 → 長野',
+      fAll: '全部班次', fFree: '只看免預約', fRsv: '只看需預約', allStops: '顯示所有站',
+      type: { r: '需預約', s: '需預約・特定日', d: '直達・免預約', n: '免預約' },
+      typeCol: '類型', busNo: '便號', board: '上車', alight: '下車', none: '這個條件下沒有班次。',
+      special: '「特定日」班次：12/12～3/22 的週六、週日、國定假日，以及 12/29～1/3 每天行駛。平日（12/29～1/3 除外）另有八方 6:30 發、開往長野縣廳・長野巴士總站的班次（不在上表）。',
+      tableNote: '「—」表示不停靠或該班不經過。天候與路況可能造成延誤。',
+      fareTitle: '票價（單程・大人）', fareFrom: '從長野站東口／Hotel Metropolitan 長野到',
+      fareNote: '兒童（小學生）與幼兒（1～6 歲以下）半價，未滿 1 歲免費。依官方運賃表（2025/12/13 改正）。',
+      rsvTitle: '預約與購票方式',
+      rsv: [
+        '<b>需預約的班次：</b>在官方預約網站 Highway Bus.com 預約（只能在日本境內連線）。乘車日 2 個月前的同一天早上 4:00 開放預約，最晚在始發站發車 30 分鐘前完成；發車 15 分鐘前要買好車票。',
+        '<b>免預約的班次：</b>在站牌向工作人員買票，或上車後在車上買票。',
+        '<b>付款：</b>車上可用信用卡感應支付（Visa、JCB、American Express、Diners、Discover）。',
+        '<b>售票處：</b>JR 長野站 2 樓綠色窗口內的售票機（6:00～20:00，現金・信用卡・交通 IC 卡）；Alpico 長野站前案內所（West Plaza 大樓 1 樓，6:20～19:00）；Alpico 白馬營業所（8:00～18:00）。'
+      ],
+      rsvBtn: '前往預約網站（需在日本境內）', officialBtn: 'Alpico 官方頁面', enBtn: 'Alpico English',
+      onTitle: '車上設備', on: '4 列座椅、免費 Wi-Fi（每次 180 分鐘）。<b>沒有廁所，中途不休息</b>，請在上車前先上廁所。沒有插座。',
+      src: '資料來源：Alpico 交通官方網站與冬季時刻表（{e} 版）、運賃表。實際以官方公告為準。'
+    },
+    ja: {
+      title: '長野 ↔ 白馬 高速バス',
+      lead: '東京から白馬へは、北陸新幹線で長野駅まで行き、長野駅東口からアルピコ交通の特急バスに乗り換えるのが一般的です。白馬八方バスターミナルや白馬周辺へ運行しています。冬ダイヤ：{p}。',
+      mustTitle: 'ご注意：ほとんどの便は予約制です',
+      must: [
+        '<b class="ok">予約不要：</b>長野駅東口 ↔ 白馬八方バスターミナルの「直通便」（途中停車なし）。長野発 {d1} 便・白馬発 {d2} 便。バス停で直接ご乗車いただけます。',
+        '<b class="ng">予約制：</b>岩岳・栂池・乗鞍・コルチナ方面の便はすべて予約制です。白馬各停留所から長野へ向かう便も、直通便を除きすべて予約制です。',
+        '<b class="ok">例外：</b>長野駅 17:10・18:20 発の便は予約不要で、白馬五竜・白馬駅・スノーピーク・八方バスターミナルに停車します。',
+        '<b class="ng">予約サイトは日本国内からのみ利用できます</b>（海外のネットワークからは開けません）。来日前で予約できない場合は、予約不要の直通便をご利用ください。',
+        '予約は始発の発車 30 分前まで。満席の場合は次の便のご案内となります。バス停にはお早めにお越しください。'
+      ],
+      ruleTitle: '長野 ↔ 白馬間のみご利用いただけます',
+      rule: '白馬行きは白馬の各停留所で降車のみ、長野行きは白馬の各停留所で乗車のみです。白馬村内の移動（例：白馬駅 → 栂池）には白馬バレーのシャトルバスをご利用ください。',
+      rulePlan: '白馬村内のシャトルバスを検索 →',
+      down: '長野 → 白馬', up: '白馬 → 長野',
+      fAll: 'すべての便', fFree: '予約不要のみ', fRsv: '予約制のみ', allStops: '全停留所を表示',
+      type: { r: '予約制', s: '予約制・特定日', d: '直通・予約不要', n: '予約不要' },
+      typeCol: '種別', busNo: '便番号', board: '乗車', alight: '降車', none: '該当する便はありません。',
+      special: '「特定日」の便：12/12～3/22 の土日祝、および 12/29～1/3 の毎日運行。平日（12/29～1/3 を除く）は、白馬八方 6:30 発 長野県庁・長野バスターミナル行きもあります（上表には未掲載）。',
+      tableNote: '「—」は停車しない、または経由しない便です。天候・道路状況により遅れる場合があります。',
+      fareTitle: '運賃（片道・大人）', fareFrom: '長野駅東口／ホテルメトロポリタン長野から',
+      fareNote: '小児（小学生）・幼児（1～6 歳未満）は半額、1 歳未満は無料。2025/12/13 改正の運賃表によります。',
+      rsvTitle: '予約・乗車券',
+      rsv: [
+        '<b>予約制の便：</b>ハイウェイバスドットコムで予約（日本国内からのみ利用可）。乗車日の 2 か月前の同日 4:00 から受付、始発の発車 30 分前まで。発車 15 分前までに乗車券をお求めください。',
+        '<b>予約不要の便：</b>のりば係員またはバス車内で乗車券をお求めください。',
+        '<b>お支払い：</b>車内でクレジットカードのタッチ決済（Visa・JCB・American Express・Diners・Discover）が使えます。',
+        '<b>窓口・券売機：</b>JR 長野駅 2 階 みどりの窓口内 券売機（6:00～20:00、現金・クレジット・交通系 IC）、アルピコ交通 長野駅前案内所（ウエストプラザビル 1 階、6:20～19:00）、アルピコ交通 白馬営業所（8:00～18:00）。'
+      ],
+      rsvBtn: '予約サイトへ（日本国内のみ）', officialBtn: 'アルピコ交通 公式ページ', enBtn: 'Alpico English',
+      onTitle: '車内設備', on: '4 列シート、無料 Wi-Fi（1 回 180 分）。<b>トイレなし・途中休憩なし</b>のため、乗車前にお済ませください。コンセントはありません。',
+      src: '出典：アルピコ交通 公式サイト、冬ダイヤ時刻表（{e} 版）・運賃表。最新情報は公式発表をご確認ください。'
+    },
+    en: {
+      title: 'Nagano ↔ Hakuba Express Bus',
+      lead: 'From Tokyo, most people take the Hokuriku Shinkansen to Nagano and change to the Alpico express bus at Nagano Station’s East exit. The bus serves Hakuba Happo Bus Terminal and the Hakuba area. Winter timetable: {p}.',
+      mustTitle: 'Important: most buses need a reservation',
+      must: [
+        '<b class="ok">No reservation:</b> the “Direct” buses between Nagano Sta. East exit and Hakuba Happo Bus Terminal (non-stop) — {d1} a day to Hakuba, {d2} to Nagano. Just go to the stop.',
+        '<b class="ng">Reservation required:</b> every bus to Iwatake, Tsugaike, Norikura or Cortina, and every bus from Hakuba stops back to Nagano except the Direct ones.',
+        '<b class="ok">Exception:</b> the 17:10 and 18:20 buses from Nagano need no reservation; they stop at Hakuba Goryu, Hakuba Sta., Snow Peak and Happo Bus Terminal.',
+        '<b class="ng">The booking site only works from inside Japan</b> (it does not open from overseas networks). If you cannot book before you arrive, take a Direct bus.',
+        'Book at least 30 minutes before the bus leaves its first stop. If a bus is full you will have to take the next one, so arrive early.'
+      ],
+      ruleTitle: 'Only for travel between Nagano and Hakuba',
+      rule: 'Towards Hakuba you can only get off at Hakuba stops; towards Nagano you can only get on. To travel within Hakuba (e.g. Hakuba Sta. → Tsugaike), use the Hakuba Valley shuttle buses.',
+      rulePlan: 'Search Hakuba shuttle buses →',
+      down: 'Nagano → Hakuba', up: 'Hakuba → Nagano',
+      fAll: 'All buses', fFree: 'No reservation', fRsv: 'Reservation only', allStops: 'Show all stops',
+      type: { r: 'Reservation', s: 'Reservation · specific days', d: 'Direct · no reservation', n: 'No reservation' },
+      typeCol: 'Type', busNo: 'Bus no.', board: 'board', alight: 'alight', none: 'No buses match.',
+      special: '“Specific days”: Sat, Sun & holidays from 12/12 to 3/22, and daily 12/29–1/3. On other weekdays (except 12/29–1/3) a 6:30 bus runs from Hakuba Happo to Nagano Prefectural Office / Nagano Bus Terminal (not in the table).',
+      tableNote: '“—” means the bus does not stop there. Weather and road conditions can cause delays.',
+      fareTitle: 'Fares (one way, adult)', fareFrom: 'From Nagano Sta. East exit / Hotel Metropolitan Nagano to',
+      fareNote: 'Children (elementary school) and infants aged 1–5: half fare; under 1: free. Fare table revised 2025/12/13.',
+      rsvTitle: 'Booking & tickets',
+      rsv: [
+        '<b>Reservation buses:</b> book on Highway Bus.com (only accessible from inside Japan). Booking opens at 4:00, two months before the travel date, and closes 30 minutes before the bus leaves its first stop. Buy your ticket at least 15 minutes before departure.',
+        '<b>No-reservation buses:</b> buy a ticket from the staff at the stop or on the bus.',
+        '<b>Payment:</b> contactless credit cards (Visa, JCB, American Express, Diners, Discover) on board.',
+        '<b>Ticket offices:</b> ticket machines in the JR ticket office (Midori-no-madoguchi), JR Nagano Sta. 2F (6:00–20:00; cash, card, IC cards); Alpico Nagano Station Information Center (West Plaza Bldg 1F, 6:20–19:00); Alpico Hakuba office (8:00–18:00).'
+      ],
+      rsvBtn: 'Booking site (inside Japan only)', officialBtn: 'Alpico official page', enBtn: 'Alpico English',
+      onTitle: 'On board', on: '4-across seats, free Wi-Fi (180 min per session). <b>No toilet and no rest stop</b> — use the toilet before boarding. No power outlets.',
+      src: 'Source: Alpico Kotsu official website, winter timetable ({e} edition) and fare table. Check official announcements for changes.'
+    }
+  };
+  var exFilter = 'all', exAll = false;
+  var EX_KEY = { down: ['nagano', 'goryu', 'sta', 'snowpeak', 'happo', 'iwatake', 'shinden', 'tsugaike', 'norikura', 'cortina'],
+                 up: ['cortina', 'tsugaike', 'shinden', 'iwatake', 'happo', 'snowpeak', 'sta', 'goryu', 'nagano', 'zenkoji'] };
+  function renderExpress() {
+    var X = window.EXPRESS, T = EXT[lang];
+    if (!X) return;
+    var md = function (d) { return d.slice(0, 4) + '/' + +d.slice(5, 7) + '/' + +d.slice(8, 10); };
+    var nDirect = function (id) { return X.dirs.filter(function (d) { return d.id === id; })[0].buses.filter(function (b) { return b.type === 'd'; }).length; };
+    var sName = function (k) { return esc(X.stops[k][lang] || X.stops[k].en); };
+    var SHORT = { snowpeak: 'Snow Peak', metro: 'Metropolitan', escal: { zh: '五龍 Escal', ja: 'エスカルプラザ', en: 'Escal Plaza' }, iwatake: { zh: '岩岳滑雪場', ja: '岩岳MR', en: 'Iwatake MR' }, miasa: { zh: '美麻', ja: '美麻', en: 'Miasa' }, sansan: { zh: 'Sansan Park', ja: 'サンサンパーク', en: 'Sansan Park' }, nagano: { zh: '長野站東口', ja: '長野駅東口', en: 'Nagano Sta.' } };
+    var hName = function (k) { var v = SHORT[k]; return v ? esc(typeof v === 'string' ? v : v[lang]) : sName(k); };
+    var h = '<div class="card exhead"><h2>' + esc(T.title) + '</h2><p>' + esc(T.lead.replace('{p}', md(X.period[0]) + '～' + md(X.period[1]))) + '</p></div>';
+    h += '<div class="card exalert"><h3>⚠ ' + esc(T.mustTitle) + '</h3><ul>' +
+      T.must.map(function (m) { return '<li>' + m.replace('{d1}', nDirect('down')).replace('{d2}', nDirect('up')) + '</li>'; }).join('') +
+      '</ul><a class="exbtn" href="' + X.links.reserve + '" target="_blank" rel="noopener">' + esc(T.rsvBtn) + ' ↗</a></div>';
+    h += '<div class="card exrule"><b>' + esc(T.ruleTitle) + '</b><p>' + esc(T.rule) + '</p><button type="button" class="linkbtn" data-goto="plan">' + esc(T.rulePlan) + '</button></div>';
+    h += '<div class="card"><div class="exctl"><div class="seg" role="group">' +
+      [['all', T.fAll], ['free', T.fFree], ['rsv', T.fRsv]].map(function (f) {
+        return '<button type="button" data-exf="' + f[0] + '" class="' + (exFilter === f[0] ? 'on' : '') + '">' + esc(f[1]) + '</button>'; }).join('') +
+      '</div><label class="chk"><input type="checkbox" id="exAll"' + (exAll ? ' checked' : '') + '> ' + esc(T.allStops) + '</label></div>';
+    X.dirs.forEach(function (d) {
+      var idx = d.stops.map(function (s, i) { return i; }).filter(function (i) { return exAll || EX_KEY[d.id].indexOf(d.stops[i]) >= 0; });
+      var buses = d.buses.filter(function (b) {
+        var free = b.type === 'd' || b.type === 'n';
+        return exFilter === 'all' || (exFilter === 'free' ? free : !free);
+      });
+      h += '<h3 class="exdir">' + esc(d.id === 'down' ? T.down : T.up) + '</h3>';
+      if (!buses.length) { h += '<div class="empty">' + esc(T.none) + '</div>'; return; }
+      h += '<div class="ttscroll"><table class="tt ex"><thead><tr><th class="stop">' + esc(T.typeCol) + '</th>' +
+        idx.map(function (i) {
+          var f = d.flags[i];
+          return '<th>' + hName(d.stops[i]) + (f ? '<span class="exfl">' + esc(f === 1 ? T.board : T.alight) + '</span>' : '') + '</th>'; }).join('') +
+        '</tr></thead><tbody>' + buses.map(function (b) {
+          var free = b.type === 'd' || b.type === 'n';
+          return '<tr class="' + (free ? 'free' : 'rsv') + '"><td class="stop"><span class="extag ' + b.type + '">' + esc(T.type[b.type]) + '</span>' +
+            (b.no ? '<small>' + esc(T.busNo) + ' ' + b.no + '</small>' : '') + '</td>' +
+            idx.map(function (i) { return '<td>' + (b.t[i] || '<span class="no">—</span>') + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>';
+    });
+    h += '<p class="exnote">' + esc(T.special) + '</p><p class="exnote">' + esc(T.tableNote) + '</p></div>';
+    h += '<div class="card"><h3>' + esc(T.fareTitle) + '</h3><p class="exnote">' + esc(T.fareFrom) + '</p><table class="exfare"><tbody>' +
+      X.fares.map(function (f) { return '<tr><td>' + f[0].map(sName).join('、') + '</td><td class="yen">¥' + f[1].toLocaleString('en') + '</td></tr>'; }).join('') +
+      '</tbody></table><p class="exnote">' + esc(T.fareNote) + '</p></div>';
+    h += '<div class="card"><h3>' + esc(T.rsvTitle) + '</h3><ul class="rules">' + T.rsv.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' +
+      '<div class="exlinks"><a class="exbtn" href="' + X.links.reserve + '" target="_blank" rel="noopener">' + esc(T.rsvBtn) + ' ↗</a>' +
+      '<a class="exbtn ghost" href="' + X.links.official + '" target="_blank" rel="noopener">' + esc(T.officialBtn) + ' ↗</a>' +
+      '<a class="exbtn ghost" href="' + X.links.english + '" target="_blank" rel="noopener">' + esc(T.enBtn) + ' ↗</a></div></div>';
+    h += '<div class="card"><h3>' + esc(T.onTitle) + '</h3><p>' + T.on + '</p></div>';
+    h += '<p class="exsrc">' + esc(T.src.replace('{e}', X.edition.replace(/-/g, '/'))) + '</p>';
+    $('#expressBody').innerHTML = h;
+  }
+  $('#expressBody').addEventListener('click', function (e) {
+    var f = e.target.closest('[data-exf]'); if (f) { exFilter = f.getAttribute('data-exf'); renderExpress(); return; }
+    var g = e.target.closest('[data-goto]'); if (g) { showTab(g.getAttribute('data-goto')); window.scrollTo(0, 0); }
+  });
+  $('#expressBody').addEventListener('change', function (e) { if (e.target.id === 'exAll') { exAll = e.target.checked; renderExpress(); } });
   $('#lineDateOnly').addEventListener('change', renderLines);
   $('#results').addEventListener('click', function (e) {
     var b = e.target.closest('.morebtn'); if (!b) return;

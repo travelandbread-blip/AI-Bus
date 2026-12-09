@@ -6,7 +6,7 @@
 <title>白馬谷接駁巴士時刻表 2026-27｜Hakuba Valley Shuttle Bus Timetable</title>
 <meta name="claude:search" content="Trilingual (Chinese / Japanese / English) shuttle bus timetable and journey planner for the Hakuba Valley ski area, 2026-27 season. Pick a boarding and alighting stop and a date to see direct buses and one-transfer options, or browse each line's full timetable grid. Teal header with tabs for journey search, line timetables and fares/contacts.">
 <meta name="description" content="白馬谷接駁巴士 2026-27 時刻表、轉乘查詢（中文 / English）。Hakuba Valley shuttle bus timetable and journey planner.">
-<link rel="stylesheet" href="assets/style.css?v=326d5d6c">
+<link rel="stylesheet" href="assets/style.css?v=3c3efd24">
 </head>
 <body>
 <div class="brandbar">
@@ -28,6 +28,7 @@
   <button type="button" role="tab" data-tab="plan" data-i18n="tabPlan"></button>
   <button type="button" role="tab" data-tab="lines" data-i18n="tabLines"></button>
   <button type="button" role="tab" data-tab="info" data-i18n="tabInfo"></button>
+  <button type="button" role="tab" data-tab="express" data-i18n="tabExpress"></button>
   <button type="button" role="tab" data-tab="about" data-i18n="tabAbout"></button>
 </nav>
 
@@ -64,6 +65,9 @@
   <section id="tab-info" class="panel" hidden>
     <div id="infoBody"></div>
   </section>
+  <section id="tab-express" class="panel" hidden>
+    <div id="expressBody"></div>
+  </section>
   <section id="tab-about" class="panel" hidden>
     <div class="card aboutcard">
       <img class="aboutlogo" src="assets/logo.webp?v=270c35a0" width="345" height="150" alt="長野玩家 旅行麵包 Travel &amp; Bread">
@@ -81,6 +85,7 @@
 </footer>
 
 <script src="assets/data.js?v=c8b61d7d"></script>
-<script src="assets/app.js?v=c2bc9091"></script>
+<script src="assets/express.js?v=b1e7f3fc"></script>
+<script src="assets/app.js?v=7a0b49ad"></script>
 </body>
 </html>

@@ -18,3 +18,13 @@ python3 tools/verify.py   /tmp/lines.json /tmp/raw.json      # 檢查：PDF 每�
 - 中文站名在 `zh.json`（新站名未翻譯時會顯示日文）。
 
 After changing anything in `assets/`, run `python3 tools/stamp.py` (adds `?v=` version stamps so visitors never get an old cached file), then `python3 tools/bundle.py`.
+
+## Alpico Nagano ↔ Hakuba express bus (專區)
+
+Source: the winter timetable PDF on https://www.alpico.co.jp/traffic/express/nagano_hakuba/ (not committed).
+
+    python3 tools/alpico_extract.py winter_tt.pdf winter.json
+    python3 tools/alpico_build.py winter.json assets/express.js
+
+Bus types come from the PDF's text colours (green = reservation, blue = direct, no reservation,
+black = no reservation); the column table in `alpico_build.py` must be re-checked whenever the PDF changes.
