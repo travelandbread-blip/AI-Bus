@@ -10,6 +10,12 @@ html = html.replace('<script src="assets/data.js"></script>', '<script>\n' + rd(
 html = html.replace('<script src="assets/app.js"></script>', '<script>\n' + rd('assets/app.js') + '</script>')
 assert 'assets/' not in html
 os.makedirs(os.path.join(root, 'dist'), exist_ok=True)
-out = os.path.join(root, 'dist', 'hakuba-bus.html')
-open(out, 'w', encoding='utf-8').write(html)
-print(out, len(html.encode()), 'bytes')
+# hakuba-bus.html picks the language from the browser; -zh/-ja/-en default to one language
+# (for site builders such as Google Sites where URL parameters cannot be used)
+for suffix, lang in (('', None), ('-zh', 'zh'), ('-ja', 'ja'), ('-en', 'en')):
+    h = html
+    if lang:
+        h = h.replace('<script>\n', '<script>window.HV_LANG = "%s";</script>\n<script>\n' % lang, 1)
+    out = os.path.join(root, 'dist', 'hakuba-bus%s.html' % suffix)
+    open(out, 'w', encoding='utf-8').write(h)
+    print(out, len(h.encode()), 'bytes')

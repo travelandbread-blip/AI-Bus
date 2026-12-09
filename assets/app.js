@@ -77,7 +77,7 @@
     }
   };
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-  var lang = (I18N[store.get('hvLang')] && store.get('hvLang')) || ((function (n) { n = (n || '').toLowerCase(); return n.indexOf('zh') === 0 ? 'zh' : n.indexOf('ja') === 0 ? 'ja' : 'en'; })(navigator.language));
+  var lang = (I18N[store.get('hvLang')] && store.get('hvLang')) || (I18N[window.HV_LANG] && window.HV_LANG) || ((function (n) { n = (n || '').toLowerCase(); return n.indexOf('zh') === 0 ? 'zh' : n.indexOf('ja') === 0 ? 'ja' : 'en'; })(navigator.language));
   var params = new URLSearchParams(location.search);
   if (I18N[params.get('lang')]) lang = params.get('lang');
   function t(k, vars) {
