@@ -855,8 +855,6 @@ window.EXPRESS = {"stops":{"metro":{"ja":"ホテルメトロポリタン長野",
         '<b class="ng">預約網站只能在日本境內連線使用</b>（海外網路無法開啟）。還沒抵達日本、無法預約時，請搭乘免預約的直達車。',
         '預約請在始發站發車 30 分鐘前完成；客滿時只能改搭下一班，請提早到站牌。'
       ],
-      ruleTitle: '只能用在長野 ↔ 白馬之間',
-      rule: '白馬各站之間不能互相搭乘（例如白馬站到栂池）。',
       rulePlan: '查詢白馬村內滑雪接駁 →',
       down: '長野 → 白馬', up: '白馬 → 長野',
       fAll: '全部班次', fFree: '只看免預約', fRsv: '只看需預約', allStops: '顯示所有站',
@@ -889,8 +887,6 @@ window.EXPRESS = {"stops":{"metro":{"ja":"ホテルメトロポリタン長野",
         '<b class="ng">予約サイトは日本国内からのみ利用できます</b>（海外のネットワークからは開けません）。来日前で予約できない場合は、予約不要の直通便をご利用ください。',
         '予約は始発の発車 30 分前まで。満席の場合は次の便のご案内となります。バス停にはお早めにお越しください。'
       ],
-      ruleTitle: '長野 ↔ 白馬間のみご利用いただけます',
-      rule: '白馬の停留所どうしの移動には使えません（例：白馬駅 → 栂池）。',
       rulePlan: '白馬村内のスキーシャトルを検索 →',
       down: '長野 → 白馬', up: '白馬 → 長野',
       fAll: 'すべての便', fFree: '予約不要のみ', fRsv: '予約制のみ', allStops: '全停留所を表示',
@@ -923,8 +919,6 @@ window.EXPRESS = {"stops":{"metro":{"ja":"ホテルメトロポリタン長野",
         '<b class="ng">The booking site only works from inside Japan</b> (it does not open from overseas networks). If you cannot book before you arrive, take a Direct bus.',
         'Book at least 30 minutes before the bus leaves its first stop. If a bus is full you will have to take the next one, so arrive early.'
       ],
-      ruleTitle: 'Only for travel between Nagano and Hakuba',
-      rule: 'You cannot ride it between two Hakuba stops (e.g. Hakuba Sta. → Tsugaike).',
       rulePlan: 'Find a ski shuttle within Hakuba →',
       down: 'Nagano → Hakuba', up: 'Hakuba → Nagano',
       fAll: 'All buses', fFree: 'No reservation', fRsv: 'Reservation only', allStops: 'Show all stops',
@@ -962,7 +956,7 @@ window.EXPRESS = {"stops":{"metro":{"ja":"ホテルメトロポリタン長野",
     h += '<div class="card exalert"><h3>⚠ ' + esc(T.mustTitle) + '</h3><ul>' +
       T.must.map(function (m) { return '<li>' + m.replace('{d1}', nDirect('down')).replace('{d2}', nDirect('up')) + '</li>'; }).join('') +
       '</ul><a class="exbtn" href="' + X.links.reserve + '" target="_blank" rel="noopener">' + esc(T.rsvBtn) + ' ↗</a></div>';
-    h += '<div class="card exrule"><b>' + esc(T.ruleTitle) + '</b><p>' + esc(T.rule) + '</p><button type="button" class="linkbtn" data-goto="plan">' + esc(T.rulePlan) + '</button></div>';
+    h += '<div class="card exrule"><button type="button" class="linkbtn" data-goto="plan">' + esc(T.rulePlan) + '</button></div>';
     // ---- search ----
     var D = X.dirs.filter(function (d) { return d.id === exDir; })[0];
     var fi = D.stops.indexOf(exFrom), ti = D.stops.indexOf(exTo);
