@@ -1,0 +1,15 @@
+# 資料轉換流程 / Data pipeline
+
+從官方 PDF 時刻表重新產生 `assets/data.js`（PDF 改版時使用）：
+
+```bash
+pip install pymupdf
+python3 tools/extract.py 26-27-New-Timetable_v2.pdf /tmp/lines.json
+python3 tools/parse.py   /tmp/lines.json /tmp/blocks.json   # 依表頭座標切出每張表
+python3 tools/build.py   /tmp/blocks.json /tmp/raw.json     # 組成每一班車與站點
+python3 tools/finalize.py /tmp/raw.json assets/data.js      # 合併路線資訊與中文站名
+```
+
+- `build.py` 的 `MAP` 以表頭座標對應路線（如 `T1`）；PDF 版面變動時需更新。
+- 路線名稱、運行期間、票價、電話、注意事項寫在 `finalize.py`。
+- 中文站名在 `zh.json`（新站名未翻譯時會顯示日文）。

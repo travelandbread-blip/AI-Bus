@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白馬谷接駁巴士時刻表 2026-27｜Hakuba Valley Shuttle Bus Timetable</title>
+<meta name="description" content="白馬谷接駁巴士 2026-27 時刻表、轉乘查詢（中文 / English）。Hakuba Valley shuttle bus timetable and journey planner.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1 data-i18n="title"></h1>
+    <p class="sub" data-i18n="subtitle"></p>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="zh">中文</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button type="button" role="tab" data-tab="plan" data-i18n="tabPlan"></button>
+  <button type="button" role="tab" data-tab="lines" data-i18n="tabLines"></button>
+  <button type="button" role="tab" data-tab="info" data-i18n="tabInfo"></button>
+</nav>
+
+<main>
+  <section id="tab-plan" class="panel">
+    <form id="planForm" class="card form" autocomplete="off">
+      <div class="stopsel">
+        <label><span data-i18n="from"></span>
+          <select id="from"></select></label>
+        <button type="button" id="swap" class="swap" aria-label="swap">⇅</button>
+        <label><span data-i18n="to"></span>
+          <select id="to"></select></label>
+      </div>
+      <div class="row2">
+        <label><span data-i18n="date"></span><input type="date" id="date" min="2026-12-01" max="2027-04-30"></label>
+        <label><span data-i18n="departAfter"></span><input type="time" id="time" step="300"></label>
+        <label class="chk"><input type="checkbox" id="allday"> <span data-i18n="allDay"></span></label>
+      </div>
+    </form>
+    <div id="results"></div>
+  </section>
+
+  <section id="tab-lines" class="panel" hidden>
+    <div class="card">
+      <div id="lineChips" class="chips"></div>
+      <div id="lineHead"></div>
+      <div id="subChips" class="chips small"></div>
+      <label class="chk filt"><input type="checkbox" id="lineDateOnly"> <span data-i18n="onlyDate"></span> <span id="lineDateLbl"></span></label>
+    </div>
+    <div id="lineTables"></div>
+  </section>
+
+  <section id="tab-info" class="panel" hidden>
+    <div id="infoBody"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-i18n="disclaimer"></p>
+  <p class="src" data-i18n="source"></p>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
