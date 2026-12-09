@@ -408,7 +408,7 @@
   }
 
   // ---------- chrome ----------
-  var curTab = params.get('tab') || 'plan';
+  var curTab = ['plan', 'lines', 'info'].indexOf(params.get('tab')) >= 0 ? params.get('tab') : 'plan';
   function applyLang() {
     document.documentElement.lang = { zh: 'zh-Hant', ja: 'ja', en: 'en' }[lang];
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
