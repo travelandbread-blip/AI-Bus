@@ -53,7 +53,8 @@
       days: { M: '12/23–3/8', S: '●', L: '★' }, dayOff: 'Not running today', notRun: 'Not running on this date'
     }
   };
-  var lang = localStorage.getItem('hvLang') || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var lang = store.get('hvLang') || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
   var params = new URLSearchParams(location.search);
   if (params.get('lang') === 'en' || params.get('lang') === 'zh') lang = params.get('lang');
   function t(k, vars) {
@@ -366,7 +367,7 @@
     if ($('#to').value !== '') q.set('to', $('#to').value);
     q.set('date', $('#date').value);
     if (curTab === 'lines') q.set('line', curLine);
-    history.replaceState(null, '', '?' + q.toString() + location.hash);
+    try { history.replaceState(null, '', '?' + q.toString() + location.hash); } catch (e) {}
   }
   function todayStr() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
 
@@ -380,7 +381,7 @@
   if (params.get('from')) $('#from').value = params.get('from');
   if (params.get('to')) $('#to').value = params.get('to');
 
-  $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); localStorage.setItem('hvLang', lang); applyLang(); }); });
+  $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); store.set('hvLang', lang); applyLang(); }); });
   $$('.tabs button').forEach(function (b) { b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); }); });
   ['#from', '#to', '#time', '#allday'].forEach(function (s) { $(s).addEventListener('change', renderAll); });
   $('#date').addEventListener('change', function () { if ($('#date').value !== today) $('#allday').checked = true; renderAll(); });
