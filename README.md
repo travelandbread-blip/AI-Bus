@@ -8,6 +8,10 @@
 
 ## 上架到網站
 
+**最簡單：**只上傳 `dist/hakuba-bus.html`（單一檔案，已內含 CSS / JS / 資料），各平台做法見 [`dist/上架說明.md`](dist/上架說明.md)。重新打包：`python3 tools/bundle.py`。
+
+或上傳分開的檔案：
+
 把下列檔案原封不動上傳到網站的任一資料夾（例如 `/hakuba-bus/`）即可：
 
 ```
