@@ -148,3 +148,8 @@ ul.rules li { margin: 6px 0; }
 @media (max-width: 420px) { .tabs { padding: 0 4px; gap: 2px; } .tabs button { padding: 10px 2px; font-size: .86rem; } }
 .morebtn { display: block; width: 100%; margin: 4px 0 14px; padding: 10px; border: 1.5px dashed var(--accent); border-radius: var(--radius); background: #fff; color: var(--accent); font-weight: 600; cursor: pointer; }
 .morebtn:hover { background: #eef7f9; }
+/* Inside an iframe (blog embed): no grey page background, so any spare frame
+   height blends into the host page; cards get a thin border instead. */
+html.embedded, html.embedded body { background: transparent; }
+html.embedded .card { box-shadow: none; border: 1px solid var(--line); }
+html.embedded .foot { padding-bottom: 8px; }

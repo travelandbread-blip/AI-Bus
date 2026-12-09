@@ -524,6 +524,7 @@
   // When embedded in an iframe (e.g. a WordPress post), tell the host page our
   // height so its embed snippet can size the frame to fit. Only a number is sent.
   if (window.parent !== window) {
+    document.documentElement.classList.add('embedded');
     var lastH = 0;
     var postH = function () {
       var h = Math.ceil(document.body.getBoundingClientRect().height);
