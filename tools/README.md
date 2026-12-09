@@ -16,3 +16,5 @@ python3 tools/verify.py   /tmp/lines.json /tmp/raw.json      # 檢查：PDF 每�
 - 站點區域分組在 `areas.json`（`ski` 為滑雪場，順序即滑雪場按鈕順序）。
 - 日文路線名稱、票價、注意事項、區域名稱在 `ja.json`（日文站名直接取自 PDF）。
 - 中文站名在 `zh.json`（新站名未翻譯時會顯示日文）。
+
+After changing anything in `assets/`, run `python3 tools/stamp.py` (adds `?v=` version stamps so visitors never get an old cached file), then `python3 tools/bundle.py`.
