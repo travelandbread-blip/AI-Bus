@@ -106,7 +106,7 @@ for r in routes:
 for x, name in zip(taxi, ja['taxi']): x['ja'] = name
 for g in raw['groups']:
     for c in g['cols']: c.pop('tr', None)
-hub_names = ['Echoland (SPICY)', 'Hakuba Happo Bus Terminal', 'JR Hakuba Sta.']
+hub_names = ['Echoland (SPICY)', 'Echoland Main Str.', 'Hakuba Happo Bus Terminal', 'JR Hakuba Sta.']
 hub_order = [next(i for i, s in enumerate(raw['stops']) if s['en'] == n) for n in hub_names]
 out = dict(version='2026-27 v2', skiOrder=ski_order, hubOrder=hub_order, areas=[dict(id=a[0], zh=a[1], en=a[2], ja=ja['areas'][a[0]]) for a in areas['_areas']], stops=raw['stops'], routes=routes, trips=raw['trips'], groups=raw['groups'], freq=freq, taxi=taxi,
            v2days=dict(M=[['2026-12-23', '2027-03-08']], S=[['2026-12-14', '2026-12-22'], ['2027-03-09', '2027-03-20']], L=[['2027-03-21', '2027-03-26']]))
