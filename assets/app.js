@@ -8,6 +8,7 @@
   var I18N = {
     zh: {
       credit: '由 長野玩家・旅行麵包 Travel & Bread 整理製作',
+      showMore: '顯示其餘 {n} 班 ▾',
       about: '關於 Travel & Bread →',
       title: '白馬谷接駁巴士 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・轉乘查詢',
       tabPlan: '路線查詢', tabLines: '各路線時刻表', tabInfo: '票價・資訊', tabAbout: '關於我們', aboutTitle: '長野玩家・旅行麵包 Travel & Bread', aboutText: '這個時刻表由長野玩家・旅行麵包整理製作，希望幫助大家在白馬順利搭車、玩得開心。更多長野與白馬的旅遊資訊，歡迎到我們的網站。', aboutBtn: '前往 Travel & Bread 網站 →',
@@ -37,6 +38,7 @@
     },
     ja: {
       credit: '長野玩家・旅行麵包（Travel & Bread）作成',
+      showMore: '残り {n} 便を表示 ▾',
       about: 'Travel & Bread について →',
       title: '白馬バレー シャトルバス 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・乗換検索',
       tabPlan: '乗換検索', tabLines: '路線別時刻表', tabInfo: '運賃・案内', tabAbout: '私たちについて', aboutTitle: '長野玩家・旅行麵包 Travel & Bread', aboutText: 'この時刻表は長野玩家・旅行麵包（Travel & Bread）が作成しました。白馬でのバス移動に役立てば幸いです。長野・白馬の旅行情報は私たちのウェブサイトへどうぞ。', aboutBtn: 'Travel & Bread のサイトへ →',
@@ -66,6 +68,7 @@
     },
     en: {
       credit: 'Made by Travel & Bread (長野玩家・旅行麵包)',
+      showMore: 'Show {n} more ▾',
       about: 'About Travel & Bread →',
       title: 'Hakuba Valley Shuttle Bus', subtitle: 'Timetable 2026-27 · Journey planner',
       tabPlan: 'Journey', tabLines: 'Timetables', tabInfo: 'Fares & Info', tabAbout: 'About Us', aboutTitle: 'Travel & Bread (長野玩家・旅行麵包)', aboutText: 'This timetable was put together by Travel & Bread to help you get around Hakuba by bus. For more travel tips on Nagano and Hakuba, visit our website.', aboutBtn: 'Visit Travel & Bread →',
@@ -281,15 +284,26 @@
       });
     }
     h += '<div class="sectitle">' + t('direct') + '</div>';
-    if (res.direct.length) h += res.direct.map(itinHtml).join('');
+    if (res.direct.length) h += listHtml(res.direct);
     else h += '<div class="empty">' + (res.hiddenDirect ? t('laterDay') : t('noResult')) + '</div>';
     if (res.xfer.length) {
-      h += '<div class="sectitle">' + t('transfer') + '</div><div class="note info">' + t('xferNote') + '</div>' + res.xfer.slice(0, 12).map(itinHtml).join('');
+      h += '<div class="sectitle">' + t('transfer') + '</div><div class="note info">' + t('xferNote') + '</div>' + listHtml(res.xfer.slice(0, 12));
     }
     var usesFree = res.direct.concat(res.xfer).some(function (x) { return x.legs.some(function (l) { return routeById[l.tr.l].cat === 'free'; }); });
     if (!res.direct.length && !res.xfer.length && !res.hiddenDirect) h += '<div class="note info">' + t('noneHint') + '</div>';
     else if (usesFree) h += '<div class="note info">' + t('freeNote') + '</div>';
     out.innerHTML = h;
+  }
+  // Show the first few buses; the rest sit behind a "show more" button so the
+  // page (and an embedded frame) stays short.
+  var SHOW_FIRST = 4;
+  function listHtml(items) {
+    var h = items.slice(0, SHOW_FIRST).map(itinHtml).join('');
+    if (items.length > SHOW_FIRST) {
+      h += '<div class="more" hidden>' + items.slice(SHOW_FIRST).map(itinHtml).join('') + '</div>' +
+        '<button type="button" class="morebtn">' + esc(t('showMore', { n: items.length - SHOW_FIRST })) + '</button>';
+    }
+    return h;
   }
 
   // ---------- stop selects ----------
@@ -499,6 +513,10 @@
   $('#lineChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { curLine = b.getAttribute('data-line'); curSub = null; renderLines(); } });
   $('#subChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { curSub = b.getAttribute('data-sub'); renderLines(); } });
   $('#lineDateOnly').addEventListener('change', renderLines);
+  $('#results').addEventListener('click', function (e) {
+    var b = e.target.closest('.morebtn'); if (!b) return;
+    b.previousElementSibling.hidden = false; b.remove();
+  });
   $('#planForm').addEventListener('submit', function (e) { e.preventDefault(); });
   applyLang();
   showTab(curTab);
