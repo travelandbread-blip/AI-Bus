@@ -8,6 +8,7 @@
   var I18N = {
     zh: {
       credit: '由 長野玩家・旅行麵包 Travel & Bread 整理製作',
+      intro: '長野玩家・旅行麵包分享長野與白馬的旅遊資訊與在地玩法。整理這份時刻表，是希望大家在白馬都能順利搭車、玩得開心。',
       showMore: '顯示其餘 {n} 班 ▾',
       about: '關於 Travel & Bread →',
       title: '白馬谷接駁巴士 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・轉乘查詢',
@@ -38,6 +39,7 @@
     },
     ja: {
       credit: '長野玩家・旅行麵包（Travel & Bread）作成',
+      intro: '長野玩家・旅行麵包（Travel & Bread）は、長野・白馬の旅行情報や現地での楽しみ方を発信しています。白馬でのバス移動がスムーズになるよう、この時刻表をまとめました。',
       showMore: '残り {n} 便を表示 ▾',
       about: 'Travel & Bread について →',
       title: '白馬バレー シャトルバス 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・乗換検索',
@@ -68,6 +70,7 @@
     },
     en: {
       credit: 'Made by Travel & Bread (長野玩家・旅行麵包)',
+      intro: 'Travel & Bread shares travel tips and local know-how for Nagano and Hakuba. We put this timetable together so that getting around Hakuba by bus is easy.',
       showMore: 'Show {n} more ▾',
       about: 'About Travel & Bread →',
       title: 'Hakuba Valley Shuttle Bus', subtitle: 'Timetable 2026-27 · Journey planner',

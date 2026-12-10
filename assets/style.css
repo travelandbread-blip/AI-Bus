@@ -205,3 +205,8 @@ table.exfare td.yen { text-align: right; font-weight: 700; white-space: nowrap; 
 details.exfull summary { cursor: pointer; font-weight: 700; font-size: 1rem; padding: 2px 0; }
 details.exfull[open] summary { margin-bottom: 10px; }
 .exspecial { margin: -4px 4px 4px; }
+.foot .credtxt { flex: 1 1 220px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.foot .credtxt b { color: var(--ink); font-weight: 600; }
+.foot .credtxt .intro { line-height: 1.6; }
+.foot .credit { align-items: flex-start; }
+.foot .credit .about { align-self: center; }
