@@ -106,6 +106,25 @@
     if (vars) Object.keys(vars).forEach(function (v) { s = s.replace('{' + v + '}', vars[v]); });
     return s;
   }
+
+  // ---------- Google Analytics 4 ----------
+  // Put the GA4 measurement ID (G-XXXXXXXXXX) here. Stats are only sent from the
+  // live site, never from local copies, previews or pasted single-file embeds.
+  var GA_ID = '';
+  var GA_HOSTS = ['bus.travelandbread.com'];
+  var gaOn = /^G-[A-Z0-9]+$/.test(GA_ID) && GA_HOSTS.indexOf(location.hostname) >= 0;
+  if (gaOn) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { embedded: window.parent !== window ? 'yes' : 'no' });
+    var gaScript = document.createElement('script');
+    gaScript.async = true; gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(gaScript);
+  }
+  function track(name, params) { if (gaOn) { try { window.gtag('event', name, params || {}); } catch (e) {} } }
+  var lastTracked = {};
+  function trackOnce(slot, key, name, params) { if (lastTracked[slot] !== key) { lastTracked[slot] = key; track(name, params); } }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   // ---------- data helpers ----------
@@ -287,6 +306,7 @@
     if (isNaN(from) || isNaN(to) || $('#from').value === '' || $('#to').value === '') { out.innerHTML = '<div class="empty">' + t('pickBoth') + '</div>'; return; }
     if (from === to) { out.innerHTML = '<div class="empty">' + t('same') + '</div>'; return; }
     var res = plan(from, to, date, after);
+    trackOnce('plan', from + '>' + to, 'search_route', { from_stop: TT.stops[from].en, to_stop: TT.stops[to].en, results: res.direct.length + res.xfer.length });
     var h = '';
     if (!res.totalActive) { out.innerHTML = '<div class="note">' + t('noService') + '</div>'; return; }
     if (res.freq.length) {
@@ -472,6 +492,7 @@
   }
   function showTab(id) {
     curTab = id;
+    trackOnce('tab', id, 'tab_view', { tab: id });
     $$('.tabs button').forEach(function (b) { var on = b.getAttribute('data-tab') === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     $$('.panel').forEach(function (p) { p.hidden = p.id !== 'tab-' + id; });
     renderAll();
@@ -504,7 +525,7 @@
   if (params.get('from')) $('#from').value = params.get('from');
   if (params.get('to')) $('#to').value = params.get('to');
 
-  $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); store.set('hvLang', lang); applyLang(); }); });
+  $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); store.set('hvLang', lang); track('change_language', { language: lang }); applyLang(); }); });
   $$('.tabs button').forEach(function (b) { b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); }); });
   ['#from', '#to', '#time', '#allday'].forEach(function (s) { $(s).addEventListener('change', renderAll); });
   $('#date').addEventListener('change', function () { if ($('#date').value !== today) $('#allday').checked = true; renderAll(); });
@@ -659,6 +680,7 @@
       '</select></label><span class="exarrow">→</span><label>' + esc(T.qTo) + '<select id="exTo">' +
       D.stops.map(function (k, i) { return D.flags[i] === 1 || i <= fi ? '' : '<option value="' + k + '"' + (k === exTo ? ' selected' : '') + '>' + sName(k) + '</option>'; }).join('') +
       '</select></label></div>';
+    trackOnce('express', exDir + exFrom + exTo, 'search_express', { direction: exDir, from_stop: X.stops[exFrom].en, to_stop: X.stops[exTo].en });
     var hits = D.buses.filter(function (b) { return b.t[fi] && b.t[ti]; })
       .sort(function (a, b) { return toMinX(a.t[fi]) - toMinX(b.t[fi]); });
     if (!hits.length) h += '<div class="empty">' + esc(T.qNone) + '</div>';
@@ -711,6 +733,8 @@
     $('#expressBody').innerHTML = h;
   }
   $('#expressBody').addEventListener('click', function (e) {
+    var bk = e.target.closest('a[href*="highwaybus.com"]');
+    if (bk) track('click_reserve', { place: bk.closest('.exres') ? 'result' : 'button', direction: exDir, from_stop: exFrom, to_stop: exTo });
     var f = e.target.closest('[data-exf]'); if (f) { exFilter = f.getAttribute('data-exf'); renderExpress(); return; }
     var dr = e.target.closest('[data-exdir]'); if (dr) { exDir = dr.getAttribute('data-exdir'); exFrom = EX_DEFAULT[exDir][0]; exTo = EX_DEFAULT[exDir][1]; renderExpress(); return; }
     var g = e.target.closest('[data-goto]'); if (g) { showTab(g.getAttribute('data-goto')); window.scrollTo(0, 0); }
@@ -735,6 +759,10 @@
     b.previousElementSibling.hidden = false; b.remove();
   });
   $('#planForm').addEventListener('submit', function (e) { e.preventDefault(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="https://travelandbread.com"]');
+    if (a) track('click_travelandbread', { place: a.className || 'link' });
+  });
   applyLang();
   showTab(curTab);
 
