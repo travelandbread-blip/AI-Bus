@@ -11,7 +11,7 @@
       showMore: '顯示其餘 {n} 班 ▾',
       about: '關於 Travel & Bread →',
       title: '白馬谷接駁巴士 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・轉乘查詢',
-      tabPlan: '路線查詢', tabLines: '各路線時刻表', tabInfo: '票價・資訊', tabExpress: '長野⇄白馬', tabAbout: '關於我們', aboutTitle: '長野玩家・旅行麵包 Travel & Bread', aboutText: '這個時刻表由長野玩家・旅行麵包整理製作，希望幫助大家在白馬順利搭車、玩得開心。更多長野與白馬的旅遊資訊，歡迎到我們的網站。', aboutBtn: '前往 Travel & Bread 網站 →',
+      tabPlan: '路線查詢', tabLines: '各路線時刻表', tabInfo: '票價・資訊', tabExpress: '長野⇄白馬',
       from: '上車站', to: '下車站', date: '日期', departAfter: '出發時間（之後）', allDay: '顯示全天',
       choose: '— 請選擇車站 —', now: '現在', arrS: '到', depS: '發', skiPick: '點選下方站點設為：', hubLbl: '主要站點', skiLbl2: '⛷ 滑雪場', skiFrom: '上車站', skiTo: '下車站', tagFrom: '上車', tagTo: '下車', skiGroup: '⛷ 滑雪場', skiTag: '滑雪場', direct: '直達班次', transfer: '轉乘方案', freq: '循環接駁',
       noResult: '這一天沒有符合條件的班次。', pickBoth: '請選擇上車站與下車站。', same: '上車站與下車站相同。',
@@ -41,7 +41,7 @@
       showMore: '残り {n} 便を表示 ▾',
       about: 'Travel & Bread について →',
       title: '白馬バレー シャトルバス 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・乗換検索',
-      tabPlan: '乗換検索', tabLines: '路線別時刻表', tabInfo: '運賃・案内', tabExpress: '長野⇄白馬', tabAbout: '私たちについて', aboutTitle: '長野玩家・旅行麵包 Travel & Bread', aboutText: 'この時刻表は長野玩家・旅行麵包（Travel & Bread）が作成しました。白馬でのバス移動に役立てば幸いです。長野・白馬の旅行情報は私たちのウェブサイトへどうぞ。', aboutBtn: 'Travel & Bread のサイトへ →',
+      tabPlan: '乗換検索', tabLines: '路線別時刻表', tabInfo: '運賃・案内', tabExpress: '長野⇄白馬',
       from: '乗車バス停', to: '降車バス停', date: '日付', departAfter: '出発時刻（以降）', allDay: '終日表示',
       choose: '— バス停を選択 —', now: '現在', arrS: '着', depS: '発', skiPick: '下のバス停をタップして設定：', hubLbl: '主要バス停', skiLbl2: '⛷ スキー場', skiFrom: '乗車', skiTo: '降車', tagFrom: '乗車', tagTo: '降車', skiGroup: '⛷ スキー場', skiTag: 'スキー場', direct: '直通便', transfer: '乗換ルート', freq: '循環シャトル',
       noResult: 'この日は条件に合う便がありません。', pickBoth: '乗車・降車バス停を選択してください。', same: '乗車と降車のバス停が同じです。',
@@ -71,7 +71,7 @@
       showMore: 'Show {n} more ▾',
       about: 'About Travel & Bread →',
       title: 'Hakuba Valley Shuttle Bus', subtitle: 'Timetable 2026-27 · Journey planner',
-      tabPlan: 'Journey', tabLines: 'Timetables', tabInfo: 'Fares & Info', tabExpress: 'Nagano ⇄ Hakuba', tabAbout: 'About Us', aboutTitle: 'Travel & Bread (長野玩家・旅行麵包)', aboutText: 'This timetable was put together by Travel & Bread to help you get around Hakuba by bus. For more travel tips on Nagano and Hakuba, visit our website.', aboutBtn: 'Visit Travel & Bread →',
+      tabPlan: 'Journey', tabLines: 'Timetables', tabInfo: 'Fares & Info', tabExpress: 'Nagano ⇄ Hakuba',
       from: 'From', to: 'To', date: 'Date', departAfter: 'Depart after', allDay: 'Whole day',
       choose: '— Select a stop —', now: 'Now', arrS: 'arr.', depS: 'dep.', skiPick: 'Tap a stop below to set it as:', hubLbl: 'Main stops', skiLbl2: '⛷ Ski resorts', skiFrom: 'From', skiTo: 'To', tagFrom: 'From', tagTo: 'To', skiGroup: '⛷ Ski resorts', skiTag: 'Ski resort', direct: 'Direct services', transfer: 'With a transfer', freq: 'Continuous shuttle',
       noResult: 'No matching services on this day.', pickBoth: 'Please choose both stops.', same: 'Boarding and alighting stops are the same.',
@@ -482,7 +482,7 @@
   }
 
   // ---------- chrome ----------
-  var curTab = ['plan', 'lines', 'info', 'express', 'about'].indexOf(params.get('tab')) >= 0 ? params.get('tab') : 'plan';
+  var curTab = ['plan', 'lines', 'info', 'express'].indexOf(params.get('tab')) >= 0 ? params.get('tab') : 'plan';
   function applyLang() {
     document.documentElement.lang = { zh: 'zh-Hant', ja: 'ja', en: 'en' }[lang];
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
