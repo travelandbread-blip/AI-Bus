@@ -210,3 +210,4 @@ details.exfull[open] summary { margin-bottom: 10px; }
 .foot .credtxt .intro { line-height: 1.6; }
 .foot .credit { align-items: flex-start; }
 .foot .credit .about { align-self: center; }
+.foot .credtxt .dev { font-size: .74rem; color: var(--muted); margin-top: 2px; }
