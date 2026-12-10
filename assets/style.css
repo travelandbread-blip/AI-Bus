@@ -211,3 +211,4 @@ details.exfull[open] summary { margin-bottom: 10px; }
 .foot .credit { align-items: flex-start; }
 .foot .credit .about { align-self: center; }
 .foot .credtxt .dev { font-size: .74rem; color: var(--muted); margin-top: 2px; }
+.foot .srclink { white-space: nowrap; }

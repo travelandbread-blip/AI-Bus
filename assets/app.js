@@ -37,6 +37,7 @@
       catPaid: '付費路線', catFree: '免費滑雪場接駁巴士', catNight: '夜間巴士',
       disclaimer: '※ 時刻表僅供參考，可能因天候、路況或交通壅塞而延誤，請依表定時間提早至站牌候車。可掃描 Hakuba Valley QR code 查看巴士即時位置。',
       source: '資料來源：Hakuba Valley Shuttle Bus 2026-27 New Timetable（v2）。如有變動以官方公告為準。',
+      srcLink: 'Hakuba Valley 官方網站 ↗',
       dayOff: '本日不行駛', notRun: '此日期無行駛'
     },
     ja: {
@@ -70,6 +71,7 @@
       catPaid: '有料路線', catFree: '無料スキー場シャトルバス', catNight: 'ナイトバス',
       disclaimer: '※ 時刻表は目安です。天候や道路状況、交通混雑などにより遅延が発生する場合がございます。各バス停では時刻表に記載された出発時間を目安にお待ちください。Hakuba Valley の QR コードよりバスのリアルタイム位置情報をご確認いただけます。',
       source: '出典：Hakuba Valley Shuttle Bus 2026-27 New Timetable（v2）。変更がある場合は公式発表が優先されます。',
+      srcLink: 'Hakuba Valley 公式サイト ↗',
       dayOff: '本日運休', notRun: 'この日は運行しません'
     },
     en: {
@@ -103,6 +105,7 @@
       catPaid: 'Paid line', catFree: 'Free ski-resort shuttle', catNight: 'Night bus',
       disclaimer: '* The timetable is for reference only. Delays may occur due to weather, road conditions or traffic. Please wait at each stop according to the scheduled time. Scan the Hakuba Valley QR code for real-time bus locations.',
       source: 'Source: Hakuba Valley Shuttle Bus 2026-27 New Timetable (v2). Official notices take precedence.',
+      srcLink: 'Hakuba Valley official website ↗',
       dayOff: 'Not running today', notRun: 'Not running on this date'
     }
   };
