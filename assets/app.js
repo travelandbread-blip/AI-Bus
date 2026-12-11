@@ -20,7 +20,7 @@
       noResult: '這一天沒有符合條件的班次。', pickBoth: '請選擇上車站與下車站。', same: '上車站與下車站相同。',
       noService: '這一天沒有行駛中的路線（運行期間約為 2026/12/12～2027/3/31）。',
       board: '上車', alight: '下車', min: '分', xferAt: '在此轉乘，等候 {m} 分',
-      approx: '依發車時間', approxTip: '只標示起點發車時間，請提早候車',
+      approx: '起點發車', approxTip: '本站時刻未公布，顯示的是起點發車時間，請提早候車。',
       directTag: '直達', xferTag: '轉乘 1 次', every: '約每 {n} 分鐘一班 {a}～{b}',
       freeRule: '免費滑雪場接駁巴士只能在「住宿附近的站點」和「滑雪場」之間搭乘，不能轉乘其他免費接駁巴士。',
       freeTag: '免費接駁', paidTag: '付費',
@@ -38,7 +38,8 @@
       disclaimer: '※ 時刻表僅供參考，可能因天候、路況或交通壅塞而延誤，請依表定時間提早至站牌候車。可掃描 Hakuba Valley QR code 查看巴士即時位置。',
       source: '資料來源：Hakuba Valley Shuttle Bus 2026-27 New Timetable（v2）。如有變動以官方公告為準。',
       srcLink: 'Hakuba Valley 官方網站 ↗',
-      dayOff: '本日不行駛', notRun: '此日期無行駛'
+      dayOff: '本日不行駛', notRun: '此日期無行駛',
+      jst: '※ 日期、時間及「現在」皆以日本時間計算。', tight: '轉乘時間較緊，下雪或塞車時可能趕不上', longWait: '等待時間較長', longNote: '找不到等候 60 分鐘以內的轉乘，以下是等候較久的方案。', sortLbl: '排序', sortDep: '出發時間', sortArr: '抵達時間', sortDur: '乘車時間', copyLink: '🔗 複製查詢連結', copied: '✓ 已複製連結', noSvc: '這一天沒有行駛中的路線。', seasonStarts: '各路線開始運行日：', goDate: '改查 {d} 的班次 →', seasonOver: '本季運行已結束。', updated: '時刻表資料最後確認：2026/12/11'
     },
     ja: {
       credit: '私たちについて',
@@ -54,7 +55,7 @@
       noResult: 'この日は条件に合う便がありません。', pickBoth: '乗車・降車バス停を選択してください。', same: '乗車と降車のバス停が同じです。',
       noService: 'この日は運行している路線がありません（運行期間はおおむね 2026/12/12～2027/3/31）。',
       board: '乗車', alight: '降車', min: '分', xferAt: 'ここで乗換、待ち時間 {m} 分',
-      approx: '発車時刻目安', approxTip: '始発の出発時刻のみ記載。早めにお待ちください',
+      approx: '始発', approxTip: 'このバス停の時刻は未公表のため、始発バス停の発車時刻を表示しています。早めにお待ちください。',
       directTag: '直通', xferTag: '乗換1回', every: '約{n}分間隔 {a}～{b}',
       freeRule: '無料スキー場シャトルバスは「宿泊施設周辺のバス停」と「スキー場」の間のみ利用でき、無料シャトル同士の乗り換えはできません。',
       freeTag: '無料シャトル', paidTag: '有料',
@@ -72,7 +73,8 @@
       disclaimer: '※ 時刻表は目安です。天候や道路状況、交通混雑などにより遅延が発生する場合がございます。各バス停では時刻表に記載された出発時間を目安にお待ちください。Hakuba Valley の QR コードよりバスのリアルタイム位置情報をご確認いただけます。',
       source: '出典：Hakuba Valley Shuttle Bus 2026-27 New Timetable（v2）。変更がある場合は公式発表が優先されます。',
       srcLink: 'Hakuba Valley 公式サイト ↗',
-      dayOff: '本日運休', notRun: 'この日は運行しません'
+      dayOff: '本日運休', notRun: 'この日は運行しません',
+      jst: '※ 日付・時刻・「現在」は日本時間です。', tight: '乗換時間が短めです。雪や渋滞で間に合わない場合があります', longWait: '待ち時間が長めです', longNote: '待ち時間 60 分以内の乗換がないため、待ち時間の長い案を表示しています。', sortLbl: '並び替え', sortDep: '出発時刻', sortArr: '到着時刻', sortDur: '所要時間', copyLink: '🔗 検索リンクをコピー', copied: '✓ コピーしました', noSvc: 'この日は運行している路線がありません。', seasonStarts: '各路線の運行開始日：', goDate: '{d} の便を見る →', seasonOver: '今シーズンの運行は終了しました。', updated: '時刻表データ最終確認：2026/12/11'
     },
     en: {
       credit: 'About Us',
@@ -88,7 +90,7 @@
       noResult: 'No matching services on this day.', pickBoth: 'Please choose both stops.', same: 'Boarding and alighting stops are the same.',
       noService: 'No lines run on this date (season is roughly 2026/12/12 – 2027/3/31).',
       board: 'Board', alight: 'Alight', min: 'min', xferAt: 'Transfer here, wait {m} min',
-      approx: 'after', approxTip: 'Only the first departure time is published — wait early',
+      approx: 'From 1st stop', approxTip: 'Times at this stop aren’t published; this is the departure time from the first stop. Please wait early.',
       directTag: 'Direct', xferTag: '1 transfer', every: 'About every {n} min, {a}–{b}',
       freeRule: 'Free ski-resort shuttles only run between stops near your accommodation and the ski resort, and you cannot transfer between free shuttles.',
       freeTag: 'Free shuttle', paidTag: 'Paid',
@@ -106,7 +108,8 @@
       disclaimer: '* The timetable is for reference only. Delays may occur due to weather, road conditions or traffic. Please wait at each stop according to the scheduled time. Scan the Hakuba Valley QR code for real-time bus locations.',
       source: 'Source: Hakuba Valley Shuttle Bus 2026-27 New Timetable (v2). Official notices take precedence.',
       srcLink: 'Hakuba Valley official website ↗',
-      dayOff: 'Not running today', notRun: 'Not running on this date'
+      dayOff: 'Not running today', notRun: 'Not running on this date',
+      jst: '* Dates, times and “Now” use Japan time (JST).', tight: 'Tight connection — snow or traffic may make you miss it', longWait: 'Long wait', longNote: 'No transfer with a wait under 60 min, so options with longer waits are shown.', sortLbl: 'Sort by', sortDep: 'Departure', sortArr: 'Arrival', sortDur: 'Travel time', copyLink: '🔗 Copy link', copied: '✓ Link copied', noSvc: 'No lines run on this date.', seasonStarts: 'Lines start running on:', goDate: 'Show buses on {d} →', seasonOver: 'The season has ended.', updated: 'Timetable data last checked: 2026/12/11'
     }
   };
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -210,7 +213,10 @@
     return res;
   }
   var TRANSFER_LINES = { V: 1, KN: 1 };
-  var MIN_XFER = 3;
+  var MIN_XFER = 5;      // shortest transfer offered (minutes)
+  var TIGHT_XFER = 10;   // shorter than this gets a 'tight connection' warning
+  var MAX_WAIT = 60;     // longer waits are shown only when nothing else exists
+  var INEXACT_GRACE = 30; // F/G list only the first stop's time: keep buses that left the first stop up to this long before the chosen time
 
   // ---------- planner ----------
   function plan(from, to, date, after) {
@@ -263,24 +269,27 @@
       }
     });
     // prune transfers: drop those dominated by a direct trip or another transfer
-    xfer.sort(function (a, b) { return a.arr - b.arr || b.dep - a.dep; });
-    var kept = [];
-    xfer.forEach(function (x) {
-      var dominated = direct.some(function (d) { return d.arr != null && d.dep >= x.dep && d.arr <= x.arr; }) ||
-        kept.some(function (y) { return y.dep >= x.dep && y.arr <= x.arr; });
-      if (!dominated) kept.push(x);
-    });
     var sortFn = function (a, b) { return a.dep - b.dep || (a.arr || 9999) - (b.arr || 9999); };
-    direct.sort(sortFn); kept.sort(sortFn);
+    function prune(list) {
+      list = list.slice().sort(function (a, b) { return a.arr - b.arr || b.dep - a.dep; });
+      var kept = [];
+      list.forEach(function (x) {
+        var dominated = direct.some(function (d) { return d.arr != null && d.dep >= x.dep && d.arr <= x.arr; }) ||
+          kept.some(function (y) { return y.dep >= x.dep && y.arr <= x.arr; });
+        if (!dominated) kept.push(x);
+      });
+      return kept.sort(sortFn);
+    }
+    direct.sort(sortFn);
+    var tf = after == null ? function () { return true; } : function (x) { return x.dep >= (x.depExact ? after : after - INEXACT_GRACE); };
+    var dirF = direct.filter(tf);
+    var kept = prune(xfer.filter(function (x) { return x.wait <= MAX_WAIT; })).filter(tf), longOnly = false;
+    if (!dirF.length && !kept.length) { var k2 = prune(xfer).filter(tf); if (k2.length) { kept = k2; longOnly = true; } }
     var freq = TT.freq.filter(function (f) {
       var r = routeById[f.l];
-      return f.stops.indexOf(from) >= 0 && f.stops.indexOf(to) >= 0 && inRange(date, r.period[0], r.period[1]);
+      return f.stops.indexOf(from) >= 0 && f.stops.indexOf(to) >= 0 && inRange(date, r.period[0], r.period[1]) && (after == null || after <= toMin(f.to));
     });
-    if (after != null) {
-      var f1 = function (x) { return x.dep >= after; };
-      return { direct: direct.filter(f1), xfer: kept.filter(f1), freq: freq, hiddenDirect: direct.length - direct.filter(f1).length, totalActive: active.length };
-    }
-    return { direct: direct, xfer: kept, freq: freq, hiddenDirect: 0, totalActive: active.length };
+    return { direct: dirF, xfer: kept, longOnly: longOnly, freq: freq, hiddenDirect: direct.length - dirF.length, totalActive: active.length };
   }
 
   function legHtml(leg, last) {
@@ -293,7 +302,8 @@
     var subName = sub ? (L(sub)) : '';
     return '<div class="lt">' + depTxt + '</div><div class="ls">' + stopHtml(a[0]) + ' <small>' + esc(stopAlt(a[0])) + '</small></div>' +
       '<div class="bus">' + badge(leg.tr.l, leg.tr.s) + (r.cat === 'free' ? '<span class="ftag">' + t('freeTag') + '</span>' : '<span class="ftag paid">' + t('paidTag') + '</span>') + '<span>' + esc(subName) + (leg.tr.n ? ' · ' + t('trip') + ' ' + esc(leg.tr.n) : '') + ' · ' + nstops + ' ' + (lang === 'en' && nstops === 1 ? 'stop' : t('stops')) + '</span></div>' +
-      '<div class="lt">' + arrTxt + '</div><div class="ls">' + stopHtml(b[0]) + ' <small>' + esc(stopAlt(b[0])) + '</small></div>';
+      '<div class="lt">' + arrTxt + '</div><div class="ls">' + stopHtml(b[0]) + ' <small>' + esc(stopAlt(b[0])) + '</small></div>' +
+      (a[1] ? '' : '<div class="apxnote">ⓘ ' + esc(t('approxTip')) + '</div>');
   }
   function itinHtml(x) {
     var depTxt = x.depExact ? fmtMin(x.dep) : '<span class="approx">' + t('approx') + '</span> ' + fmtMin(x.dep);
@@ -304,7 +314,7 @@
       '<span class="tag' + (x.legs.length > 1 ? ' xfer' : '') + '">' + x.legs.map(function (l) { return l.tr.l; }).join(' → ') + ' · ' + (x.legs.length > 1 ? t('xferTag') : t('directTag')) + '</span></div>';
     x.legs.forEach(function (l, n) {
       h += '<div class="leg">' + legHtml(l) + '</div>';
-      if (n === 0 && x.legs.length > 1) h += '<div class="leg" style="border:0;padding-top:0;margin-top:0"><div class="xf">⇄ ' + t('xferAt', { m: x.wait }) + '</div></div>';
+      if (n === 0 && x.legs.length > 1) h += '<div class="leg" style="border:0;padding-top:0;margin-top:0"><div class="xf">⇄ ' + t('xferAt', { m: x.wait }) + (x.wait < TIGHT_XFER ? ' <b class="xwarn">⚠ ' + esc(t('tight')) + '</b>' : x.wait > MAX_WAIT ? ' <b class="xwarn">⚠ ' + esc(t('longWait')) + '</b>' : '') + '</div></div>';
     });
     return h + '</div>';
   }
@@ -320,7 +330,10 @@
     var res = plan(from, to, date, after);
     trackOnce('plan', from + '>' + to, 'search_route', { from_stop: TT.stops[from].en, to_stop: TT.stops[to].en, results: res.direct.length + res.xfer.length });
     var h = '';
-    if (!res.totalActive) { out.innerHTML = '<div class="note">' + t('noService') + '</div>'; return; }
+    if (!res.totalActive) { out.innerHTML = offSeasonHtml(date, from, to); return; }
+    h += '<div class="reshead"><label>' + esc(t('sortLbl')) + ' <select id="sortSel">' + [['dep', 'sortDep'], ['arr', 'sortArr'], ['dur', 'sortDur']].map(function (o) {
+      return '<option value="' + o[0] + '"' + (sortMode === o[0] ? ' selected' : '') + '>' + esc(t(o[1])) + '</option>'; }).join('') + '</select></label>' +
+      '<button type="button" class="copybtn">' + esc(t('copyLink')) + '</button></div>';
     if (res.freq.length) {
       h += '<div class="sectitle">' + t('freq') + '</div>';
       res.freq.forEach(function (f) {
@@ -330,19 +343,62 @@
       });
     }
     h += '<div class="sectitle">' + t('direct') + '</div>';
-    if (res.direct.length) h += listHtml(res.direct);
+    if (res.direct.length) h += listHtml(sortItems(res.direct));
     else h += '<div class="empty">' + (res.hiddenDirect ? t('laterDay') : t('noResult')) + '</div>';
     if (res.xfer.length) {
-      h += '<div class="sectitle">' + t('transfer') + '</div><div class="note info">' + t('xferNote') + '</div>' + listHtml(res.xfer.slice(0, 12));
+      h += '<div class="sectitle">' + t('transfer') + '</div><div class="note info">' + t('xferNote') + '</div>' + (res.longOnly ? '<div class="note">' + esc(t('longNote')) + '</div>' : '') + listHtml(sortItems(res.xfer).slice(0, 12));
     }
     var usesFree = res.direct.concat(res.xfer).some(function (x) { return x.legs.some(function (l) { return routeById[l.tr.l].cat === 'free'; }); });
-    if (!res.direct.length && !res.xfer.length && !res.hiddenDirect) h += '<div class="note info">' + t('noneHint') + '</div>';
+    if (!res.direct.length && !res.xfer.length && !res.hiddenDirect) h += '<div class="note info">' + t('noneHint') + '</div>' + (res.freq.length ? '' : goDateBtn(nextServiceDate(from, to, date)));
     else if (usesFree) h += '<div class="note info">' + t('freeNote') + '</div>';
     out.innerHTML = h;
   }
   // Show the first few buses; the rest sit behind a "show more" button so the
   // page (and an embedded frame) stays short.
   var SHOW_FIRST = 4;
+  var sortMode = ['dep', 'arr', 'dur'].indexOf(params.get('sort')) >= 0 ? params.get('sort') : 'dep';
+  function durOf(x) { return x.arr != null && x.depExact ? x.arr - x.dep : 9999; }
+  function sortItems(list) {
+    return list.slice().sort(function (a, b) {
+      if (sortMode === 'arr') return (a.arr == null ? 9999 : a.arr) - (b.arr == null ? 9999 : b.arr) || a.dep - b.dep;
+      if (sortMode === 'dur') return durOf(a) - durOf(b) || a.dep - b.dep;
+      return a.dep - b.dep || (a.arr == null ? 9999 : a.arr) - (b.arr == null ? 9999 : b.arr);
+    });
+  }
+  function md(d) { return +d.slice(5, 7) + '/' + +d.slice(8, 10); }
+  // No line runs on the date: say when each line starts, with a button to jump there.
+  // First date after `date` on which this pair of stops has any bus (null if none this season).
+  function nextServiceDate(from, to, date) {
+    var d = new Date(date + 'T00:00:00Z');
+    for (var k = 0; k < 140; k++) {
+      d.setUTCDate(d.getUTCDate() + 1); var s = d.toISOString().slice(0, 10);
+      if (s > '2027-03-31') return null;
+      var r = plan(from, to, s, null); if (r.direct.length || r.xfer.length || r.freq.length) return s;
+    }
+    return null;
+  }
+  function goDateBtn(d) { return d ? '<button type="button" class="linkbtn" data-godate="' + d + '">' + esc(t('goDate', { d: md(d) })) + '</button>' : ''; }
+  function offSeasonHtml(date, from, to) {
+    var starts = {};
+    TT.routes.forEach(function (r) { (starts[r.period[0]] = starts[r.period[0]] || []).push(r.id); });
+    var later = Object.keys(starts).filter(function (d) { return d > date; }).sort();
+    if (!later.length) return '<div class="note">' + esc(t('noSvc')) + ' ' + esc(t('seasonOver')) + '</div>';
+    return '<div class="note">' + esc(t('noSvc')) + '<br>' + esc(t('seasonStarts')) + ' ' +
+      later.map(function (d) { return '<b>' + md(d) + '</b> ' + starts[d].join('・'); }).join('　') + '</div>' + goDateBtn(nextServiceDate(from, to, date));
+  }
+  // ---- share link ----
+  var SITE = 'https://bus.travelandbread.com/', lastQuery = '';
+  function copyLink(btn) {
+    var url = SITE + '?' + lastQuery, label = btn.textContent;
+    var done = function () { btn.textContent = t('copied'); setTimeout(function () { btn.textContent = label; }, 1800); };
+    var fallback = function () {
+      var ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); if (ok) done(); else window.prompt(t('copyLink'), url);
+    };
+    track('share_link', { tab: curTab });
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
+  }
   function listHtml(items) {
     var h = items.slice(0, SHOW_FIRST).map(itinHtml).join('');
     if (items.length > SHOW_FIRST) {
@@ -401,7 +457,7 @@
   }
 
   // ---------- timetables ----------
-  var curLine = params.get('line') || 'V', curSub = null;
+  var curLine = params.get('line') || 'V', curSub = params.get('sub') || null;
   function renderLineChips() {
     $('#lineChips').innerHTML = TT.routes.map(function (r) {
       return '<button type="button" data-line="' + r.id + '" style="--c:' + r.color + '" class="' + (r.id === curLine ? 'on' : '') + '">' + r.id + '</button>';
@@ -426,7 +482,8 @@
     var sub = subById[curSub];
     var h = '';
     var groups = TT.groups.filter(function (g) { return g.s === curSub; });
-    if (curLine === 'HAS') {
+    if (curLine === 'HAS' && onlyDate && !inRange(date, r.period[0], r.period[1])) h += '<div class="ttwrap"><div class="empty">' + t('notRun') + '</div></div>';
+    else if (curLine === 'HAS') {
       var f = TT.freq[0];
       h += '<div class="ttwrap"><h3>' + esc(L(sub)) + '</h3><div style="padding:12px 14px">' +
         f.stops.map(function (i) { return '<b>' + esc(stopName(i)) + '</b> <small>' + esc(stopAlt(i)) + '</small>'; }).join(' ⇄ ') +
@@ -522,17 +579,22 @@
     if ($('#from').value !== '') q.set('from', $('#from').value);
     if ($('#to').value !== '') q.set('to', $('#to').value);
     q.set('date', $('#date').value);
-    if (curTab === 'lines') q.set('line', curLine);
-    try { history.replaceState(null, '', '?' + q.toString() + location.hash); } catch (e) {}
+    if ($('#allday').checked) q.set('all', '1'); else q.set('time', $('#time').value);
+    if (sortMode !== 'dep') q.set('sort', sortMode);
+    if (curTab === 'lines') { q.set('line', curLine); if (curSub) q.set('sub', curSub); if ($('#lineDateOnly').checked) q.set('only', '1'); }
+    if (curTab === 'express') { q.set('exdir', exDir); q.set('exfrom', exFrom); q.set('exto', exTo); q.set('exdate', exDate); }
+    lastQuery = q.toString();
+    try { history.replaceState(null, '', '?' + lastQuery + location.hash); } catch (e) {}
   }
-  function todayStr() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+  // Everything runs on Japan time (UTC+9, no daylight saving), wherever the visitor is.
+  function jpNow() { var s = new Date(Date.now() + 9 * 3600000).toISOString(); return { date: s.slice(0, 10), time: s.slice(11, 16) }; }
+  function todayStr() { return jpNow().date; }
 
   // init
   var today = todayStr();
   $('#date').value = params.get('date') || today;
-  var now = new Date();
-  $('#time').value = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-  $('#allday').checked = $('#date').value !== today;
+  $('#time').value = /^\d{2}:\d{2}$/.test(params.get('time') || '') ? params.get('time') : jpNow().time;
+  $('#allday').checked = params.get('all') === '1' || (!params.get('time') && $('#date').value !== today);
   fillStops();
   if (params.get('from')) $('#from').value = params.get('from');
   if (params.get('to')) $('#to').value = params.get('to');
@@ -542,9 +604,9 @@
   ['#from', '#to', '#time', '#allday'].forEach(function (s) { $(s).addEventListener('change', renderAll); });
   $('#date').addEventListener('change', function () { if ($('#date').value !== today) $('#allday').checked = true; renderAll(); });
   $('#nowBtn').addEventListener('click', function () {
-    var d = new Date(); today = todayStr();
+    var n = jpNow(); today = n.date;
     $('#date').value = today;
-    $('#time').value = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    $('#time').value = n.time;
     $('#allday').checked = false; renderAll();
   });
   $('#skiChips').addEventListener('click', pickChip);
@@ -568,7 +630,7 @@
   // ---------- Nagano <-> Hakuba express bus (Alpico) ----------
   var EXT = {
     zh: {
-      qTitle: '查詢班次', qDown: '去程　長野 → 白馬', qUp: '回程　白馬 → 長野', qFrom: '上車地點', qTo: '下車地點', qCount: '共 {n} 班', qNone: '這兩站之間沒有直接的班次。', qMin: '分', qFare: '單程票價（大人）', qFree: '免預約，直接到站牌搭乘。', qRsv: '需要預約', qBook: '預約 ↗', qSpecial: '只在特定日行駛（見下方說明）', qBus: '便號', fullTT: '完整時刻表',
+      qTitle: '查詢班次', qDate: '乘車日期', qOff: '這一天不在冬季時刻表期間（2026/12/12～2027/3/26），請到 Alpico 官網確認。', qGo: '改查 {d} →', qDown: '去程　長野 → 白馬', qUp: '回程　白馬 → 長野', qFrom: '上車地點', qTo: '下車地點', qCount: '共 {n} 班', qNone: '這兩站之間沒有直接的班次。', qMin: '分', qFare: '單程票價（大人）', qFree: '免預約，直接到站牌搭乘。', qRsv: '需要預約', qBook: '預約 ↗', qSpecial: '只在特定日行駛（見下方說明）', qBus: '便號', fullTT: '完整時刻表',
       title: '長野 ↔ 白馬 高速巴士專區',
       lead: '從東京前往白馬，常見的方式是先搭北陸新幹線到長野站，再從長野站東口轉乘 Alpico 特急巴士前往白馬。巴士可到白馬八方巴士總站及白馬周邊地區。冬季時刻表適用期間：{p}。',
       mustTitle: '特別注意：大部分班次需要預約',
@@ -600,7 +662,7 @@
       src: '資料來源：Alpico 交通官方網站與冬季時刻表（{e} 版）、運賃表。實際以官方公告為準。'
     },
     ja: {
-      qTitle: '便を検索', qDown: '行き　長野 → 白馬', qUp: '帰り　白馬 → 長野', qFrom: '乗車地', qTo: '降車地', qCount: '{n} 便', qNone: 'この区間を直接結ぶ便はありません。', qMin: '分', qFare: '片道運賃（大人）', qFree: '予約不要。バス停で直接ご乗車いただけます。', qRsv: '予約が必要です', qBook: '予約 ↗', qSpecial: '特定日のみ運行（下記参照）', qBus: '便番号', fullTT: '全便の時刻表',
+      qTitle: '便を検索', qDate: '乗車日', qOff: 'この日は冬ダイヤの期間外です（2026/12/12～2027/3/26）。アルピコ交通の公式サイトでご確認ください。', qGo: '{d} の便を見る →', qDown: '行き　長野 → 白馬', qUp: '帰り　白馬 → 長野', qFrom: '乗車地', qTo: '降車地', qCount: '{n} 便', qNone: 'この区間を直接結ぶ便はありません。', qMin: '分', qFare: '片道運賃（大人）', qFree: '予約不要。バス停で直接ご乗車いただけます。', qRsv: '予約が必要です', qBook: '予約 ↗', qSpecial: '特定日のみ運行（下記参照）', qBus: '便番号', fullTT: '全便の時刻表',
       title: '長野 ↔ 白馬 高速バス',
       lead: '東京から白馬へは、北陸新幹線で長野駅まで行き、長野駅東口からアルピコ交通の特急バスに乗り換えるのが一般的です。白馬八方バスターミナルや白馬周辺へ運行しています。冬ダイヤ：{p}。',
       mustTitle: 'ご注意：ほとんどの便は予約制です',
@@ -632,7 +694,7 @@
       src: '出典：アルピコ交通 公式サイト、冬ダイヤ時刻表（{e} 版）・運賃表。最新情報は公式発表をご確認ください。'
     },
     en: {
-      qTitle: 'Find a bus', qDown: 'To Hakuba　Nagano → Hakuba', qUp: 'To Nagano　Hakuba → Nagano', qFrom: 'Get on at', qTo: 'Get off at', qCount: '{n} buses', qNone: 'No bus runs directly between these stops.', qMin: 'min', qFare: 'One-way fare (adult)', qFree: 'No reservation — just go to the stop.', qRsv: 'Reservation required', qBook: 'Book ↗', qSpecial: 'Runs on specific days only (see below)', qBus: 'Bus no.', fullTT: 'Full timetable',
+      qTitle: 'Find a bus', qDate: 'Date', qOff: 'This date is outside the winter timetable (2026/12/12 – 2027/3/26). Please check Alpico’s website.', qGo: 'Show {d} →', qDown: 'To Hakuba　Nagano → Hakuba', qUp: 'To Nagano　Hakuba → Nagano', qFrom: 'Get on at', qTo: 'Get off at', qCount: '{n} buses', qNone: 'No bus runs directly between these stops.', qMin: 'min', qFare: 'One-way fare (adult)', qFree: 'No reservation — just go to the stop.', qRsv: 'Reservation required', qBook: 'Book ↗', qSpecial: 'Runs on specific days only (see below)', qBus: 'Bus no.', fullTT: 'Full timetable',
       title: 'Nagano ↔ Hakuba Express Bus',
       lead: 'From Tokyo, most people take the Hokuriku Shinkansen to Nagano and change to the Alpico express bus at Nagano Station’s East exit. The bus serves Hakuba Happo Bus Terminal and the Hakuba area. Winter timetable: {p}.',
       mustTitle: 'Important: most buses need a reservation',
@@ -664,8 +726,25 @@
       src: 'Source: Alpico Kotsu official website, winter timetable ({e} edition) and fare table. Check official announcements for changes.'
     }
   };
-  var exFilter = 'all', exAll = false, exDir = 'down', exFrom = 'nagano', exTo = 'happo', exOpen = false;
+  var exFilter = 'all', exAll = false, exDir = params.get('exdir') === 'up' ? 'up' : 'down', exFrom = 'nagano', exTo = 'happo', exOpen = false;
+  var exDate = /^\d{4}-\d{2}-\d{2}$/.test(params.get('exdate') || '') ? params.get('exdate') : jpNow().date;
+  // Japanese public holidays in the winter timetable period (3/21 falls on a Sunday, so 3/22 is the substitute holiday)
+  var JP_HOLIDAYS = ['2027-01-01', '2027-01-11', '2027-02-11', '2027-02-23', '2027-03-21', '2027-03-22'];
+  // "Specific days" buses: Sat, Sun and holidays 12/12–3/22, and every day 12/29–1/3
+  function exSpecialDay(d) {
+    if (d >= '2026-12-29' && d <= '2027-01-03') return true;
+    if (d < '2026-12-12' || d > '2027-03-22') return false;
+    var w = new Date(d + 'T00:00:00Z').getUTCDay();
+    return w === 0 || w === 6 || JP_HOLIDAYS.indexOf(d) >= 0;
+  }
+  function exRuns(b, d) { var P = window.EXPRESS.period; return d >= P[0] && d <= P[1] && (b.type !== 's' || exSpecialDay(d)); }
   var EX_DEFAULT = { down: ['nagano', 'happo'], up: ['happo', 'nagano'] };
+  (function () { // stops from a shared link, if valid for the direction
+    var D = window.EXPRESS.dirs.filter(function (d) { return d.id === exDir; })[0];
+    exFrom = EX_DEFAULT[exDir][0]; exTo = EX_DEFAULT[exDir][1];
+    var f = D.stops.indexOf(params.get('exfrom')), g = D.stops.indexOf(params.get('exto'));
+    if (f >= 0 && D.flags[f] !== 2 && g > f && D.flags[g] !== 1) { exFrom = D.stops[f]; exTo = D.stops[g]; }
+  })();
   var EX_KEY = { down: ['nagano', 'goryu', 'sta', 'snowpeak', 'happo', 'iwatake', 'shinden', 'tsugaike', 'norikura', 'cortina'],
                  up: ['cortina', 'tsugaike', 'shinden', 'iwatake', 'happo', 'snowpeak', 'sta', 'goryu', 'nagano', 'zenkoji'] };
   function renderExpress() {
@@ -691,11 +770,14 @@
       D.stops.map(function (k, i) { return D.flags[i] === 2 || i === D.stops.length - 1 ? '' : '<option value="' + k + '"' + (k === exFrom ? ' selected' : '') + '>' + sName(k) + '</option>'; }).join('') +
       '</select></label><span class="exarrow">→</span><label>' + esc(T.qTo) + '<select id="exTo">' +
       D.stops.map(function (k, i) { return D.flags[i] === 1 || i <= fi ? '' : '<option value="' + k + '"' + (k === exTo ? ' selected' : '') + '>' + sName(k) + '</option>'; }).join('') +
-      '</select></label></div>';
+      '</select></label></div><div class="exdaterow"><label>' + esc(T.qDate) + ' <input type="date" id="exDate" value="' + exDate + '" min="2026-12-01" max="2027-04-30"></label>' +
+      '<button type="button" class="copybtn">' + esc(t('copyLink')) + '</button></div>';
     trackOnce('express', exDir + exFrom + exTo, 'search_express', { direction: exDir, from_stop: X.stops[exFrom].en, to_stop: X.stops[exTo].en });
-    var hits = D.buses.filter(function (b) { return b.t[fi] && b.t[ti]; })
+    var inSeason = exDate >= X.period[0] && exDate <= X.period[1];
+    var hits = D.buses.filter(function (b) { return b.t[fi] && b.t[ti] && exRuns(b, exDate); })
       .sort(function (a, b) { return toMinX(a.t[fi]) - toMinX(b.t[fi]); });
-    if (!hits.length) h += '<div class="empty">' + esc(T.qNone) + '</div>';
+    if (!inSeason) h += '<div class="note">' + esc(T.qOff) + '</div>' + (exDate < X.period[0] ? '<button type="button" class="linkbtn" data-exgodate="' + X.period[0] + '">' + esc(T.qGo.replace('{d}', md(X.period[0]))) + '</button>' : '');
+    else if (!hits.length) h += '<div class="empty">' + esc(T.qNone) + '</div>';
     else {
       var nag = { nagano: 1, metro: 1 }, other = nag[exFrom] ? exTo : nag[exTo] ? exFrom : null, fare = null;
       if (other) X.fares.forEach(function (f) { if (f[0].indexOf(other) >= 0) fare = f[1]; });
@@ -743,16 +825,20 @@
     h += '<div class="card"><h3>' + esc(T.onTitle) + '</h3><p>' + T.on + '</p></div>';
     h += '<p class="exsrc">' + esc(T.src.replace('{e}', X.edition.replace(/-/g, '/'))) + '</p>';
     $('#expressBody').innerHTML = h;
+    syncUrl();
   }
   $('#expressBody').addEventListener('click', function (e) {
     var bk = e.target.closest('a[href*="highwaybus.com"]');
     if (bk) track('click_reserve', { place: bk.closest('.exres') ? 'result' : 'button', direction: exDir, from_stop: exFrom, to_stop: exTo });
+    var cp = e.target.closest('.copybtn'); if (cp) { copyLink(cp); return; }
+    var eg = e.target.closest('[data-exgodate]'); if (eg) { exDate = eg.getAttribute('data-exgodate'); renderExpress(); return; }
     var f = e.target.closest('[data-exf]'); if (f) { exFilter = f.getAttribute('data-exf'); renderExpress(); return; }
     var dr = e.target.closest('[data-exdir]'); if (dr) { exDir = dr.getAttribute('data-exdir'); exFrom = EX_DEFAULT[exDir][0]; exTo = EX_DEFAULT[exDir][1]; renderExpress(); return; }
     var g = e.target.closest('[data-goto]'); if (g) { showTab(g.getAttribute('data-goto')); window.scrollTo(0, 0); }
   });
   $('#expressBody').addEventListener('change', function (e) {
     if (e.target.id === 'exAll') { exAll = e.target.checked; renderExpress(); }
+    else if (e.target.id === 'exDate') { if (e.target.value) exDate = e.target.value; renderExpress(); }
     else if (e.target.id === 'exFrom') {
       exFrom = e.target.value;
       var D = window.EXPRESS.dirs.filter(function (d) { return d.id === exDir; })[0], fi = D.stops.indexOf(exFrom);
@@ -765,8 +851,12 @@
     } else if (e.target.id === 'exTo') { exTo = e.target.value; renderExpress(); }
   });
   $('#expressBody').addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('exfull')) exOpen = e.target.open; }, true);
+  $('#lineDateOnly').checked = params.get('only') === '1';
   $('#lineDateOnly').addEventListener('change', renderLines);
+  $('#results').addEventListener('change', function (e) { if (e.target.id === 'sortSel') { sortMode = e.target.value; renderPlan(); } });
   $('#results').addEventListener('click', function (e) {
+    var cp = e.target.closest('.copybtn'); if (cp) { copyLink(cp); return; }
+    var gd = e.target.closest('[data-godate]'); if (gd) { $('#date').value = gd.getAttribute('data-godate'); $('#allday').checked = true; renderAll(); return; }
     var b = e.target.closest('.morebtn'); if (!b) return;
     b.previousElementSibling.hidden = false; b.remove();
   });

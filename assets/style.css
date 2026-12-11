@@ -212,3 +212,13 @@ details.exfull[open] summary { margin-bottom: 10px; }
 .foot .credit .about { align-self: center; }
 .foot .credtxt .dev { font-size: .74rem; color: var(--muted); margin-top: 2px; }
 .foot .srclink { white-space: nowrap; }
+
+/* results header: sort + copy link */
+.reshead { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 4px 0 6px; font-size: .86rem; }
+.reshead select { font-size: .86rem; padding: 3px 6px; }
+.copybtn { background: #fff; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 4px 12px; font-size: .84rem; font-weight: 600; cursor: pointer; }
+.form .hint { margin: 6px 0 0; font-size: .76rem; color: var(--muted); }
+.leg .apxnote { grid-column: 1 / -1; font-size: .78rem; color: var(--muted); margin: -2px 0 4px; }
+.leg .xwarn { color: #b3261e; font-weight: 600; }
+.exdaterow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 8px 0 4px; font-size: .9rem; }
+.exdaterow input { font-size: .9rem; }
