@@ -3,6 +3,8 @@ import os, re
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rd = lambda p: open(os.path.join(root, p), encoding='utf-8').read()
 html = rd('index.html')
+# the text timetable is for search engines visiting the website; embedded copies do not need it
+html = re.sub(r'<!-- STATIC:BEGIN -->.*?<!-- STATIC:END -->', '', html, flags=re.S)
 for p in ('assets/data.js', 'assets/express.js', 'assets/jamjam.js', 'assets/app.js'):
     assert '</script' not in rd(p).lower(), p
 html = re.sub(r'(assets/[\w.-]+)\?v=\w+', r'\1', html)
@@ -14,7 +16,8 @@ html = html.replace('<script src="assets/app.js"></script>', '<script>\n' + rd('
 import base64
 logo = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(root, 'assets/logo.webp'), 'rb').read()).decode()
 html = html.replace('src="assets/logo.webp"', 'src="' + logo + '"')
-assert 'assets/' not in html
+import re
+assert not re.search(r'(?<![/\w])assets/', html), 'a relative assets/ link was not inlined'
 os.makedirs(os.path.join(root, 'dist'), exist_ok=True)
 # hakuba-bus.html picks the language from the browser; -zh/-ja/-en default to one language
 # (for site builders such as Google Sites where URL parameters cannot be used)

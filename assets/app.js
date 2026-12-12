@@ -13,7 +13,7 @@
       dev: '由 Travel and Bread 開發',
       showMore: '顯示其餘 {n} 班 ▾',
       about: '關於更多 Travel & Bread →',
-      title: '白馬谷接駁巴士 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・轉乘查詢',
+      title: '白馬巴士時刻表｜長野⇄白馬交通', subtitle: '白馬谷接駁巴士・Alpico／JAMJAM 高速巴士 2026-27・轉乘查詢',
       tabPlan: '路線查詢', tabLines: '各路線時刻表', tabInfo: '票價・資訊', tabExpress: '長野⇄白馬',
       from: '上車站', to: '下車站', date: '日期', departAfter: '出發時間（之後）', allDay: '顯示全天',
       choose: '— 請選擇車站 —', now: '現在', arrS: '到', depS: '發', skiPick: '點選下方站點設為：', hubLbl: '主要站點', skiLbl2: '⛷ 滑雪場', skiFrom: '上車站', skiTo: '下車站', tagFrom: '上車', tagTo: '下車', skiGroup: '⛷ 滑雪場', skiTag: '滑雪場', direct: '直達班次', transfer: '轉乘方案', freq: '循環接駁',
@@ -48,7 +48,7 @@
       dev: '開発：Travel and Bread',
       showMore: '残り {n} 便を表示 ▾',
       about: 'Travel & Bread を詳しく →',
-      title: '白馬バレー シャトルバス 時刻表', subtitle: 'Hakuba Valley Shuttle Bus 2026-27・乗換検索',
+      title: '白馬バス時刻表｜長野⇄白馬の交通', subtitle: '白馬バレー シャトルバス・アルピコ／JAMJAM 高速バス 2026-27・乗換検索',
       tabPlan: '乗換検索', tabLines: '路線別時刻表', tabInfo: '運賃・案内', tabExpress: '長野⇄白馬',
       from: '乗車バス停', to: '降車バス停', date: '日付', departAfter: '出発時刻（以降）', allDay: '終日表示',
       choose: '— バス停を選択 —', now: '現在', arrS: '着', depS: '発', skiPick: '下のバス停をタップして設定：', hubLbl: '主要バス停', skiLbl2: '⛷ スキー場', skiFrom: '乗車', skiTo: '降車', tagFrom: '乗車', tagTo: '降車', skiGroup: '⛷ スキー場', skiTag: 'スキー場', direct: '直通便', transfer: '乗換ルート', freq: '循環シャトル',
@@ -83,7 +83,7 @@
       dev: 'Developed by Travel and Bread',
       showMore: 'Show {n} more ▾',
       about: 'More about Travel & Bread →',
-      title: 'Hakuba Valley Shuttle Bus', subtitle: 'Timetable 2026-27 · Journey planner',
+      title: 'Hakuba Bus Timetable | Nagano ⇄ Hakuba', subtitle: 'Hakuba Valley shuttle buses · Alpico / JAMJAM express buses 2026-27 · Journey planner',
       tabPlan: 'Journey', tabLines: 'Timetables', tabInfo: 'Fares & Info', tabExpress: 'Nagano ⇄ Hakuba',
       from: 'From', to: 'To', date: 'Date', departAfter: 'Depart after', allDay: 'Whole day',
       choose: '— Select a stop —', now: 'Now', arrS: 'arr.', depS: 'dep.', skiPick: 'Tap a stop below to set it as:', hubLbl: 'Main stops', skiLbl2: '⛷ Ski resorts', skiFrom: 'From', skiTo: 'To', tagFrom: 'From', tagTo: 'To', skiGroup: '⛷ Ski resorts', skiTag: 'Ski resort', direct: 'Direct services', transfer: 'With a transfer', freq: 'Continuous shuttle',
@@ -116,6 +116,9 @@
   var lang = (I18N[store.get('hvLang')] && store.get('hvLang')) || (I18N[window.HV_LANG] && window.HV_LANG) || ((function (n) { n = (n || '').toLowerCase(); return n.indexOf('zh') === 0 ? 'zh' : n.indexOf('ja') === 0 ? 'ja' : 'en'; })(navigator.language));
   var params = new URLSearchParams(location.search);
   if (I18N[params.get('lang')]) lang = params.get('lang');
+  var langFromUrl = !!I18N[params.get('lang')];
+  // the plain-HTML text timetable is for search engines and browsers without JavaScript
+  var staticInfo = document.getElementById('static-info'); if (staticInfo) staticInfo.hidden = true;
   function t(k, vars) {
     var s = I18N[lang][k]; if (s == null) s = k;
     if (vars) Object.keys(vars).forEach(function (v) { s = s.replace('{' + v + '}', vars[v]); });
@@ -556,7 +559,12 @@
     document.documentElement.lang = { zh: 'zh-Hant', ja: 'ja', en: 'en' }[lang];
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     $$('.lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
-    document.title = { zh: '白馬谷接駁巴士時刻表 2026-27｜Hakuba Valley Shuttle Bus', ja: '白馬バレー シャトルバス時刻表 2026-27', en: 'Hakuba Valley Shuttle Bus Timetable 2026-27' }[lang];
+    document.title = { zh: '白馬巴士時刻表 2026-27｜白馬谷接駁巴士・長野⇄白馬高速巴士 Alpico／JAMJAM',
+      ja: '白馬バス時刻表 2026-27｜シャトルバス・長野⇄白馬 高速バス（アルピコ／JAMJAM）',
+      en: 'Hakuba Bus Timetable 2026-27 | Shuttle Buses & Nagano–Hakuba Express (Alpico, JAMJAM)' }[lang];
+    // canonical follows the language actually shown: ?lang=xx when the visitor arrived with a language, else the site root
+    var cn = document.querySelector('link[rel=canonical]');
+    if (cn) cn.href = 'https://bus.travelandbread.com/' + (langFromUrl ? '?lang=' + lang : '');
     fillStops(); renderAll();
   }
   function showTab(id) {
@@ -582,7 +590,12 @@
     if ($('#allday').checked) q.set('all', '1'); else q.set('time', $('#time').value);
     if (sortMode !== 'dep') q.set('sort', sortMode);
     if (curTab === 'lines') { q.set('line', curLine); if (curSub) q.set('sub', curSub); if ($('#lineDateOnly').checked) q.set('only', '1'); }
-    if (curTab === 'express') { q.set('exdir', exDir); q.set('exfrom', exFrom); q.set('exto', exTo); q.set('exdate', exDate); }
+    if (curTab === 'express') {
+      q.set('exdir', exDir); q.set('exfrom', exFrom); q.set('exto', exTo); q.set('exdate', exDate);
+      if (exAllDay) q.set('exall', '1'); else q.set('extime', exTime);
+      if (exOp !== 'all') q.set('exf', exOp);
+      if (exSort !== 'dep') q.set('exsort', exSort);
+    }
     lastQuery = q.toString();
     try { history.replaceState(null, '', '?' + lastQuery + location.hash); } catch (e) {}
   }
@@ -630,10 +643,10 @@
   // ---------- Nagano <-> Hakuba express bus (Alpico) ----------
   var EXT = {
     zh: {
-      qTitle: '查詢班次', qBoth: '查詢結果包含 Alpico 和 JAMJAM Liner 兩家巴士的班次。', jjOnly: '（JAMJAM 站牌）', jjApprox: '預估抵達', jjNotYet: 'JAMJAM Liner 這一天不行駛（運行期間 12/19～3/14）。', jjTag: 'JAMJAM・需預約', jjSub: 'JAMJAM Liner（另一家巴士）', jjRow: '需預約　¥3,000　班次 {no}　預估抵達', jjTitle: '另一家巴士：JAMJAM Liner「Snow Liner」長野 ⇄ 白馬', jjPts: ['運行期間：2026/12/19～2027/3/14，每天行駛，去程、回程各 4 班。', '票價：單程 ¥3,000。', '<b class="ng">全部班次都需要預約</b>：在 JAMJAM Liner 官網預約，最晚在乘車當天早上 6:00 前；指定日期前沒付款，預約會自動取消。', '請在發車 15 分鐘前到乘車地點集合。', '停靠白馬47、白馬八方巴士總站、岩岳纜車站、栂池高原 A。往白馬的班次會依序停靠，不是直達車；抵達時間為預估。', '由 JamJam Express 運行、日本ユース旅行販售。'], jjDown: '去程　長野 → 白馬', jjUp: '回程　白馬 → 長野', jjBus: '班次', jjBook: '前往 JAMJAM Liner 預約', jjOff: '（此日期不行駛）', jjSrc: '資料來源：JAMJAM Liner 官網（2026/12/12 確認）。實際以官方公告為準。', qDate: '乘車日期', qOff: '這一天不在冬季時刻表期間（2026/12/12～2027/3/26），請到 Alpico 官網確認。', qGo: '改查 {d} →', qDown: '去程　長野 → 白馬', qUp: '回程　白馬 → 長野', qFrom: '上車地點', qTo: '下車地點', qCount: '共 {n} 班', qNone: '這兩站之間沒有直接的班次。', qMin: '分', qFare: '單程票價（大人）', qFree: '免預約，直接到站牌搭乘。', qRsv: '需要預約', qBook: '預約 ↗', qSpecial: '只在特定日行駛（見下方說明）', qBus: '便號', fullTT: '完整時刻表',
+      qTitle: '查詢班次', qTime: "出發時間（之後）", qNow: "現在", qAllDay: "顯示全天", qAfter: "{t} 之後沒有班次。", qShowAll: "顯示全天班次", fOpA: "Alpico", fOpJ: "JAMJAM", fFree2: "免預約", fRsv2: "需預約", qSort: "排序", sorts: {"dep": "出發時間", "arr": "抵達時間", "dur": "乘車時間", "fare": "票價"}, qBoardAt: "上車", qAlightAt: "下車", qMap: "地圖", qStopInfo: "站牌資訊", jjFare: "¥3,000 起（以官方為準）", jjEst: "預估", qFareNA: "票價見官方", qMore: "顯示其餘 {n} 班 ▾", ttNote: "※ 這裡是時刻表，不是即時空位資訊；有沒有座位，請到各公司的預約網站確認。", jjNoPair: "JAMJAM Liner 不行駛這兩站之間。", aNoPair: "Alpico 不行駛這兩站之間。", aNagano: "長野站東口 26 號乘車處（冬季部分班次在 25 號）", aTitle: "Alpico 交通：預約與乘車注意事項", jjRulesTitle: "JAMJAM Liner「Snow Liner」：預約與乘車注意事項", jjRules: ["運行期間：2026/12/19～2027/3/14，每天行駛，去程、回程各 4 班。", "票價：<b>¥3,000 起</b>，依日期可能不同，實際以預約頁面顯示為準。", "<b class=\"ng\">全部班次都需要預約</b>，最晚在<b>乘車當天早上 6:00</b>前，在 JAMJAM Liner 官網預約。", "付款：信用卡（VISA、MASTER、JCB、AMEX，需 3D 驗證）、超商或銀行轉帳。指定日期前沒付款，預約會自動取消。", "海外預約：官網有中文、英文版，官網沒有註明只能在日本境內預約（只能在日本境內連線的是 Alpico 的預約網站）。", "請在發車 15 分鐘前到乘車地點集合，並帶著預約確認資料。變更或取消：電話 050-3802-1547 或官網取消表單。", "往白馬的班次在長野上車、白馬各站只能下車；往長野的班次在白馬各站上車、長野只能下車。依序停靠，不是直達車；<b>抵達時間為預估</b>。", "<b>JAMJAM 的站牌和 Alpico 不同</b>，請看查詢結果裡的站牌說明和地圖（例如栂池是中央停車場的巴士站，不是栂池會館前圓環）。", "由 JamJam Express 運行、日本ユース旅行販售。"], jjTTTitle: "JAMJAM Liner 完整時刻表", lugTitle: "雪具與行李規定", lugA: ["滑雪板、單板：可以放行李廂（有時改放車內行李座位）。<b>一定要裝在套子裡</b>。", "行李廂：免費，件數、大小沒有限制，但請盡量精簡。貴重物品、易碎品、行動電源不可放行李廂。", "帶上車的行李：10 kg、0.027 m³、長 1 m 以內免費；超過時可付半價買一個座位放行李（上限 30 kg、0.25 m³、長 2 m）。"], lugJ: ["滑雪板、單板：全長 230 cm 以內，每人 1 組，可以在一般行李之外另外寄放行李廂。", "一般行李放行李廂：每人 1 件，三邊合計 160 cm、10 kg 以內。行李廂空間有限，請盡量精簡。", "帶上車的行李：每人 1 件，能放進座位上方行李架的大小。行動電源請帶上車，熊噴霧不能帶上車。", "不接受：樂器、自行車、紙箱、易碎品、危險物品、寵物。"], lugSrc: "依 Alpico 交通「乘車注意事項」與 JAMJAM Liner「使用方法・注意事項」頁面（2026/12/12 確認）。", aboutTitle: "從東京到白馬", lugOpA: "Alpico 交通", lugOpJ: "JAMJAM Liner", qBoth: '查詢結果包含 Alpico 和 JAMJAM Liner 兩家巴士的班次。', jjOnly: '（JAMJAM 站牌）', jjApprox: '預估抵達', jjNotYet: 'JAMJAM Liner 這一天不行駛（運行期間 12/19～3/14）。', jjTag: 'JAMJAM・需預約', jjSub: 'JAMJAM Liner（另一家巴士）', jjRow: '需預約　¥3,000　班次 {no}　預估抵達', jjTitle: '另一家巴士：JAMJAM Liner「Snow Liner」長野 ⇄ 白馬', jjPts: ['運行期間：2026/12/19～2027/3/14，每天行駛，去程、回程各 4 班。', '票價：單程 ¥3,000。', '<b class="ng">全部班次都需要預約</b>：在 JAMJAM Liner 官網預約，最晚在乘車當天早上 6:00 前；指定日期前沒付款，預約會自動取消。', '請在發車 15 分鐘前到乘車地點集合。', '停靠白馬47、白馬八方巴士總站、岩岳纜車站、栂池高原 A。往白馬的班次會依序停靠，不是直達車；抵達時間為預估。', '由 JamJam Express 運行、日本ユース旅行販售。'], jjDown: '去程　長野 → 白馬', jjUp: '回程　白馬 → 長野', jjBus: '班次', jjBook: '前往 JAMJAM Liner 預約', jjOff: '（此日期不行駛）', jjSrc: '資料來源：JAMJAM Liner 官網（2026/12/12 確認）。實際以官方公告為準。', qDate: '乘車日期', qOff: '這一天不在冬季時刻表期間（2026/12/12～2027/3/26），請到 Alpico 官網確認。', qGo: '改查 {d} →', qDown: '去程　長野 → 白馬', qUp: '回程　白馬 → 長野', qFrom: '上車地點', qTo: '下車地點', qCount: '共 {n} 班', qNone: '這兩站之間沒有直接的班次。', qMin: '分', qFare: '單程票價（大人）', qFree: '免預約，直接到站牌搭乘。', qRsv: '需要預約', qBook: '預約 ↗', qSpecial: '只在特定日行駛（見下方說明）', qBus: '便號', fullTT: '完整時刻表',
       title: '長野 ↔ 白馬 高速巴士專區',
       lead: '從東京前往白馬，常見的方式是先搭北陸新幹線到長野站，再從長野站東口轉乘 Alpico 特急巴士前往白馬。巴士可到白馬八方巴士總站及白馬周邊地區。冬季時刻表適用期間：{p}。',
-      mustTitle: '特別注意：大部分班次需要預約',
+      mustTitle: "Alpico 特別注意：大部分班次需要預約",
       must: [
         '<b class="ok">免預約：</b>長野站東口 ↔ 白馬八方巴士總站的「直達車」（中途不停），去程每天 {d1} 班、回程 {d2} 班，到站牌直接搭乘即可。',
         '<b class="ng">需預約：</b>要到岩岳、栂池、乘鞍、Cortina 等地的班次，全部都需要預約；從白馬各站（除八方巴士總站出發的直達車之外）回長野的班次也全部需要預約。',
@@ -662,10 +675,10 @@
       src: '資料來源：Alpico 交通官方網站與冬季時刻表（{e} 版）、運賃表。實際以官方公告為準。'
     },
     ja: {
-      qTitle: '便を検索', qBoth: 'アルピコ交通と JAMJAMライナーの 2 社の便を表示します。', jjOnly: '（JAMJAM のりば）', jjApprox: '到着は目安', jjNotYet: 'JAMJAMライナーはこの日運行しません（運行期間 12/19～3/14）。', jjTag: 'JAMJAM・要予約', jjSub: 'JAMJAMライナー（別会社のバス）', jjRow: '要予約　¥3,000　便 {no}　到着は目安', jjTitle: '別会社のバス：JAMJAMライナー「スノーライナー」長野 ⇄ 白馬', jjPts: ['運行期間：2026/12/19～2027/3/14、毎日運行。行き・帰り各 4 便。', '運賃：片道 ¥3,000。', '<b class="ng">全便予約制</b>：JAMJAMライナー公式サイトで乗車当日 6:00 までに予約。期日までに支払いがない場合は自動キャンセルになります。', '出発の 15 分前までに乗車場所へお集まりください。', '白馬47・八方バスターミナル・岩岳ゴンドラ・栂池高原A に停車。白馬行きは順に停車する便で、直行便ではありません。到着時刻は目安です。', '運行：ジャムジャムエクスプレス、販売：日本ユース旅行。'], jjDown: '行き　長野 → 白馬', jjUp: '帰り　白馬 → 長野', jjBus: '便', jjBook: 'JAMJAMライナーで予約', jjOff: '（この日は運行しません）', jjSrc: '出典：JAMJAMライナー公式サイト（2026/12/12 確認）。変更がある場合は公式発表が優先されます。', qDate: '乗車日', qOff: 'この日は冬ダイヤの期間外です（2026/12/12～2027/3/26）。アルピコ交通の公式サイトでご確認ください。', qGo: '{d} の便を見る →', qDown: '行き　長野 → 白馬', qUp: '帰り　白馬 → 長野', qFrom: '乗車地', qTo: '降車地', qCount: '{n} 便', qNone: 'この区間を直接結ぶ便はありません。', qMin: '分', qFare: '片道運賃（大人）', qFree: '予約不要。バス停で直接ご乗車いただけます。', qRsv: '予約が必要です', qBook: '予約 ↗', qSpecial: '特定日のみ運行（下記参照）', qBus: '便番号', fullTT: '全便の時刻表',
+      qTitle: '便を検索', qTime: "出発時刻（以降）", qNow: "現在", qAllDay: "終日表示", qAfter: "{t} 以降の便はありません。", qShowAll: "終日の便を表示", fOpA: "アルピコ", fOpJ: "JAMJAM", fFree2: "予約不要", fRsv2: "予約制", qSort: "並び替え", sorts: {"dep": "出発時刻", "arr": "到着時刻", "dur": "所要時間", "fare": "運賃"}, qBoardAt: "乗車", qAlightAt: "降車", qMap: "地図", qStopInfo: "のりば案内", jjFare: "¥3,000〜（公式で要確認）", jjEst: "目安", qFareNA: "運賃は公式で確認", qMore: "残り {n} 便を表示 ▾", ttNote: "※ これは時刻表で、リアルタイムの空席情報ではありません。空席は各社の予約サイトでご確認ください。", jjNoPair: "JAMJAMライナーはこの区間を運行していません。", aNoPair: "アルピコ交通はこの区間を運行していません。", aNagano: "長野駅東口 26番のりば（冬ダイヤの一部便は25番）", aTitle: "アルピコ交通：予約・乗車のご案内", jjRulesTitle: "JAMJAMライナー「スノーライナー」：予約・乗車のご案内", jjRules: ["運行期間：2026/12/19～2027/3/14 毎日運行、各方向 1 日 4 便。", "運賃：<b>¥3,000〜</b>。日によって異なる場合があります。実際の運賃は予約ページでご確認ください。", "<b class=\"ng\">全便予約制</b>。予約締切は<b>乗車当日 6:00</b>（JAMJAMライナー公式サイトで予約）。", "お支払い：クレジットカード（VISA・MASTER・JCB・AMEX、3Dセキュア）、コンビニ、銀行振込。期日までに未払いの予約は自動キャンセル。", "海外からの予約：公式サイトは中国語・英語にも対応。日本国内からの接続に限る旨の記載はありません（国内限定はアルピコ交通の予約サイト）。", "出発 15 分前までに乗車場所へお越しください。予約確認書をご持参ください。変更・取消：050-3802-1547 または公式サイトの取消フォーム。", "白馬行きは長野で乗車・白馬各停留所は降車のみ。長野行きは白馬各停留所で乗車・長野は降車のみ。各停留所に順に停車し、<b>到着時刻は目安</b>です。", "<b>のりばはアルピコ交通と異なります。</b>検索結果ののりば案内と地図をご確認ください（例：栂池は中央駐車場のバス停で、栂池会館前ロータリーではありません）。", "運行：ジャムジャムエクスプレス、販売：日本ユース旅行。"], jjTTTitle: "JAMJAMライナー 全便時刻表", lugTitle: "スキー・スノーボードと手荷物", lugA: ["スキー・スノーボード：トランクでお預かり（車内の荷物席を使う場合あり）。<b>必ずカバーをご利用ください。</b>", "トランク：荷物料なし、個数・大きさの制限なし（最小限に）。貴重品・壊れ物・モバイルバッテリーはトランクに入れないでください。", "車内持ち込み：10 kg・0.027 m³・長さ 1 m 以内は無料。超える場合は運賃の半額で 1 座席を荷物席に（上限 30 kg・0.25 m³・長さ 2 m）。"], lugJ: ["スキー・スノーボード：全長 230 cm 以内、お一人様 1 セットまで、通常荷物とは別にトランクでお預かり。", "トランクの通常荷物：お一人様 1 個、3 辺合計 160 cm・10 kg 以内。トランク容量に限りがあるため少なめに。", "車内持ち込み：座席上の棚に置ける大きさを 1 個。モバイルバッテリーは車内で管理。熊よけスプレーは持ち込み不可。", "お断り：楽器・自転車・段ボール箱・壊れ物・危険物・ペット。"], lugSrc: "アルピコ交通「ご利用上の注意」、JAMJAMライナー「ご利用方法」「注意事項」より（2026/12/12 確認）。", aboutTitle: "東京から白馬へ", lugOpA: "アルピコ交通", lugOpJ: "JAMJAMライナー", qBoth: 'アルピコ交通と JAMJAMライナーの 2 社の便を表示します。', jjOnly: '（JAMJAM のりば）', jjApprox: '到着は目安', jjNotYet: 'JAMJAMライナーはこの日運行しません（運行期間 12/19～3/14）。', jjTag: 'JAMJAM・要予約', jjSub: 'JAMJAMライナー（別会社のバス）', jjRow: '要予約　¥3,000　便 {no}　到着は目安', jjTitle: '別会社のバス：JAMJAMライナー「スノーライナー」長野 ⇄ 白馬', jjPts: ['運行期間：2026/12/19～2027/3/14、毎日運行。行き・帰り各 4 便。', '運賃：片道 ¥3,000。', '<b class="ng">全便予約制</b>：JAMJAMライナー公式サイトで乗車当日 6:00 までに予約。期日までに支払いがない場合は自動キャンセルになります。', '出発の 15 分前までに乗車場所へお集まりください。', '白馬47・八方バスターミナル・岩岳ゴンドラ・栂池高原A に停車。白馬行きは順に停車する便で、直行便ではありません。到着時刻は目安です。', '運行：ジャムジャムエクスプレス、販売：日本ユース旅行。'], jjDown: '行き　長野 → 白馬', jjUp: '帰り　白馬 → 長野', jjBus: '便', jjBook: 'JAMJAMライナーで予約', jjOff: '（この日は運行しません）', jjSrc: '出典：JAMJAMライナー公式サイト（2026/12/12 確認）。変更がある場合は公式発表が優先されます。', qDate: '乗車日', qOff: 'この日は冬ダイヤの期間外です（2026/12/12～2027/3/26）。アルピコ交通の公式サイトでご確認ください。', qGo: '{d} の便を見る →', qDown: '行き　長野 → 白馬', qUp: '帰り　白馬 → 長野', qFrom: '乗車地', qTo: '降車地', qCount: '{n} 便', qNone: 'この区間を直接結ぶ便はありません。', qMin: '分', qFare: '片道運賃（大人）', qFree: '予約不要。バス停で直接ご乗車いただけます。', qRsv: '予約が必要です', qBook: '予約 ↗', qSpecial: '特定日のみ運行（下記参照）', qBus: '便番号', fullTT: '全便の時刻表',
       title: '長野 ↔ 白馬 高速バス',
       lead: '東京から白馬へは、北陸新幹線で長野駅まで行き、長野駅東口からアルピコ交通の特急バスに乗り換えるのが一般的です。白馬八方バスターミナルや白馬周辺へ運行しています。冬ダイヤ：{p}。',
-      mustTitle: 'ご注意：ほとんどの便は予約制です',
+      mustTitle: "アルピコ交通のご注意：ほとんどの便は予約制です",
       must: [
         '<b class="ok">予約不要：</b>長野駅東口 ↔ 白馬八方バスターミナルの「直通便」（途中停車なし）。長野発 {d1} 便・白馬発 {d2} 便。バス停で直接ご乗車いただけます。',
         '<b class="ng">予約制：</b>岩岳・栂池・乗鞍・コルチナ方面の便はすべて予約制です。白馬各停留所から長野へ向かう便も、白馬八方バスターミナル発の直通便を除きすべて予約制です。',
@@ -694,10 +707,10 @@
       src: '出典：アルピコ交通 公式サイト、冬ダイヤ時刻表（{e} 版）・運賃表。最新情報は公式発表をご確認ください。'
     },
     en: {
-      qTitle: 'Find a bus', qBoth: 'Results include buses from both Alpico and JAMJAM Liner.', jjOnly: ' (JAMJAM stop)', jjApprox: 'arrival approx.', jjNotYet: 'JAMJAM Liner does not run on this date (runs 12/19 – 3/14).', jjTag: 'JAMJAM · booking', jjSub: 'JAMJAM Liner (another bus company)', jjRow: 'Booking required　¥3,000　Bus {no}　arrival approx.', jjTitle: 'Another bus: JAMJAM Liner “Snow Liner” Nagano ⇄ Hakuba', jjPts: ['Runs every day from 2026/12/19 to 2027/3/14, 4 buses each way.', 'Fare: ¥3,000 one way.', '<b class="ng">Every bus needs a booking</b> on the JAMJAM Liner website, by 6:00 on the day of travel. Unpaid bookings are cancelled automatically after the payment deadline.', 'Be at the stop 15 minutes before departure.', 'Stops at Hakuba47, Hakuba Happo Bus Terminal, Iwatake Gondola and Tsugaike-kogen A. Buses to Hakuba call at each stop in turn (not direct); arrival times are approximate.', 'Run by JamJam Express, sold by Nihon Youth Travel.'], jjDown: 'To Hakuba　Nagano → Hakuba', jjUp: 'To Nagano　Hakuba → Nagano', jjBus: 'Bus', jjBook: 'Book on JAMJAM Liner', jjOff: '(not running on this date)', jjSrc: 'Source: JAMJAM Liner website (checked 2026/12/12). Official notices take precedence.', qDate: 'Date', qOff: 'This date is outside the winter timetable (2026/12/12 – 2027/3/26). Please check Alpico’s website.', qGo: 'Show {d} →', qDown: 'To Hakuba　Nagano → Hakuba', qUp: 'To Nagano　Hakuba → Nagano', qFrom: 'Get on at', qTo: 'Get off at', qCount: '{n} buses', qNone: 'No bus runs directly between these stops.', qMin: 'min', qFare: 'One-way fare (adult)', qFree: 'No reservation — just go to the stop.', qRsv: 'Reservation required', qBook: 'Book ↗', qSpecial: 'Runs on specific days only (see below)', qBus: 'Bus no.', fullTT: 'Full timetable',
+      qTitle: 'Find a bus', qTime: "Departing after", qNow: "Now", qAllDay: "Whole day", qAfter: "No buses after {t}.", qShowAll: "Show the whole day", fOpA: "Alpico", fOpJ: "JAMJAM", fFree2: "No reservation", fRsv2: "Reservation", qSort: "Sort by", sorts: {"dep": "Departure", "arr": "Arrival", "dur": "Travel time", "fare": "Fare"}, qBoardAt: "Board", qAlightAt: "Get off", qMap: "Map", qStopInfo: "Stop info", jjFare: "from ¥3,000 (check official site)", jjEst: "approx.", qFareNA: "fare: see official site", qMore: "Show {n} more ▾", ttNote: "※ This is a timetable, not live seat availability. Check seats on each company's booking site.", jjNoPair: "JAMJAM Liner does not run between these stops.", aNoPair: "Alpico does not run between these stops.", aNagano: "Nagano Sta. East exit, stand 26 (some winter buses use stand 25)", aTitle: "Alpico Kotsu: booking and boarding", jjRulesTitle: "JAMJAM Liner \"Snow Liner\": booking and boarding", jjRules: ["Runs every day from 2026/12/19 to 2027/3/14, 4 buses each way.", "Fare: <b>from ¥3,000</b>; it may vary by date. The booking page shows the actual fare.", "<b class=\"ng\">Every bus needs a reservation</b>, by <b>6:00 am on the day of travel</b>, on the JAMJAM Liner website.", "Payment: card (VISA, MASTER, JCB, AMEX with 3-D Secure), convenience store or bank transfer. Unpaid bookings are cancelled automatically after the deadline.", "Booking from abroad: the site is also in Chinese and English, and it does not say bookings are limited to Japan (the Japan-only limit applies to Alpico's booking site).", "Be at the stop 15 minutes before departure with your booking confirmation. Changes / cancellation: 050-3802-1547 or the cancellation form on the website.", "Buses to Hakuba pick up only at Nagano and set down only at the Hakuba stops; buses to Nagano are the reverse. They stop in turn (not direct), and <b>arrival times are approximate</b>.", "<b>JAMJAM stops are not the same as Alpico's.</b> Check the stop details and map in each result (e.g. Tsugaike is the Central Parking Lot stop, not the Tsugaike Kaikan rotary).", "Operated by JamJam Express, sold by Nihon Youth Travel."], jjTTTitle: "JAMJAM Liner full timetable", lugTitle: "Skis, snowboards and luggage", lugA: ["Skis / snowboards: carried in the trunk (sometimes on a luggage seat inside). <b>A cover is required.</b>", "Trunk: free, no limit on number or size (please keep it to a minimum). No valuables, fragile items or power banks in the trunk.", "On board: free up to 10 kg, 0.027 m³ and 1 m long; larger items can use a luggage seat at half fare (max 30 kg, 0.25 m³, 2 m)."], lugJ: ["Skis / snowboards: up to 230 cm, 1 set per person, carried in the trunk in addition to normal luggage.", "Normal luggage in the trunk: 1 item per person, up to 160 cm (sum of three sides) and 10 kg. Trunk space is limited.", "On board: 1 item that fits the overhead rack. Keep power banks with you; bear spray is not allowed.", "Not accepted: musical instruments, bicycles, cardboard boxes, fragile or dangerous items, pets."], lugSrc: "From Alpico Kotsu's usage notes and JAMJAM Liner's \"How to use\" and \"Notes\" pages (checked 2026/12/12).", aboutTitle: "From Tokyo to Hakuba", lugOpA: "Alpico Kotsu", lugOpJ: "JAMJAM Liner", qBoth: 'Results include buses from both Alpico and JAMJAM Liner.', jjOnly: ' (JAMJAM stop)', jjApprox: 'arrival approx.', jjNotYet: 'JAMJAM Liner does not run on this date (runs 12/19 – 3/14).', jjTag: 'JAMJAM · booking', jjSub: 'JAMJAM Liner (another bus company)', jjRow: 'Booking required　¥3,000　Bus {no}　arrival approx.', jjTitle: 'Another bus: JAMJAM Liner “Snow Liner” Nagano ⇄ Hakuba', jjPts: ['Runs every day from 2026/12/19 to 2027/3/14, 4 buses each way.', 'Fare: ¥3,000 one way.', '<b class="ng">Every bus needs a booking</b> on the JAMJAM Liner website, by 6:00 on the day of travel. Unpaid bookings are cancelled automatically after the payment deadline.', 'Be at the stop 15 minutes before departure.', 'Stops at Hakuba47, Hakuba Happo Bus Terminal, Iwatake Gondola and Tsugaike-kogen A. Buses to Hakuba call at each stop in turn (not direct); arrival times are approximate.', 'Run by JamJam Express, sold by Nihon Youth Travel.'], jjDown: 'To Hakuba　Nagano → Hakuba', jjUp: 'To Nagano　Hakuba → Nagano', jjBus: 'Bus', jjBook: 'Book on JAMJAM Liner', jjOff: '(not running on this date)', jjSrc: 'Source: JAMJAM Liner website (checked 2026/12/12). Official notices take precedence.', qDate: 'Date', qOff: 'This date is outside the winter timetable (2026/12/12 – 2027/3/26). Please check Alpico’s website.', qGo: 'Show {d} →', qDown: 'To Hakuba　Nagano → Hakuba', qUp: 'To Nagano　Hakuba → Nagano', qFrom: 'Get on at', qTo: 'Get off at', qCount: '{n} buses', qNone: 'No bus runs directly between these stops.', qMin: 'min', qFare: 'One-way fare (adult)', qFree: 'No reservation — just go to the stop.', qRsv: 'Reservation required', qBook: 'Book ↗', qSpecial: 'Runs on specific days only (see below)', qBus: 'Bus no.', fullTT: 'Full timetable',
       title: 'Nagano ↔ Hakuba Express Bus',
       lead: 'From Tokyo, most people take the Hokuriku Shinkansen to Nagano and change to the Alpico express bus at Nagano Station’s East exit. The bus serves Hakuba Happo Bus Terminal and the Hakuba area. Winter timetable: {p}.',
-      mustTitle: 'Important: most buses need a reservation',
+      mustTitle: 'Alpico: most buses need a reservation',
       must: [
         '<b class="ok">No reservation:</b> the “Direct” buses between Nagano Sta. East exit and Hakuba Happo Bus Terminal (non-stop) — {d1} a day to Hakuba, {d2} to Nagano. Just go to the stop.',
         '<b class="ng">Reservation required:</b> every bus to Iwatake, Tsugaike, Norikura or Cortina, and every bus from Hakuba stops back to Nagano except the Direct buses from Hakuba Happo Bus Terminal.',
@@ -726,8 +739,13 @@
       src: 'Source: Alpico Kotsu official website, winter timetable ({e} edition) and fare table. Check official announcements for changes.'
     }
   };
-  var exFilter = 'all', exAll = false, exDir = params.get('exdir') === 'up' ? 'up' : 'down', exFrom = 'nagano', exTo = 'happo', exOpen = false;
+  var exFilter = 'all', exAll = false, exDir = params.get('exdir') === 'up' ? 'up' : 'down', exFrom = 'nagano', exTo = 'happo', exOpen = {};
   var exDate = /^\d{4}-\d{2}-\d{2}$/.test(params.get('exdate') || '') ? params.get('exdate') : jpNow().date;
+  var exTime = /^\d{2}:\d{2}$/.test(params.get('extime') || '') ? params.get('extime') : jpNow().time;
+  var exAllDay = params.get('exall') === '1' || (!params.get('extime') && exDate !== jpNow().date);
+  var EX_OPS = ['all', 'free', 'rsv', 'a', 'j'], EX_SORTS = ['dep', 'arr', 'dur', 'fare'];
+  var exOp = EX_OPS.indexOf(params.get('exf')) >= 0 ? params.get('exf') : 'all';
+  var exSort = EX_SORTS.indexOf(params.get('exsort')) >= 0 ? params.get('exsort') : 'dep';
   // Japanese public holidays in the winter timetable period (3/21 falls on a Sunday, so 3/22 is the substitute holiday)
   var JP_HOLIDAYS = ['2027-01-01', '2027-01-11', '2027-02-11', '2027-02-23', '2027-03-21', '2027-03-22'];
   // "Specific days" buses: Sat, Sun and holidays 12/12–3/22, and every day 12/29–1/3
@@ -740,13 +758,16 @@
   function exRuns(b, d) { var P = window.EXPRESS.period; return d >= P[0] && d <= P[1] && (b.type !== 's' || exSpecialDay(d)); }
   var EX_DEFAULT = { down: ['nagano', 'happo'], up: ['happo', 'nagano'] };
   // Alpico and JAMJAM Liner share four stops (confirmed by Travel and Bread): Nagano Sta. East exit, Happo Bus Terminal,
-  // Iwatake (JAMJAM "Iwatake Gondola") and Tsugaike Kogen (JAMJAM "Tsugaike-kogen A"). Hakuba47 is JAMJAM only ('jj:' key),
+  // Iwatake (JAMJAM "Iwatake Gondola") and Tsugaike Kogen (JAMJAM "Tsugaike-kogen A"). They are the same places, but the
+  // two companies use different stop poles, so each result shows its own company's stop. Hakuba47 is JAMJAM only ('jj:' key),
   // slotted in after the nearest Alpico stop.
   var JJ_SHARED = { nagano: 'nagano', happo: 'happo', iwatake: 'gondola', tsugaike: 'tsugaikeA' }, JJ_ANCHOR = { h47: 'goryu' };
+  function jjDir(dirId) { return window.JAMJAM ? window.JAMJAM.dirs.filter(function (d) { return d.id === dirId; })[0] : null; }
   function exStops(dirId) {
-    var D = window.EXPRESS.dirs.filter(function (d) { return d.id === dirId; })[0], stops = D.stops.slice(), flags = D.flags.slice();
-    if (window.JAMJAM) Object.keys(JJ_ANCHOR).forEach(function (k) {
-      var i = stops.indexOf(JJ_ANCHOR[k]) + 1; stops.splice(i, 0, 'jj:' + k); flags.splice(i, 0, dirId === 'down' ? 2 : 1);
+    var D = window.EXPRESS.dirs.filter(function (d) { return d.id === dirId; })[0], stops = D.stops.slice(), flags = D.flags.slice(), J = jjDir(dirId);
+    if (J) Object.keys(JJ_ANCHOR).forEach(function (k) {
+      // a JAMJAM-only stop takes JAMJAM's own boarding / alighting rule for that stop
+      var i = stops.indexOf(JJ_ANCHOR[k]) + 1; stops.splice(i, 0, 'jj:' + k); flags.splice(i, 0, J.flags[J.stops.indexOf(k)]);
     });
     return { stops: stops, flags: flags };
   }
@@ -754,84 +775,150 @@
   (function () { // stops from a shared link, if valid for the direction
     var D = exStops(exDir);
     exFrom = EX_DEFAULT[exDir][0]; exTo = EX_DEFAULT[exDir][1];
-    var f = D.stops.indexOf(params.get('exfrom')), g = D.stops.indexOf(params.get('exto'));
+    var f = params.get('exfrom') ? D.stops.indexOf(params.get('exfrom')) : D.stops.indexOf(exFrom), g = D.stops.indexOf(params.get('exto'));
     if (f >= 0 && D.flags[f] !== 2 && g > f && D.flags[g] !== 1) { exFrom = D.stops[f]; exTo = D.stops[g]; }
   })();
   var EX_KEY = { down: ['nagano', 'goryu', 'sta', 'snowpeak', 'happo', 'iwatake', 'shinden', 'tsugaike', 'norikura', 'cortina'],
                  up: ['cortina', 'tsugaike', 'shinden', 'iwatake', 'happo', 'snowpeak', 'sta', 'goryu', 'nagano', 'zenkoji'] };
+  // Alpico's official stop pages (each has a map): https://www.alpico.co.jp/traffic/station/<slug>/
+  var ALPICO_PAGE = { nagano: 'nagano_sta', metro: 'metropolitan', senmi: 'senmi', miasa: 'miasa_pokapokalandmae', sansan: 'sunsunpark_hakuba',
+    escal: 'escal_plaza', goryu: 'hakuba_goryu', sta: 'hakuba_sta', snowpeak: 'snowpeak_landstation_hakuba', happo: 'hakuba_happo_bt',
+    iwatake: 'hakuba_iwatake', shinden: 'iwatake_shinden', kirikubo: 'exp_kirikubo', ochikura: 'exp_ochikura', tsugaike: 'tsugaike_kogen',
+    norikura: 'hakuba_norikura', cortina: 'hakuba_cortina', zenkoji: 'zenkoji_daimon' };
+  // Alpico fares between Senmi / Miasa and the Hakuba stops (fare table, 2025/12/13 revision). Norikura and Cortina are
+  // listed only from Nagano, and Zenkoji Daimon is not in the table, so no fare is shown for those pairs.
+  var ALPICO_MID_FARE = { sansan: [700, 900], escal: [900, 900], goryu: [900, 900], sta: [1700, 1700], snowpeak: [1700, 1700], happo: [1700, 1700],
+    shinden: [1700, 1700], iwatake: [1700, 1700], kirikubo: [1700, 1700], ochikura: [2100, 2100], tsugaike: [2100, 2100] };
+  function alpicoFare(a, b) {
+    var X = window.EXPRESS, nag = { nagano: 1, metro: 1 }, f = null;
+    var other = nag[a] ? b : nag[b] ? a : null;
+    if (other) { X.fares.forEach(function (r) { if (r[0].indexOf(other) >= 0) f = r[1]; }); return f; }
+    var mid = { senmi: 0, miasa: 1 }, m = a in mid ? a : b in mid ? b : null, o = m === a ? b : a;
+    if (m && ALPICO_MID_FARE[o]) return ALPICO_MID_FARE[o][mid[m]];
+    return null;
+  }
+  var toMinX = function (t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; };
+  // All buses between the chosen stops on the chosen date, from both companies (no time filter, no sort)
+  function exHits(dir, from, to, date) {
+    var X = window.EXPRESS, JJ = window.JAMJAM, out = [];
+    var D = X.dirs.filter(function (d) { return d.id === dir; })[0], fi = D.stops.indexOf(from), ti = D.stops.indexOf(to);
+    var aPair = fi >= 0 && ti > fi && D.flags[fi] !== 2 && D.flags[ti] !== 1, fare = aPair ? alpicoFare(from, to) : null;
+    if (aPair) D.buses.forEach(function (b) { if (b.t[fi] && b.t[ti] && exRuns(b, date)) out.push({ op: 'a', b: b, dep: b.t[fi], arr: b.t[ti], fare: fare, free: b.type === 'd' || b.type === 'n' }); });
+    var JD = jjDir(dir), ja = JD ? JD.stops.indexOf(jjKey(from)) : -1, jb = JD ? JD.stops.indexOf(jjKey(to)) : -1;
+    var jPair = ja >= 0 && jb > ja && JD.flags[ja] !== 2 && JD.flags[jb] !== 1, jOn = !!JJ && date >= JJ.period[0] && date <= JJ.period[1];
+    if (jPair && jOn) JD.buses.forEach(function (b) { out.push({ op: 'j', b: b, dep: b.t[ja], arr: b.t[jb], fare: JJ.fare, free: false, ja: ja, jb: jb }); });
+    return { hits: out, aPair: aPair, jPair: jPair, jOn: jOn };
+  }
+  function exSortHits(hits, mode) {
+    var key = {
+      dep: function (x) { return toMinX(x.dep); }, arr: function (x) { return toMinX(x.arr); },
+      dur: function (x) { return toMinX(x.arr) - toMinX(x.dep); }, fare: function (x) { return x.fare == null ? 1e9 : x.fare; }
+    }[mode];
+    return hits.slice().sort(function (a, b) { return key(a) - key(b) || toMinX(a.dep) - toMinX(b.dep); });
+  }
+  function exPassOp(x, op) {
+    return op === 'all' || (op === 'free' ? x.free : op === 'rsv' ? !x.free : op === 'a' ? x.op === 'a' : x.op === 'j');
+  }
   function renderExpress() {
-    var X = window.EXPRESS, T = EXT[lang];
+    var X = window.EXPRESS, T = EXT[lang], JJ = window.JAMJAM;
     if (!X) return;
     var md = function (d) { return d.slice(0, 4) + '/' + +d.slice(5, 7) + '/' + +d.slice(8, 10); };
     var nDirect = function (id) { return X.dirs.filter(function (d) { return d.id === id; })[0].buses.filter(function (b) { return b.type === 'd'; }).length; };
     var sName = function (k) { return esc(X.stops[k][lang] || X.stops[k].en); };
     var SHORT = { snowpeak: 'Snow Peak', metro: 'Metropolitan', escal: { zh: '五龍 Escal', ja: 'エスカルプラザ', en: 'Escal Plaza' }, iwatake: { zh: '岩岳滑雪場', ja: '岩岳MR', en: 'Iwatake MR' }, miasa: { zh: '美麻', ja: '美麻', en: 'Miasa' }, sansan: { zh: 'Sansan Park', ja: 'サンサンパーク', en: 'Sansan Park' }, nagano: { zh: '長野站東口', ja: '長野駅東口', en: 'Nagano Sta.' } };
     var hName = function (k) { var v = SHORT[k]; return v ? esc(typeof v === 'string' ? v : v[lang]) : sName(k); };
-    var h = '<div class="card exhead"><h2>' + esc(T.title) + '</h2><p>' + esc(T.lead.replace('{p}', md(X.period[0]) + '～' + md(X.period[1]))) + '</p></div>';
-    h += '<div class="card exalert"><h3>⚠ ' + esc(T.mustTitle) + '</h3><ul>' +
-      T.must.map(function (m) { return '<li>' + m.replace('{d1}', nDirect('down')).replace('{d2}', nDirect('up')) + '</li>'; }).join('') +
-      '</ul><a class="exbtn" href="' + X.links.reserve + '" target="_blank" rel="noopener">' + esc(T.rsvBtn) + ' ↗</a></div>';
-    h += '<div class="card exrule"><button type="button" class="linkbtn" data-goto="plan">' + esc(T.rulePlan) + '</button></div>';
-    // ---- search (Alpico + JAMJAM Liner merged) ----
-    var JJ = window.JAMJAM;
-    var D = X.dirs.filter(function (d) { return d.id === exDir; })[0], U = exStops(exDir);
-    var fu = U.stops.indexOf(exFrom);
-    var toMinX = function (t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; };
+    var jName = function (k) { return esc(JJ.stops[k][lang] || JJ.stops[k].en); };
     var uName = function (k) {
       if (k.indexOf('jj:') !== 0) return sName(k);
-      var j = jjKey(k); return esc(JJ.stops[j][lang] || JJ.stops[j].en) + (j === 'h47' ? '' : esc(T.jjOnly));
+      var j = jjKey(k); return jName(j) + (j === 'h47' ? '' : esc(T.jjOnly));
     };
-    h += '<div class="card exq"><h3>' + esc(T.qTitle) + '</h3><p class="exnote" style="margin:0 0 8px">' + esc(T.qBoth) + '</p><div class="seg exdirseg" role="group">' +
+    var ext = function (href, label, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + href + '" target="_blank" rel="noopener">' + label + '</a>'; };
+    var yen = function (n) { return '¥' + n.toLocaleString('en'); };
+    var det = function (k, cls, summary, body) {
+      return '<details class="card ' + cls + '" data-k="' + k + '"' + (exOpen[k] ? ' open' : '') + '><summary>' + summary + '</summary>' + body + '</details>';
+    };
+    var U = exStops(exDir), fu = U.stops.indexOf(exFrom);
+    // ---- search card (top of the tab) ----
+    var h = '<div class="card exq"><h2 class="exh2">' + esc(T.title) + '</h2><p class="exnote" style="margin:0 0 10px">' + esc(T.qBoth) + '</p>' +
+      '<div class="seg exdirseg" role="group">' +
       [['down', T.qDown], ['up', T.qUp]].map(function (o) { return '<button type="button" data-exdir="' + o[0] + '" class="' + (exDir === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>'; }).join('') +
       '</div><div class="exsel"><label>' + esc(T.qFrom) + '<select id="exFrom">' +
       U.stops.map(function (k, i) { return U.flags[i] === 2 || i === U.stops.length - 1 ? '' : '<option value="' + k + '"' + (k === exFrom ? ' selected' : '') + '>' + uName(k) + '</option>'; }).join('') +
       '</select></label><span class="exarrow">→</span><label>' + esc(T.qTo) + '<select id="exTo">' +
       U.stops.map(function (k, i) { return U.flags[i] === 1 || i <= fu ? '' : '<option value="' + k + '"' + (k === exTo ? ' selected' : '') + '>' + uName(k) + '</option>'; }).join('') +
-      '</select></label></div><div class="exdaterow"><label>' + esc(T.qDate) + ' <input type="date" id="exDate" value="' + exDate + '" min="2026-12-01" max="2027-04-30"></label>' +
+      '</select></label></div>' +
+      '<div class="exdaterow"><label>' + esc(T.qDate) + ' <input type="date" id="exDate" value="' + exDate + '" min="2026-12-01" max="2027-04-30"></label>' +
+      '<label>' + esc(T.qTime) + ' <span class="timerow"><input type="time" id="exTime" step="300" value="' + exTime + '"' + (exAllDay ? ' disabled' : '') + '>' +
+      '<button type="button" class="nowbtn" id="exNow">' + esc(T.qNow) + '</button></span></label>' +
+      '<label class="chk"><input type="checkbox" id="exAllDay"' + (exAllDay ? ' checked' : '') + '> ' + esc(T.qAllDay) + '</label></div>' +
+      '<div class="exctl2"><div class="seg exopseg" role="group">' +
+      [['all', T.fAll], ['free', T.fFree2], ['rsv', T.fRsv2], ['a', T.fOpA], ['j', T.fOpJ]].map(function (o) {
+        return '<button type="button" data-exop="' + o[0] + '" class="' + (exOp === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>'; }).join('') +
+      '</div><label class="exsort">' + esc(T.qSort) + ' <select id="exSort">' + EX_SORTS.map(function (k) {
+        return '<option value="' + k + '"' + (exSort === k ? ' selected' : '') + '>' + esc(T.sorts[k]) + '</option>'; }).join('') + '</select></label>' +
       '<button type="button" class="copybtn">' + esc(t('copyLink')) + '</button></div>';
     var enName = function (k) { return k.indexOf('jj:') === 0 ? JJ.stops[jjKey(k)].en : X.stops[k].en; };
     trackOnce('express', exDir + exFrom + exTo, 'search_express', { direction: exDir, from_stop: enName(exFrom), to_stop: enName(exTo) });
     var inSeason = exDate >= X.period[0] && exDate <= X.period[1];
-    var fi = D.stops.indexOf(exFrom), ti = D.stops.indexOf(exTo);
-    var nag = { nagano: 1, metro: 1 }, other = nag[exFrom] ? exTo : nag[exTo] ? exFrom : null, aFare = null;
-    if (other) X.fares.forEach(function (f) { if (f[0].indexOf(other) >= 0) aFare = f[1]; });
-    var hits = [];
-    if (fi >= 0 && ti > fi) D.buses.forEach(function (b) { if (b.t[fi] && b.t[ti] && exRuns(b, exDate)) hits.push({ op: 'a', b: b, dep: b.t[fi], arr: b.t[ti] }); });
-    var JD = JJ && JJ.dirs.filter(function (d) { return d.id === exDir; })[0];
-    var ja = JD ? JD.stops.indexOf(jjKey(exFrom)) : -1, jb = JD ? JD.stops.indexOf(jjKey(exTo)) : -1;
-    var jjPair = ja >= 0 && jb > ja, jOn = JJ && exDate >= JJ.period[0] && exDate <= JJ.period[1];
-    if (jjPair && jOn) JD.buses.forEach(function (b) { hits.push({ op: 'j', b: b, dep: b.t[ja], arr: b.t[jb] }); });
-    hits.sort(function (a, b) { return toMinX(a.dep) - toMinX(b.dep); });
-    var yen = function (n) { return n ? '¥' + n.toLocaleString('en') : ''; };
-    if (!inSeason) h += '<div class="note">' + esc(T.qOff) + '</div>' + (exDate < X.period[0] ? '<button type="button" class="linkbtn" data-exgodate="' + X.period[0] + '">' + esc(T.qGo.replace('{d}', md(X.period[0]))) + '</button>' : '');
-    else if (!hits.length) h += '<div class="empty">' + esc(jjPair && !jOn ? T.jjNotYet : T.qNone) + '</div>';
-    else {
-      h += '<div class="exqmeta">' + esc(T.qCount.replace('{n}', hits.length)) + (jjPair && !jOn && fi >= 0 ? '　·　' + esc(T.jjNotYet) : '') + '</div>';
-      h += hits.map(function (x) {
-        var b = x.b, dur = (toMinX(x.arr) - toMinX(x.dep)) + ' ' + esc(T.qMin);
-        if (x.op === 'j') return '<div class="exres jj"><div class="exrt"><span class="t">' + x.dep + '</span><span class="arrow">→</span><span class="t">' + x.arr + '</span>' +
-          '<span class="dur">' + dur + '</span><span class="extag jj">' + esc(T.jjTag) + '</span></div>' +
-          '<div class="exrd"><span class="exop jj">JAMJAM Liner</span><b>' + esc(T.qRsv) + '</b>　' + esc(T.qBus) + ' ' + b.no + '　' + yen(JJ.fare) + '　' + esc(T.jjApprox) +
-          '　<a href="' + JD.link + '" target="_blank" rel="noopener">' + esc(T.qBook) + '</a></div></div>';
-        var free = b.type === 'd' || b.type === 'n';
-        return '<div class="exres ' + (free ? 'free' : 'rsv') + '"><div class="exrt"><span class="t">' + x.dep + '</span><span class="arrow">→</span><span class="t">' + x.arr + '</span>' +
-          '<span class="dur">' + dur + '</span><span class="extag ' + b.type + '">' + esc(T.type[b.type]) + '</span></div>' +
-          '<div class="exrd"><span class="exop">Alpico</span>' + (free ? esc(T.qFree) : '<b>' + esc(T.qRsv) + '</b>' + (b.no ? '　' + esc(T.qBus) + ' ' + b.no : '')) + (aFare ? '　' + yen(aFare) : '') +
-            (free ? '' : (b.type === 's' ? '<br>' + esc(T.qSpecial) : '') + '　<a href="' + X.links.reserve + '" target="_blank" rel="noopener">' + esc(T.qBook) + '</a>') + '</div></div>';
-      }).join('');
+    var R = exHits(exDir, exFrom, exTo, exDate);
+    var opHits = R.hits.filter(function (x) { return exPassOp(x, exOp); });
+    var shown = exSortHits(opHits.filter(function (x) { return exAllDay || toMinX(x.dep) >= toMinX(exTime); }), exSort);
+    // the stop line of one result: the company's own stop name, where it is, and its official map
+    var stopLine = function (x, end) {
+      var k = end ? exTo : exFrom, lbl = '<span class="exsl">' + esc(end ? T.qAlightAt : T.qBoardAt) + '</span>';
+      if (x.op === 'j') {
+        var s = JJ.stops[jjKey(k)];
+        return '<div class="exstop">' + lbl + '<b>' + jName(jjKey(k)) + '</b>　' + esc(s.place[lang] || s.place.en) + '　' + ext(JJ.mapUrl(s.map, end), esc(T.qMap) + ' ↗') + '</div>';
+      }
+      return '<div class="exstop">' + lbl + '<b>' + sName(k) + '</b>' + (k === 'nagano' && !end ? '　' + esc(T.aNagano) : '') +
+        (ALPICO_PAGE[k] ? '　' + ext('https://www.alpico.co.jp/traffic/station/' + ALPICO_PAGE[k] + '/', esc(T.qStopInfo) + ' ↗') : '') + '</div>';
+    };
+    var row = function (x) {
+      var b = x.b, dur = (toMinX(x.arr) - toMinX(x.dep)) + ' ' + esc(T.qMin), j = x.op === 'j';
+      var cls = j ? 'jj' : x.free ? 'free' : 'rsv';
+      var tag = j ? '<span class="extag jj">' + esc(T.jjTag) + '</span>' : '<span class="extag ' + b.type + '">' + esc(T.type[b.type]) + '</span>';
+      var fare = j ? esc(T.jjFare) : x.fare ? yen(x.fare) : esc(T.qFareNA);
+      var book = j ? ext(b.book, esc('JAMJAM ' + T.qBook), 'exbook jj') : x.free ? '' : ext(X.links.reserve, esc('Alpico ' + T.qBook), 'exbook');
+      return '<div class="exres ' + cls + '" data-op="' + x.op + '" data-no="' + (b.no || '') + '"><div class="exrt"><span class="t">' + x.dep + '</span><span class="arrow">→</span><span class="t">' + x.arr + '</span>' +
+        (j ? '<span class="apx">' + esc(T.jjEst) + '</span>' : '') + '<span class="dur">' + dur + '</span>' + tag + '</div>' +
+        '<div class="exrd"><span class="exop' + (j ? ' jj' : '') + '">' + (j ? 'JAMJAM Liner' : 'Alpico') + '</span>' +
+          (j || !x.free ? '<b>' + esc(T.qRsv) + '</b>' : esc(T.qFree)) + (b.no ? '　' + esc(T.qBus) + ' ' + b.no : '') + '　<span class="exfare1">' + fare + '</span>' +
+          (b.type === 's' ? '<br>' + esc(T.qSpecial) : '') + '</div>' +
+        stopLine(x, false) + stopLine(x, true) + (book ? '<div class="exbookrow">' + book + '</div>' : '') + '</div>';
+    };
+    if (!inSeason && !(R.jPair && R.jOn)) {
+      h += '<div class="note">' + esc(T.qOff) + '</div>' + (exDate < X.period[0] ? '<button type="button" class="linkbtn" data-exgodate="' + X.period[0] + '">' + esc(T.qGo.replace('{d}', md(X.period[0]))) + '</button>' : '');
+    } else if (!opHits.length) {
+      var why = exOp === 'j' && !R.jPair ? T.jjNoPair : exOp === 'a' && !R.aPair ? T.aNoPair : R.jPair && !R.jOn && !R.aPair ? T.jjNotYet : T.qNone;
+      h += '<div class="empty">' + esc(why) + '</div>';
+    } else if (!shown.length) {
+      h += '<div class="empty">' + esc(T.qAfter.replace('{t}', exTime)) + ' <button type="button" class="linkbtn" data-exshowall="1">' + esc(T.qShowAll) + '</button></div>';
+    } else {
+      h += '<div class="exqmeta">' + esc(T.qCount.replace('{n}', shown.length)) + (R.jPair && !R.jOn && exOp !== 'a' ? '　·　' + esc(T.jjNotYet) : '') + '</div>';
+      var FIRST = 6;
+      h += shown.slice(0, FIRST).map(row).join('');
+      if (shown.length > FIRST) h += '<div class="exmore" hidden>' + shown.slice(FIRST).map(row).join('') + '</div><button type="button" class="morebtn exmorebtn">' + esc(T.qMore.replace('{n}', shown.length - FIRST)) + '</button>';
     }
-    h += '</div>';
-    if (JJ) {
-      var jName = function (k) { return esc(JJ.stops[k][lang] || JJ.stops[k].en); };
-      h += '<div class="card jjcard"><h3>' + esc(T.jjTitle) + '</h3><ul class="rules">' + T.jjPts.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>';
-      JJ.dirs.forEach(function (d) {
-        h += '<h4>' + esc(d.id === 'down' ? T.jjDown : T.jjUp) + '</h4><div class="ttscroll"><table class="tt jjtt"><thead><tr><th>' + esc(T.jjBus) + '</th>' +
-          d.stops.map(function (k) { return '<th>' + jName(k) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-          d.buses.map(function (b) { return '<tr><td>' + b.no + '</td>' + b.t.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
-      });
-      h += '<p class="exbtns"><a class="exbtn" href="' + JJ.dirs[0].link + '" target="_blank" rel="noopener">' + esc(T.jjBook) + ' ↗</a></p><p class="exnote">' + esc(T.jjSrc) + '</p></div>';
-    }
-    h += '<details class="card exfull"' + (exOpen ? ' open' : '') + '><summary>' + esc(T.fullTT) + '</summary><div class="exctl"><div class="seg" role="group">' +
+    h += '<p class="exnote exttnote">' + esc(T.ttNote) + '</p></div>';
+    // ---- notices, below the results ----
+    h += '<div class="card exalert"><h3>⚠ ' + esc(T.mustTitle) + '</h3><ul>' +
+      T.must.map(function (m) { return '<li>' + m.replace('{d1}', nDirect('down')).replace('{d2}', nDirect('up')) + '</li>'; }).join('') +
+      '</ul><h4>' + esc(T.rsvTitle) + '</h4><ul class="rules">' + T.rsv.map(function (r) { return '<li>' + r + '</li>'; }).join('') +
+      '<li>' + esc(T.special) + '</li><li>' + T.on + '</li></ul>' +
+      '<div class="exlinks">' + ext(X.links.reserve, esc(T.rsvBtn) + ' ↗', 'exbtn') + ext(X.links.official, esc(T.officialBtn) + ' ↗', 'exbtn ghost') +
+      ext(X.links.english, esc(T.enBtn) + ' ↗', 'exbtn ghost') + '</div></div>';
+    if (JJ) h += '<div class="card jjcard"><h3>' + esc(T.jjRulesTitle) + '</h3><ul class="rules">' + T.jjRules.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' +
+      '<p class="exbtns">' + ext(JJ.dirs[0].link, esc(T.jjBook) + ' ↗', 'exbtn jj') + '</p><p class="exnote">' + esc(T.jjSrc) + '</p></div>';
+    h += det('lug', 'exlug', esc(T.lugTitle),
+      '<h4>' + esc(T.lugOpA) + '</h4><ul class="rules">' + T.lugA.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' +
+      '<h4>' + esc(T.lugOpJ) + '</h4><ul class="rules">' + T.lugJ.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' +
+      '<p class="exnote">' + esc(T.lugSrc) + '</p>');
+    h += det('fare', 'exfarecard', esc(T.fareTitle),
+      '<p class="exnote">' + esc(T.fareFrom) + '</p><table class="exfare"><tbody>' +
+      X.fares.map(function (f) { return '<tr><td>' + f[0].map(sName).join('、') + '</td><td class="yen">¥' + f[1].toLocaleString('en') + '</td></tr>'; }).join('') +
+      '<tr><td>JAMJAM Liner</td><td class="yen">' + esc(T.jjFare) + '</td></tr></tbody></table><p class="exnote">' + esc(T.fareNote) + '</p>');
+    // Alpico full timetable
+    var full = '<div class="exctl"><div class="seg" role="group">' +
       [['all', T.fAll], ['free', T.fFree], ['rsv', T.fRsv]].map(function (f) {
         return '<button type="button" data-exf="' + f[0] + '" class="' + (exFilter === f[0] ? 'on' : '') + '">' + esc(f[1]) + '</button>'; }).join('') +
       '</div><label class="chk"><input type="checkbox" id="exAll"' + (exAll ? ' checked' : '') + '> ' + esc(T.allStops) + '</label></div>';
@@ -841,9 +928,9 @@
         var free = b.type === 'd' || b.type === 'n';
         return exFilter === 'all' || (exFilter === 'free' ? free : !free);
       });
-      h += '<h3 class="exdir">' + esc(d.id === 'down' ? T.down : T.up) + '</h3>';
-      if (!buses.length) { h += '<div class="empty">' + esc(T.none) + '</div>'; return; }
-      h += '<div class="ttscroll"><table class="tt ex"><thead><tr><th class="stop">' + esc(T.typeCol) + '</th>' +
+      full += '<h3 class="exdir">' + esc(d.id === 'down' ? T.down : T.up) + '</h3>';
+      if (!buses.length) { full += '<div class="empty">' + esc(T.none) + '</div>'; return; }
+      full += '<div class="ttscroll"><table class="tt ex"><thead><tr><th class="stop">' + esc(T.typeCol) + '</th>' +
         idx.map(function (i) {
           var f = d.flags[i];
           return '<th>' + hName(d.stops[i]) + (f ? '<span class="exfl">' + esc(f === 1 ? T.board : T.alight) + '</span>' : '') + '</th>'; }).join('') +
@@ -854,34 +941,46 @@
             idx.map(function (i) { return '<td>' + (b.t[i] || '<span class="no">—</span>') + '</td>'; }).join('') + '</tr>';
         }).join('') + '</tbody></table></div>';
     });
-    h += '</details><div class="card"><p class="exnote" style="margin:0">' + esc(T.special) + '</p><p class="exnote">' + esc(T.tableNote) + '</p></div>';
-    h += '<div class="card"><h3>' + esc(T.fareTitle) + '</h3><p class="exnote">' + esc(T.fareFrom) + '</p><table class="exfare"><tbody>' +
-      X.fares.map(function (f) { return '<tr><td>' + f[0].map(sName).join('、') + '</td><td class="yen">¥' + f[1].toLocaleString('en') + '</td></tr>'; }).join('') +
-      '</tbody></table><p class="exnote">' + esc(T.fareNote) + '</p></div>';
-    h += '<div class="card"><h3>' + esc(T.rsvTitle) + '</h3><ul class="rules">' + T.rsv.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' +
-      '<div class="exlinks"><a class="exbtn" href="' + X.links.reserve + '" target="_blank" rel="noopener">' + esc(T.rsvBtn) + ' ↗</a>' +
-      '<a class="exbtn ghost" href="' + X.links.official + '" target="_blank" rel="noopener">' + esc(T.officialBtn) + ' ↗</a>' +
-      '<a class="exbtn ghost" href="' + X.links.english + '" target="_blank" rel="noopener">' + esc(T.enBtn) + ' ↗</a></div></div>';
-    h += '<div class="card"><h3>' + esc(T.onTitle) + '</h3><p>' + T.on + '</p></div>';
+    full += '<p class="exnote">' + esc(T.special) + '</p><p class="exnote">' + esc(T.tableNote) + '</p>';
+    h += det('full', 'exfull', 'Alpico ' + esc(T.fullTT), full);
+    if (JJ) {
+      var jt = '';
+      JJ.dirs.forEach(function (d) {
+        jt += '<h4>' + esc(d.id === 'down' ? T.jjDown : T.jjUp) + '</h4><div class="ttscroll"><table class="tt jjtt"><thead><tr><th>' + esc(T.jjBus) + '</th>' +
+          d.stops.map(function (k, i) { return '<th>' + jName(k) + '<span class="exfl">' + esc(d.flags[i] === 1 ? T.board : T.alight) + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
+          d.buses.map(function (b) { return '<tr><td>' + ext(b.book, b.no + ' ↗') + '</td>' + b.t.map(function (x, i) { return '<td>' + x + (d.flags[i] === 2 ? '<small>' + esc(T.jjEst) + '</small>' : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+      });
+      h += det('jjfull', 'exfull jjfull', esc(T.jjTTTitle), jt + '<p class="exnote">' + esc(T.jjSrc) + '</p>');
+    }
+    h += '<div class="card exhead"><h3>' + esc(T.aboutTitle) + '</h3><p>' + esc(T.lead.replace('{p}', md(X.period[0]) + '～' + md(X.period[1]))) + '</p>' +
+      '<button type="button" class="linkbtn" data-goto="plan">' + esc(T.rulePlan) + '</button></div>';
     h += '<p class="exsrc">' + esc(T.src.replace('{e}', X.edition.replace(/-/g, '/'))) + '</p>';
     $('#expressBody').innerHTML = h;
     syncUrl();
   }
   $('#expressBody').addEventListener('click', function (e) {
     var jk = e.target.closest('a[href*="jamjamliner.jp"]');
-    if (jk) track('click_reserve', { operator: 'jamjam', place: jk.closest('.exres') ? 'result' : 'button', direction: exDir });
+    if (jk && !/meetmap/.test(jk.href)) track('click_reserve', { operator: 'jamjam', place: jk.closest('.exres') ? 'result' : 'button', direction: exDir });
     var bk = e.target.closest('a[href*="highwaybus.com"]');
-    if (bk) track('click_reserve', { place: bk.closest('.exres') ? 'result' : 'button', direction: exDir, from_stop: exFrom, to_stop: exTo });
+    if (bk) track('click_reserve', { operator: 'alpico', place: bk.closest('.exres') ? 'result' : 'button', direction: exDir, from_stop: exFrom, to_stop: exTo });
     var cp = e.target.closest('.copybtn'); if (cp) { copyLink(cp); return; }
-    var eg = e.target.closest('[data-exgodate]'); if (eg) { exDate = eg.getAttribute('data-exgodate'); renderExpress(); return; }
+    var mb = e.target.closest('.exmorebtn'); if (mb) { mb.previousElementSibling.hidden = false; mb.remove(); return; }
+    var eg = e.target.closest('[data-exgodate]'); if (eg) { exDate = eg.getAttribute('data-exgodate'); exAllDay = true; renderExpress(); return; }
+    if (e.target.closest('[data-exshowall]')) { exAllDay = true; renderExpress(); return; }
+    if (e.target.closest('#exNow')) { var n = jpNow(); exDate = n.date; exTime = n.time; exAllDay = false; renderExpress(); return; }
+    var op = e.target.closest('[data-exop]'); if (op) { exOp = op.getAttribute('data-exop'); renderExpress(); return; }
     var f = e.target.closest('[data-exf]'); if (f) { exFilter = f.getAttribute('data-exf'); renderExpress(); return; }
     var dr = e.target.closest('[data-exdir]'); if (dr) { exDir = dr.getAttribute('data-exdir'); exFrom = EX_DEFAULT[exDir][0]; exTo = EX_DEFAULT[exDir][1]; renderExpress(); return; }
     var g = e.target.closest('[data-goto]'); if (g) { showTab(g.getAttribute('data-goto')); window.scrollTo(0, 0); }
   });
   $('#expressBody').addEventListener('change', function (e) {
-    if (e.target.id === 'exAll') { exAll = e.target.checked; renderExpress(); }
-    else if (e.target.id === 'exDate') { if (e.target.value) exDate = e.target.value; renderExpress(); }
-    else if (e.target.id === 'exFrom') {
+    var id = e.target.id;
+    if (id === 'exAll') { exAll = e.target.checked; renderExpress(); }
+    else if (id === 'exDate') { if (e.target.value) exDate = e.target.value; renderExpress(); }
+    else if (id === 'exTime') { if (e.target.value) exTime = e.target.value; renderExpress(); }
+    else if (id === 'exAllDay') { exAllDay = e.target.checked; renderExpress(); }
+    else if (id === 'exSort') { exSort = e.target.value; renderExpress(); }
+    else if (id === 'exFrom') {
       exFrom = e.target.value;
       var D = exStops(exDir), fi = D.stops.indexOf(exFrom);
       if (D.stops.indexOf(exTo) <= fi || D.flags[D.stops.indexOf(exTo)] === 1) {
@@ -890,9 +989,9 @@
         exTo = di > fi ? dflt : D.stops.filter(function (k, i) { return i > fi && D.flags[i] !== 1; })[0];
       }
       renderExpress();
-    } else if (e.target.id === 'exTo') { exTo = e.target.value; renderExpress(); }
+    } else if (id === 'exTo') { exTo = e.target.value; renderExpress(); }
   });
-  $('#expressBody').addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('exfull')) exOpen = e.target.open; }, true);
+  $('#expressBody').addEventListener('toggle', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-k'); if (k) exOpen[k] = e.target.open; }, true);
   $('#lineDateOnly').checked = params.get('only') === '1';
   $('#lineDateOnly').addEventListener('change', renderLines);
   $('#results').addEventListener('change', function (e) { if (e.target.id === 'sortSel') { sortMode = e.target.value; renderPlan(); } });
