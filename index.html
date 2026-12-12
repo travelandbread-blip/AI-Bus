@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bus.travelandbread.com/">
 <meta property="og:image" content="https://bus.travelandbread.com/assets/logo.webp">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://travelandbread.com/#org", "name": "Travel and Bread", "alternateName": "長野玩家・旅行麵包", "url": "https://travelandbread.com/", "logo": "https://bus.travelandbread.com/assets/logo.webp", "address": {"@type": "PostalAddress", "addressRegion": "Nagano", "addressCountry": "JP"}}, {"@type": "WebSite", "@id": "https://bus.travelandbread.com/#site", "url": "https://bus.travelandbread.com/", "name": "白馬巴士時刻表 Hakuba Bus Timetable", "inLanguage": ["zh-Hant", "ja", "en"], "publisher": {"@id": "https://travelandbread.com/#org"}}, {"@type": "WebApplication", "@id": "https://bus.travelandbread.com/#app", "name": "白馬巴士時刻表・轉乘查詢 Hakuba Bus Timetable & Journey Planner", "url": "https://bus.travelandbread.com/", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript for the journey search", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": ["zh-Hant", "ja", "en"], "description": "Timetables and journey search for the Hakuba Valley ski shuttle buses and the Nagano–Hakuba express buses (Alpico Kotsu, JAMJAM Liner), 2026-27 season.", "about": [{"@type": "Place", "name": "Hakuba Valley", "address": {"@type": "PostalAddress", "addressRegion": "Nagano", "addressCountry": "JP"}}], "publisher": {"@id": "https://travelandbread.com/#org"}}]}</script>
-<link rel="stylesheet" href="assets/style.css?v=08aae115">
+<link rel="stylesheet" href="assets/style.css?v=03d1bf00">
 </head>
 <body>
 <header class="top">
@@ -50,7 +50,7 @@
         <label><span data-i18n="to">下車站</span>
           <select id="to"></select></label>
       </div>
-      <div class="skipick"><div class="skihead"><span class="skilbl" id="skiLbl"></span><span id="skiTarget" class="seg" role="group"><button type="button" data-target="from"></button><button type="button" data-target="to"></button></span></div><input type="search" id="stopQ" class="stopq" enterkeyhint="search" autocomplete="off"><div id="stopHits" class="skichips stophits"></div><div class="chiplbl" id="hubLbl"></div><div id="hubChips" class="skichips hubchips"></div><div class="chiplbl" id="skiLbl2"></div><div id="skiChips" class="skichips"></div></div>
+      <div class="skipick"><div class="skihead"><span class="skilbl" id="skiLbl"></span><span id="skiTarget" class="seg" role="group"><button type="button" data-target="from"></button><button type="button" data-target="to"></button></span></div><div class="chiplbl" id="hubLbl"></div><div id="hubChips" class="skichips hubchips"></div><div class="chiplbl" id="skiLbl2"></div><div id="skiChips" class="skichips"></div></div>
       <div class="row2">
         <label><span data-i18n="date">日期</span><input type="date" id="date" min="2026-12-01" max="2027-04-30"></label>
         <label><span data-i18n="departAfter">出發時間（之後）</span><span class="timerow"><input type="time" id="time" step="300"><button type="button" id="nowBtn" class="nowbtn" data-i18n="now">現在</button></span></label>
@@ -883,6 +883,6 @@
 <script src="assets/data.js?v=0abacfde"></script>
 <script src="assets/express.js?v=b1e7f3fc"></script>
 <script src="assets/jamjam.js?v=4c034e29"></script>
-<script src="assets/app.js?v=3561160b"></script>
+<script src="assets/app.js?v=5b05c53c"></script>
 </body>
 </html>

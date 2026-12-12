@@ -41,17 +41,6 @@ const day = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.get
     await p.context().close();
   }
 
-  // 3. popular routes
-  p = await open('lang=zh&tab=express&exdate=2027-01-16&exall=1');
-  const pops = await p.$$eval('[data-expop]', bs => bs.map(x => x.getAttribute('data-expop')));
-  ok(pops.length === 6, 'six popular routes', pops.length);
-  for (const r of pops) {
-    await p.click(`[data-expop="${r}"]`);
-    const s = await exState(p), [d, f, t] = r.split('|');
-    ok(s.from === f && s.to === t && s.rows > 0 && s.url.includes('exdir=' + d), 'popular route ' + r + ' shows buses', JSON.stringify([s.from, s.to, s.rows]));
-  }
-  await p.context().close();
-
   // 4. JAMJAM same-day booking deadline (bus still listed)
   for (const [now, want] of [['2027-01-16T05:30:00+09:00', '6:00 前完成預約'], ['2027-01-16T07:00:00+09:00', '6:00 截止']]) {
     p = await open('lang=zh&tab=express&exdir=down&exfrom=nagano&exto=tsugaike&exdate=2027-01-16&exall=1', { now });
@@ -114,18 +103,6 @@ const day = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.get
   ok(s1.text === s2.text && s1.rows === s2.rows, 'share link reproduces the same result', u);
   await p.context().close(); await p2.context().close();
 
-  // 9. stop search (Chinese / Japanese / English, partial)
-  p = await open('lang=zh&tab=plan');
-  for (const [q, want] of [['echo', 'Echoland'], ['エコー', 'Echoland'], ['八方', '八方'], ['tsuga', '栂池'], ['白馬駅', '白馬'], ['zzzz', null]]) {
-    await p.fill('#stopQ', q);
-    const hits = await p.$$eval('#stopHits button', bs => bs.map(x => x.textContent));
-    ok(want ? hits.length > 0 && hits.some(h => h.includes(want)) : hits.length === 0, 'stop search "' + q + '"', hits.slice(0, 3).join(' / '));
-  }
-  await p.fill('#stopQ', 'cortina'); await p.click('#stopHits button');
-  const fromV = await p.$eval('#from', e => e.options[e.selectedIndex].text);
-  ok(/Cortina/i.test(fromV) && (await p.$eval('#stopQ', e => e.value)) === '', 'search hit sets the boarding stop', fromV);
-  await p.context().close();
-
   // 10. boundary dates: every shuttle line, Alpico and JAMJAM (day before start, start, end, day after)
   const runs = (tr, d) => { // same rule as the site
     const r = TT.routes.filter(x => x.id === tr.l)[0];
@@ -153,10 +130,16 @@ const day = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.get
     await p.context().close();
   }
 
+  // no stop search box or popular-route buttons (removed on request)
+  p = await open('lang=zh&tab=plan');
+  ok(!(await p.$('#stopQ')), 'journey tab has no stop search box');
+  await p.click('.tabs button[data-tab=express]');
+  ok(!(await p.$('[data-expop]')), 'express tab has no popular-route buttons');
+  await p.context().close();
+
   // 11. phones: new controls fit the screen
   for (const dev of ['iPhone SE', 'iPhone 13', 'Pixel 7']) for (const l of ['zh', 'ja', 'en']) for (const tab of ['plan', 'express']) {
     p = await open(`lang=${l}&tab=${tab}&exdate=2027-01-16&exall=1`, { device: dev });
-    if (tab === 'plan') await p.fill('#stopQ', 'hakuba');
     const over = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     ok(!over, `${dev} ${l} ${tab}: no sideways overflow`);
     await p.context().close();
