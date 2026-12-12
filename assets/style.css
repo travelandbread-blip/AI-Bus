@@ -145,7 +145,8 @@ ul.rules li { margin: 6px 0; }
 .morebtn:hover { background: #eef7f9; }
 /* Inside an iframe (blog embed): no grey page background, so any spare frame
    height blends into the host page; cards get a thin border instead. */
-html.embedded, html.embedded body { background: transparent; }
+/* embedded (WordPress, preview pages): same light grey as the site, so a dark host page never shows through */
+html.embedded, html.embedded body { background: var(--bg); }
 html.embedded .card { box-shadow: none; border: 1px solid var(--line); }
 html.embedded .foot { padding-bottom: 8px; }
 table.tt .rowfl { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: #fbeee2; vertical-align: 1px; }
