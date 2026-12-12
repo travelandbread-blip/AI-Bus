@@ -48,7 +48,7 @@
       dev: '開発：Travel and Bread',
       showMore: '残り {n} 便を表示 ▾',
       about: 'Travel & Bread を詳しく →',
-      title: '白馬スキー場シャトルバス時刻表｜長野⇄白馬 高速バス', subtitle: '白馬バレー シャトルバス・長野⇄白馬 高速バス 2026-27・乗換検索',
+      title: '白馬バレー スキー場シャトルバス時刻表｜長野⇄白馬 高速バス', subtitle: '白馬バレー シャトルバス・長野⇄白馬 高速バス 2026-27・乗換検索',
       tabPlan: '乗換検索', tabLines: '路線別時刻表', tabInfo: '運賃・案内', tabExpress: '長野⇄白馬',
       from: '乗車バス停', to: '降車バス停', date: '日付', departAfter: '出発時刻（以降）', allDay: '終日表示',
       choose: '— バス停を選択 —', now: '現在', arrS: '着', depS: '発', skiPick: '下のバス停をタップして設定：', hubLbl: '主要バス停', skiLbl2: '⛷ スキー場', skiFrom: '乗車', skiTo: '降車', tagFrom: '乗車', tagTo: '降車', skiGroup: '⛷ スキー場', skiTag: 'スキー場', direct: '直通便', transfer: '乗換ルート', freq: '循環シャトル',
@@ -83,7 +83,7 @@
       dev: 'Developed by Travel and Bread',
       showMore: 'Show {n} more ▾',
       about: 'More about Travel & Bread →',
-      title: 'Hakuba Ski Shuttle Bus Timetable | Nagano ⇄ Hakuba Express Bus', subtitle: 'Hakuba Valley shuttle buses · Nagano ⇄ Hakuba express buses 2026-27 · Journey planner',
+      title: 'Hakuba Valley Ski Shuttle Bus Timetable | Nagano ⇄ Hakuba Express Bus', subtitle: 'Hakuba Valley shuttle buses · Nagano ⇄ Hakuba express buses 2026-27 · Journey planner',
       tabPlan: 'Journey', tabLines: 'Timetables', tabInfo: 'Fares & Info', tabExpress: 'Nagano ⇄ Hakuba',
       from: 'From', to: 'To', date: 'Date', departAfter: 'Depart after', allDay: 'Whole day',
       choose: '— Select a stop —', now: 'Now', arrS: 'arr.', depS: 'dep.', skiPick: 'Tap a stop below to set it as:', hubLbl: 'Main stops', skiLbl2: '⛷ Ski resorts', skiFrom: 'From', skiTo: 'To', tagFrom: 'From', tagTo: 'To', skiGroup: '⛷ Ski resorts', skiTag: 'Ski resort', direct: 'Direct services', transfer: 'With a transfer', freq: 'Continuous shuttle',
@@ -560,8 +560,8 @@
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     $$('.lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
     document.title = { zh: '白馬巴士時刻表 2026-27｜白馬谷接駁巴士・長野⇄白馬高速巴士 Alpico／JAMJAM',
-      ja: '白馬バス時刻表 2026-27｜シャトルバス・長野⇄白馬 高速バス（アルピコ／JAMJAM）',
-      en: 'Hakuba Bus Timetable 2026-27 | Shuttle Buses & Nagano–Hakuba Express (Alpico, JAMJAM)' }[lang];
+      ja: '白馬バス時刻表 2026-27｜白馬バレー シャトルバス・長野⇄白馬 高速バス（アルピコ／JAMJAM）',
+      en: 'Hakuba Bus Timetable 2026-27 | Hakuba Valley Shuttle Buses & Nagano–Hakuba Express (Alpico, JAMJAM)' }[lang];
     // canonical follows the language actually shown: ?lang=xx when the visitor arrived with a language, else the site root
     var cn = document.querySelector('link[rel=canonical]');
     if (cn) cn.href = 'https://bus.travelandbread.com/' + (langFromUrl ? '?lang=' + lang : '');
