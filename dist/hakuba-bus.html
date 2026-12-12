@@ -1336,8 +1336,7 @@ jst: '* Dates, times and “Now” use Japan time (JST).', tight: 'Tight connect
       [['all', T.fAll], ['free', T.fFree2], ['rsv', T.fRsv2], ['a', T.fOpA], ['j', T.fOpJ]].map(function (o) {
         return '<button type="button" data-exop="' + o[0] + '" class="' + (exOp === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>'; }).join('') +
       '</div><label class="exsort">' + esc(T.qSort) + ' <select id="exSort">' + EX_SORTS.map(function (k) {
-        return '<option value="' + k + '"' + (exSort === k ? ' selected' : '') + '>' + esc(T.sorts[k]) + '</option>'; }).join('') + '</select></label>' +
-      '<button type="button" class="copybtn">' + esc(t('copyLink')) + '</button></div>';
+        return '<option value="' + k + '"' + (exSort === k ? ' selected' : '') + '>' + esc(T.sorts[k]) + '</option>'; }).join('') + '</select></label></div>';
     var enName = function (k) { return k.indexOf('jj:') === 0 ? JJ.stops[jjKey(k)].en : X.stops[k].en; };
     trackOnce('express', exDir + exFrom + exTo, 'search_express', { direction: exDir, from_stop: enName(exFrom), to_stop: enName(exTo) });
     var inSeason = exDate >= X.period[0] && exDate <= X.period[1];

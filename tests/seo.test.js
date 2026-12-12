@@ -124,10 +124,11 @@ for (const f of ['hakuba-bus.html', 'hakuba-bus-zh.html', 'hakuba-bus-ja.html', 
   ok(/バス/.test(noJs[0]) && /バス/.test(noJs[1]) && noJs[2] > 70 && noJs[3].length > 0, 'without JavaScript /ja/ has its title, H1, tabs and text timetable', JSON.stringify(noJs));
   await p.context().close();
   // share link from /ja/ points to /ja/
-  p = await open(SITE + 'ja/?tab=express&exdir=down&exfrom=nagano&exto=iwatake&exdate=2027-01-16&exall=1', { ctx: { permissions: ['clipboard-read', 'clipboard-write'] } });
-  await p.click('.exq .copybtn'); await p.waitForTimeout(150);
+  p = await open(SITE + 'ja/?tab=plan&from=5&to=30&date=2027-01-16&all=1', { ctx: { permissions: ['clipboard-read', 'clipboard-write'] } });
+  ok(!(await p.$('#expressBody .copybtn')), 'Nagano–Hakuba tab has no copy-link button');
+  await p.click('#results .copybtn'); await p.waitForTimeout(150);
   const clip = await p.evaluate(() => navigator.clipboard.readText().catch(() => ''));
-  ok(/^https:\/\/bus\.travelandbread\.com\/ja\/\?tab=express.*exto=iwatake/.test(clip) && !/lang=/.test(clip), 'copied link from /ja/ is a /ja/ link', clip);
+  ok(/^https:\/\/bus\.travelandbread\.com\/ja\/\?tab=plan.*to=30/.test(clip) && !/lang=/.test(clip), 'copied link from /ja/ is a /ja/ link', clip);
   await p.context().close();
   await b.close();
 
