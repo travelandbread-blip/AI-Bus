@@ -1233,6 +1233,8 @@ window.JAMJAM.mapUrl = function (id, alight) {
   var EX_DEFAULT = { down: ['nagano', 'happo'], up: ['happo', 'nagano'] };
   // one-tap routes most visitors look for
   var EX_POPULAR = [['down', 'nagano', 'happo'], ['down', 'nagano', 'iwatake'], ['down', 'nagano', 'tsugaike'], ['down', 'nagano', 'jj:h47'], ['up', 'happo', 'nagano'], ['up', 'tsugaike', 'nagano']];
+  var EX_POPNAME = { nagano: { zh: '長野', ja: '長野', en: 'Nagano' }, happo: { zh: '八方', ja: '八方', en: 'Happo' }, iwatake: { zh: '岩岳', ja: '岩岳', en: 'Iwatake' },
+    tsugaike: { zh: '栂池', ja: '栂池', en: 'Tsugaike' }, 'jj:h47': { zh: '白馬47', ja: '白馬47', en: 'Hakuba47' } };
   function exNextDay(d) { var x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); }
   // Alpico and JAMJAM Liner share four stops (confirmed by Travel and Bread): Nagano Sta. East exit, Happo Bus Terminal,
   // Iwatake (JAMJAM "Iwatake Gondola") and Tsugaike Kogen (JAMJAM "Tsugaike-kogen A"). They are the same places, but the
@@ -1322,7 +1324,7 @@ window.JAMJAM.mapUrl = function (id, alight) {
       [['down', T.qDown], ['up', T.qUp]].map(function (o) { return '<button type="button" data-exdir="' + o[0] + '" class="' + (exDir === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>'; }).join('') +
       '</div><div class="expop"><span class="expoplbl">' + esc(T.popTitle) + '</span>' + EX_POPULAR.map(function (r) {
         var on = r[0] === exDir && r[1] === exFrom && r[2] === exTo;
-        return '<button type="button" data-expop="' + r.join('|') + '" class="' + (on ? 'on' : '') + '">' + uName(r[1]) + ' → ' + uName(r[2]) + '</button>'; }).join('') +
+        return '<button type="button" data-expop="' + r.join('|') + '" class="' + (on ? 'on' : '') + '">' + esc(EX_POPNAME[r[1]][lang]) + ' → ' + esc(EX_POPNAME[r[2]][lang]) + '</button>'; }).join('') +
       '</div><div class="exsel"><label>' + esc(T.qFrom) + '<select id="exFrom">' +
       U.stops.map(function (k, i) { return U.flags[i] === 2 || i === U.stops.length - 1 ? '' : '<option value="' + k + '"' + (k === exFrom ? ' selected' : '') + '>' + uName(k) + '</option>'; }).join('') +
       '</select></label><span class="exarrow">→</span><label>' + esc(T.qTo) + '<select id="exTo">' +
