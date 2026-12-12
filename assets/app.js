@@ -901,7 +901,7 @@
     }
     h += '<p class="exnote exttnote">' + esc(T.ttNote) + '</p></div>';
     // ---- notices, below the results ----
-    h += '<div class="card exalert"><h3>⚠ ' + esc(T.mustTitle) + '</h3><ul>' +
+    h += '<div class="card exalert"><h3>' + esc(T.mustTitle) + '</h3><ul>' +
       T.must.map(function (m) { return '<li>' + m.replace('{d1}', nDirect('down')).replace('{d2}', nDirect('up')) + '</li>'; }).join('') +
       '</ul><h4>' + esc(T.rsvTitle) + '</h4><ul class="rules">' + T.rsv.map(function (r) { return '<li>' + r + '</li>'; }).join('') +
       '<li>' + esc(T.special) + '</li><li>' + T.on + '</li></ul>' +

@@ -311,6 +311,11 @@ input[type=checkbox] { accent-color: var(--accent); }
   .top .lang { order: -1; margin-left: auto; }
   .top .brand { flex: 1 1 100%; }
 }
+/* checkboxes drawn by the page itself: white box with a teal tick, the same in every browser and in dark mode */
+input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin: 0; flex: none; border: 1.5px solid #8a96a3; border-radius: 4px; background: #fff; cursor: pointer; position: relative; vertical-align: middle; }
+input[type=checkbox]:checked { border-color: var(--accent); background: #fff; }
+input[type=checkbox]:checked::after { content: ''; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+input[type=checkbox]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -1330,7 +1335,7 @@ window.JAMJAM.mapUrl = function (id, alight) {
     }
     h += '<p class="exnote exttnote">' + esc(T.ttNote) + '</p></div>';
     // ---- notices, below the results ----
-    h += '<div class="card exalert"><h3>⚠ ' + esc(T.mustTitle) + '</h3><ul>' +
+    h += '<div class="card exalert"><h3>' + esc(T.mustTitle) + '</h3><ul>' +
       T.must.map(function (m) { return '<li>' + m.replace('{d1}', nDirect('down')).replace('{d2}', nDirect('up')) + '</li>'; }).join('') +
       '</ul><h4>' + esc(T.rsvTitle) + '</h4><ul class="rules">' + T.rsv.map(function (r) { return '<li>' + r + '</li>'; }).join('') +
       '<li>' + esc(T.special) + '</li><li>' + T.on + '</li></ul>' +
