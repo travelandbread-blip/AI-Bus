@@ -222,3 +222,11 @@ details.exfull[open] summary { margin-bottom: 10px; }
 .leg .xwarn { color: #b3261e; font-weight: 600; }
 .exdaterow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 8px 0 4px; font-size: .9rem; }
 .exdaterow input { font-size: .9rem; }
+
+/* JAMJAM Liner */
+.exres.jj { border-left-color: #7b4bb3; }
+.extag.jj { background: #f1eaf9; color: #5b2f91; }
+.exqmeta.jjsub { margin-top: 12px; font-weight: 600; color: #5b2f91; }
+.jjcard h4 { margin: 12px 0 4px; font-size: .92rem; }
+.jjcard .ng { color: #b3261e; }
+table.jjtt th, table.jjtt td { white-space: nowrap; text-align: center; }

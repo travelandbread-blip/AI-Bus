@@ -630,7 +630,7 @@
   // ---------- Nagano <-> Hakuba express bus (Alpico) ----------
   var EXT = {
     zh: {
-      qTitle: '查詢班次', qDate: '乘車日期', qOff: '這一天不在冬季時刻表期間（2026/12/12～2027/3/26），請到 Alpico 官網確認。', qGo: '改查 {d} →', qDown: '去程　長野 → 白馬', qUp: '回程　白馬 → 長野', qFrom: '上車地點', qTo: '下車地點', qCount: '共 {n} 班', qNone: '這兩站之間沒有直接的班次。', qMin: '分', qFare: '單程票價（大人）', qFree: '免預約，直接到站牌搭乘。', qRsv: '需要預約', qBook: '預約 ↗', qSpecial: '只在特定日行駛（見下方說明）', qBus: '便號', fullTT: '完整時刻表',
+      qTitle: '查詢班次', jjTag: 'JAMJAM・需預約', jjSub: 'JAMJAM Liner（另一家巴士）', jjRow: '需預約　¥3,000　班次 {no}　預估抵達', jjTitle: '另一家巴士：JAMJAM Liner「Snow Liner」長野 ⇄ 白馬', jjPts: ['運行期間：2026/12/19～2027/3/14，每天行駛，去程、回程各 4 班。', '票價：單程 ¥3,000。', '<b class="ng">全部班次都需要預約</b>：在 JAMJAM Liner 官網預約，最晚在乘車當天早上 6:00 前；指定日期前沒付款，預約會自動取消。', '請在發車 15 分鐘前到乘車地點集合。', '停靠白馬47、白馬八方巴士總站、岩岳纜車站、栂池高原 A。往白馬的班次會依序停靠，不是直達車；抵達時間為預估。', '由 JamJam Express 運行、日本ユース旅行販售。'], jjDown: '去程　長野 → 白馬', jjUp: '回程　白馬 → 長野', jjBus: '班次', jjBook: '前往 JAMJAM Liner 預約', jjOff: '（此日期不行駛）', jjSrc: '資料來源：JAMJAM Liner 官網（2026/12/12 確認）。實際以官方公告為準。', qDate: '乘車日期', qOff: '這一天不在冬季時刻表期間（2026/12/12～2027/3/26），請到 Alpico 官網確認。', qGo: '改查 {d} →', qDown: '去程　長野 → 白馬', qUp: '回程　白馬 → 長野', qFrom: '上車地點', qTo: '下車地點', qCount: '共 {n} 班', qNone: '這兩站之間沒有直接的班次。', qMin: '分', qFare: '單程票價（大人）', qFree: '免預約，直接到站牌搭乘。', qRsv: '需要預約', qBook: '預約 ↗', qSpecial: '只在特定日行駛（見下方說明）', qBus: '便號', fullTT: '完整時刻表',
       title: '長野 ↔ 白馬 高速巴士專區',
       lead: '從東京前往白馬，常見的方式是先搭北陸新幹線到長野站，再從長野站東口轉乘 Alpico 特急巴士前往白馬。巴士可到白馬八方巴士總站及白馬周邊地區。冬季時刻表適用期間：{p}。',
       mustTitle: '特別注意：大部分班次需要預約',
@@ -662,7 +662,7 @@
       src: '資料來源：Alpico 交通官方網站與冬季時刻表（{e} 版）、運賃表。實際以官方公告為準。'
     },
     ja: {
-      qTitle: '便を検索', qDate: '乗車日', qOff: 'この日は冬ダイヤの期間外です（2026/12/12～2027/3/26）。アルピコ交通の公式サイトでご確認ください。', qGo: '{d} の便を見る →', qDown: '行き　長野 → 白馬', qUp: '帰り　白馬 → 長野', qFrom: '乗車地', qTo: '降車地', qCount: '{n} 便', qNone: 'この区間を直接結ぶ便はありません。', qMin: '分', qFare: '片道運賃（大人）', qFree: '予約不要。バス停で直接ご乗車いただけます。', qRsv: '予約が必要です', qBook: '予約 ↗', qSpecial: '特定日のみ運行（下記参照）', qBus: '便番号', fullTT: '全便の時刻表',
+      qTitle: '便を検索', jjTag: 'JAMJAM・要予約', jjSub: 'JAMJAMライナー（別会社のバス）', jjRow: '要予約　¥3,000　便 {no}　到着は目安', jjTitle: '別会社のバス：JAMJAMライナー「スノーライナー」長野 ⇄ 白馬', jjPts: ['運行期間：2026/12/19～2027/3/14、毎日運行。行き・帰り各 4 便。', '運賃：片道 ¥3,000。', '<b class="ng">全便予約制</b>：JAMJAMライナー公式サイトで乗車当日 6:00 までに予約。期日までに支払いがない場合は自動キャンセルになります。', '出発の 15 分前までに乗車場所へお集まりください。', '白馬47・八方バスターミナル・岩岳ゴンドラ・栂池高原A に停車。白馬行きは順に停車する便で、直行便ではありません。到着時刻は目安です。', '運行：ジャムジャムエクスプレス、販売：日本ユース旅行。'], jjDown: '行き　長野 → 白馬', jjUp: '帰り　白馬 → 長野', jjBus: '便', jjBook: 'JAMJAMライナーで予約', jjOff: '（この日は運行しません）', jjSrc: '出典：JAMJAMライナー公式サイト（2026/12/12 確認）。変更がある場合は公式発表が優先されます。', qDate: '乗車日', qOff: 'この日は冬ダイヤの期間外です（2026/12/12～2027/3/26）。アルピコ交通の公式サイトでご確認ください。', qGo: '{d} の便を見る →', qDown: '行き　長野 → 白馬', qUp: '帰り　白馬 → 長野', qFrom: '乗車地', qTo: '降車地', qCount: '{n} 便', qNone: 'この区間を直接結ぶ便はありません。', qMin: '分', qFare: '片道運賃（大人）', qFree: '予約不要。バス停で直接ご乗車いただけます。', qRsv: '予約が必要です', qBook: '予約 ↗', qSpecial: '特定日のみ運行（下記参照）', qBus: '便番号', fullTT: '全便の時刻表',
       title: '長野 ↔ 白馬 高速バス',
       lead: '東京から白馬へは、北陸新幹線で長野駅まで行き、長野駅東口からアルピコ交通の特急バスに乗り換えるのが一般的です。白馬八方バスターミナルや白馬周辺へ運行しています。冬ダイヤ：{p}。',
       mustTitle: 'ご注意：ほとんどの便は予約制です',
@@ -694,7 +694,7 @@
       src: '出典：アルピコ交通 公式サイト、冬ダイヤ時刻表（{e} 版）・運賃表。最新情報は公式発表をご確認ください。'
     },
     en: {
-      qTitle: 'Find a bus', qDate: 'Date', qOff: 'This date is outside the winter timetable (2026/12/12 – 2027/3/26). Please check Alpico’s website.', qGo: 'Show {d} →', qDown: 'To Hakuba　Nagano → Hakuba', qUp: 'To Nagano　Hakuba → Nagano', qFrom: 'Get on at', qTo: 'Get off at', qCount: '{n} buses', qNone: 'No bus runs directly between these stops.', qMin: 'min', qFare: 'One-way fare (adult)', qFree: 'No reservation — just go to the stop.', qRsv: 'Reservation required', qBook: 'Book ↗', qSpecial: 'Runs on specific days only (see below)', qBus: 'Bus no.', fullTT: 'Full timetable',
+      qTitle: 'Find a bus', jjTag: 'JAMJAM · booking', jjSub: 'JAMJAM Liner (another bus company)', jjRow: 'Booking required　¥3,000　Bus {no}　arrival approx.', jjTitle: 'Another bus: JAMJAM Liner “Snow Liner” Nagano ⇄ Hakuba', jjPts: ['Runs every day from 2026/12/19 to 2027/3/14, 4 buses each way.', 'Fare: ¥3,000 one way.', '<b class="ng">Every bus needs a booking</b> on the JAMJAM Liner website, by 6:00 on the day of travel. Unpaid bookings are cancelled automatically after the payment deadline.', 'Be at the stop 15 minutes before departure.', 'Stops at Hakuba47, Hakuba Happo Bus Terminal, Iwatake Gondola and Tsugaike-kogen A. Buses to Hakuba call at each stop in turn (not direct); arrival times are approximate.', 'Run by JamJam Express, sold by Nihon Youth Travel.'], jjDown: 'To Hakuba　Nagano → Hakuba', jjUp: 'To Nagano　Hakuba → Nagano', jjBus: 'Bus', jjBook: 'Book on JAMJAM Liner', jjOff: '(not running on this date)', jjSrc: 'Source: JAMJAM Liner website (checked 2026/12/12). Official notices take precedence.', qDate: 'Date', qOff: 'This date is outside the winter timetable (2026/12/12 – 2027/3/26). Please check Alpico’s website.', qGo: 'Show {d} →', qDown: 'To Hakuba　Nagano → Hakuba', qUp: 'To Nagano　Hakuba → Nagano', qFrom: 'Get on at', qTo: 'Get off at', qCount: '{n} buses', qNone: 'No bus runs directly between these stops.', qMin: 'min', qFare: 'One-way fare (adult)', qFree: 'No reservation — just go to the stop.', qRsv: 'Reservation required', qBook: 'Book ↗', qSpecial: 'Runs on specific days only (see below)', qBus: 'Bus no.', fullTT: 'Full timetable',
       title: 'Nagano ↔ Hakuba Express Bus',
       lead: 'From Tokyo, most people take the Hokuriku Shinkansen to Nagano and change to the Alpico express bus at Nagano Station’s East exit. The bus serves Hakuba Happo Bus Terminal and the Hakuba area. Winter timetable: {p}.',
       mustTitle: 'Important: most buses need a reservation',
@@ -790,7 +790,30 @@
             (b.type === 's' ? '<br>' + esc(T.qSpecial) : '') + '　<a href="' + X.links.reserve + '" target="_blank" rel="noopener">' + esc(T.qBook) + '</a>') + '</div></div>';
       }).join('');
     }
+    var JJ = window.JAMJAM, JMAP = { nagano: 'nagano', happo: 'happo' };
+    if (JJ && inSeason && JMAP[exFrom] && JMAP[exTo]) {
+      var JD = JJ.dirs.filter(function (d) { return d.id === exDir; })[0], ja = JD.stops.indexOf(JMAP[exFrom]), jb = JD.stops.indexOf(JMAP[exTo]);
+      if (ja >= 0 && jb > ja) {
+        var jOn = exDate >= JJ.period[0] && exDate <= JJ.period[1];
+        h += '<div class="exqmeta jjsub">' + esc(T.jjSub) + (jOn ? '' : ' ' + esc(T.jjOff)) + '</div>';
+        if (jOn) h += JD.buses.map(function (b) {
+          return '<div class="exres jj"><div class="exrt"><span class="t">' + b.t[ja] + '</span><span class="arrow">→</span><span class="t">' + b.t[jb] + '</span>' +
+            '<span class="dur">' + (toMinX(b.t[jb]) - toMinX(b.t[ja])) + ' ' + esc(T.qMin) + '</span><span class="extag jj">' + esc(T.jjTag) + '</span></div>' +
+            '<div class="exrd">' + esc(T.jjRow.replace('{no}', b.no)) + '　<a href="' + JD.link + '" target="_blank" rel="noopener">' + esc(T.qBook) + '</a></div></div>';
+        }).join('');
+      }
+    }
     h += '</div>';
+    if (JJ) {
+      var jName = function (k) { return esc(JJ.stops[k][lang] || JJ.stops[k].en); };
+      h += '<div class="card jjcard"><h3>' + esc(T.jjTitle) + '</h3><ul class="rules">' + T.jjPts.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>';
+      JJ.dirs.forEach(function (d) {
+        h += '<h4>' + esc(d.id === 'down' ? T.jjDown : T.jjUp) + '</h4><div class="ttscroll"><table class="tt jjtt"><thead><tr><th>' + esc(T.jjBus) + '</th>' +
+          d.stops.map(function (k) { return '<th>' + jName(k) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          d.buses.map(function (b) { return '<tr><td>' + b.no + '</td>' + b.t.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+      });
+      h += '<p class="exbtns"><a class="exbtn" href="' + JJ.dirs[0].link + '" target="_blank" rel="noopener">' + esc(T.jjBook) + ' ↗</a></p><p class="exnote">' + esc(T.jjSrc) + '</p></div>';
+    }
     h += '<details class="card exfull"' + (exOpen ? ' open' : '') + '><summary>' + esc(T.fullTT) + '</summary><div class="exctl"><div class="seg" role="group">' +
       [['all', T.fAll], ['free', T.fFree], ['rsv', T.fRsv]].map(function (f) {
         return '<button type="button" data-exf="' + f[0] + '" class="' + (exFilter === f[0] ? 'on' : '') + '">' + esc(f[1]) + '</button>'; }).join('') +
@@ -828,6 +851,8 @@
     syncUrl();
   }
   $('#expressBody').addEventListener('click', function (e) {
+    var jk = e.target.closest('a[href*="jamjamliner.jp"]');
+    if (jk) track('click_reserve', { operator: 'jamjam', place: jk.closest('.exres') ? 'result' : 'button', direction: exDir });
     var bk = e.target.closest('a[href*="highwaybus.com"]');
     if (bk) track('click_reserve', { place: bk.closest('.exres') ? 'result' : 'button', direction: exDir, from_stop: exFrom, to_stop: exTo });
     var cp = e.target.closest('.copybtn'); if (cp) { copyLink(cp); return; }
