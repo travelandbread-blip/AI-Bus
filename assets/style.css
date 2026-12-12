@@ -300,3 +300,14 @@ input[type=checkbox]:focus-visible { outline: 2px solid var(--accent); outline-o
 .exfarecol h4 { margin: 4px 0 2px; font-size: .95rem; }
 .exfarecol.jj h4 { color: #5b2f91; }
 @media (min-width: 720px) { .exfaregrid { grid-template-columns: 3fr 2fr; } }
+
+/* stop search (journey tab) and popular express routes */
+.stopq { width: 100%; margin: 8px 0 6px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 1rem; background: #fff; color: var(--ink); }
+.stophits { margin-bottom: 6px; }
+.stophits button small { font-weight: 400; color: var(--muted); }
+.stophits button.on small, .stophits button:hover small { color: inherit; }
+.expop { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 4px; }
+.expoplbl { font-size: .8rem; color: var(--muted); font-weight: 700; margin-right: 2px; }
+.expop button { border: 1.5px solid #b9c6cf; background: #f4f7f9; color: var(--ink); border-radius: 999px; padding: 5px 10px; font-size: .82rem; font-weight: 700; cursor: pointer; }
+.expop button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.exwarn { margin: 4px 0; padding: 5px 8px; border-radius: 8px; background: #fff4e5; color: #8a4b00; font-size: .82rem; font-weight: 600; }

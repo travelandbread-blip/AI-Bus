@@ -34,3 +34,11 @@ Source: the winter timetable PDF on https://www.alpico.co.jp/traffic/express/nag
 
 Bus types come from the PDF's text colours (green = reservation, blue = direct, no reservation,
 black = no reservation); the column table in `alpico_build.py` must be re-checked whenever the PDF changes.
+
+## 新雪季更新清單 / New season checklist
+
+1. 白馬谷接駁巴士：取得新 PDF → 依上方「資料轉換流程」重新產生 `assets/data.js`，`verify.py` 必須顯示 `missing from data: none` 和 `extra in data: none`。路線名稱、運行期間、票價、電話在 `finalize.py`。
+2. Alpico：下載新的冬季時刻表與運賃表 PDF → `alpico_extract.py` / `alpico_build.py`。檢查 `alpico_build.py` 的欄位對照、`app.js` 的 `JP_HOLIDAYS` 與 `exSpecialDay`（特定日）、`EXT` 裡的期間與班次說明。
+3. JAMJAM Liner：依官網逐班更新 `assets/jamjam.js`（`period`、`checked`、每班時刻、站牌、預約頁）。
+4. 各公司的「最後確認日期」：`app.js` 的 `src`、`jjSrc`、`lugSrc` 與頁尾 `updated` 文字；`sitemap.xml` 的 `lastmod`。
+5. 重建（prerender → stamp → bundle），提交，執行 `bash tests/run.sh`。測試裡的日期（`tests/*.test.js`）也要換成新雪季。
