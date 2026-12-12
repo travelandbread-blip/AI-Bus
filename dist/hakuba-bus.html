@@ -304,12 +304,18 @@ input[type=checkbox] { accent-color: var(--accent); }
 .exdaterow input[type=date], .exdaterow input[type=time] { color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; min-height: 36px; font-size: .92rem; }
 .exdaterow input[type=time]:disabled { background: #f1f3f5; color: var(--muted); }
 .exdaterow .chk { font-weight: 500; }
+/* small phones: language switch on its own row so the long title gets the full width */
+@media (max-width: 480px) {
+  .top { flex-wrap: wrap; gap: 8px; }
+  .top .lang { order: -1; margin-left: auto; }
+  .top .brand { flex: 1 1 100%; }
+}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand">
-    <h1 data-i18n="title">白馬巴士時刻表｜長野⇄白馬交通</h1>
+    <h1 data-i18n="title">白馬滑雪接駁巴士時刻表｜長野⇄白馬高速巴士</h1>
     <p class="sub" data-i18n="subtitle">白馬谷接駁巴士・長野⇄白馬高速巴士 2026-27・轉乘查詢</p>
   </div>
   <div class="lang" role="group" aria-label="Language">
@@ -435,7 +441,7 @@ window.JAMJAM.mapUrl = function (id, alight) {
       dev: '由 Travel and Bread 開發',
       showMore: '顯示其餘 {n} 班 ▾',
       about: '關於更多 Travel & Bread →',
-      title: '白馬巴士時刻表｜長野⇄白馬交通', subtitle: '白馬谷接駁巴士・長野⇄白馬高速巴士 2026-27・轉乘查詢',
+      title: '白馬滑雪接駁巴士時刻表｜長野⇄白馬高速巴士', subtitle: '白馬谷接駁巴士・長野⇄白馬高速巴士 2026-27・轉乘查詢',
       tabPlan: '路線查詢', tabLines: '各路線時刻表', tabInfo: '票價・資訊', tabExpress: '長野⇄白馬',
       from: '上車站', to: '下車站', date: '日期', departAfter: '出發時間（之後）', allDay: '顯示全天',
       choose: '— 請選擇車站 —', now: '現在', arrS: '到', depS: '發', skiPick: '點選下方站點設為：', hubLbl: '主要站點', skiLbl2: '⛷ 滑雪場', skiFrom: '上車站', skiTo: '下車站', tagFrom: '上車', tagTo: '下車', skiGroup: '⛷ 滑雪場', skiTag: '滑雪場', direct: '直達班次', transfer: '轉乘方案', freq: '循環接駁',
@@ -470,7 +476,7 @@ window.JAMJAM.mapUrl = function (id, alight) {
       dev: '開発：Travel and Bread',
       showMore: '残り {n} 便を表示 ▾',
       about: 'Travel & Bread を詳しく →',
-      title: '白馬バス時刻表｜長野⇄白馬の交通', subtitle: '白馬バレー シャトルバス・長野⇄白馬 高速バス 2026-27・乗換検索',
+      title: '白馬スキー場シャトルバス時刻表｜長野⇄白馬 高速バス', subtitle: '白馬バレー シャトルバス・長野⇄白馬 高速バス 2026-27・乗換検索',
       tabPlan: '乗換検索', tabLines: '路線別時刻表', tabInfo: '運賃・案内', tabExpress: '長野⇄白馬',
       from: '乗車バス停', to: '降車バス停', date: '日付', departAfter: '出発時刻（以降）', allDay: '終日表示',
       choose: '— バス停を選択 —', now: '現在', arrS: '着', depS: '発', skiPick: '下のバス停をタップして設定：', hubLbl: '主要バス停', skiLbl2: '⛷ スキー場', skiFrom: '乗車', skiTo: '降車', tagFrom: '乗車', tagTo: '降車', skiGroup: '⛷ スキー場', skiTag: 'スキー場', direct: '直通便', transfer: '乗換ルート', freq: '循環シャトル',
@@ -505,7 +511,7 @@ window.JAMJAM.mapUrl = function (id, alight) {
       dev: 'Developed by Travel and Bread',
       showMore: 'Show {n} more ▾',
       about: 'More about Travel & Bread →',
-      title: 'Hakuba Bus Timetable | Nagano ⇄ Hakuba', subtitle: 'Hakuba Valley shuttle buses · Nagano ⇄ Hakuba express buses 2026-27 · Journey planner',
+      title: 'Hakuba Ski Shuttle Bus Timetable | Nagano ⇄ Hakuba Express Bus', subtitle: 'Hakuba Valley shuttle buses · Nagano ⇄ Hakuba express buses 2026-27 · Journey planner',
       tabPlan: 'Journey', tabLines: 'Timetables', tabInfo: 'Fares & Info', tabExpress: 'Nagano ⇄ Hakuba',
       from: 'From', to: 'To', date: 'Date', departAfter: 'Depart after', allDay: 'Whole day',
       choose: '— Select a stop —', now: 'Now', arrS: 'arr.', depS: 'dep.', skiPick: 'Tap a stop below to set it as:', hubLbl: 'Main stops', skiLbl2: '⛷ Ski resorts', skiFrom: 'From', skiTo: 'To', tagFrom: 'From', tagTo: 'To', skiGroup: '⛷ Ski resorts', skiTag: 'Ski resort', direct: 'Direct services', transfer: 'With a transfer', freq: 'Continuous shuttle',

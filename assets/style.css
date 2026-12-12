@@ -282,3 +282,9 @@ input[type=checkbox] { accent-color: var(--accent); }
 .exdaterow input[type=date], .exdaterow input[type=time] { color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; min-height: 36px; font-size: .92rem; }
 .exdaterow input[type=time]:disabled { background: #f1f3f5; color: var(--muted); }
 .exdaterow .chk { font-weight: 500; }
+/* small phones: language switch on its own row so the long title gets the full width */
+@media (max-width: 480px) {
+  .top { flex-wrap: wrap; gap: 8px; }
+  .top .lang { order: -1; margin-left: auto; }
+  .top .brand { flex: 1 1 100%; }
+}
