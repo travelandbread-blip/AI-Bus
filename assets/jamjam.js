@@ -7,8 +7,8 @@ window.JAMJAM = {
     nagano: { zh: '長野站東口', ja: '長野駅東口', en: 'Nagano Sta. (East exit)' },
     h47: { zh: '白馬47', ja: '白馬47', en: 'Hakuba47' },
     happo: { zh: '白馬八方巴士總站', ja: '八方バスターミナル', en: 'Hakuba Happo Bus Terminal' },
-    gondola: { zh: '岩岳纜車站', ja: '岩岳ゴンドラ', en: 'Iwatake Gondola' },
-    tsugaikeA: { zh: '栂池高原 A（中央停車場）', ja: '栂池高原A（中央駐車場）', en: 'Tsugaike-kogen A (Central Parking Lot)' }
+    gondola: { zh: '白馬岩岳（岩岳纜車站）', ja: '岩岳ゴンドラ', en: 'Hakuba Iwatake (gondola)' },
+    tsugaikeA: { zh: '栂池高原（A 中央停車場）', ja: '栂池高原A（中央駐車場）', en: 'Tsugaike Kogen (A, Central Parking Lot)' }
   },
   dirs: [
     { id: 'down', stops: ['nagano', 'h47', 'happo', 'gondola', 'tsugaikeA'], link: 'https://jamjamliner.jp/nagano_ski/',
