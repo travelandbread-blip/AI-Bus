@@ -235,7 +235,7 @@ table.jjtt th, table.jjtt td { white-space: nowrap; text-align: center; }
 /* express search v2 */
 .exq .exh2 { margin: 0 0 4px; font-size: 1.15rem; }
 .exdaterow label { display: inline-flex; align-items: center; gap: 6px; }
-.exdaterow .timerow input { width: 7.2em; flex: none; }
+.exdaterow .timerow input { width: 8.8em; flex: none; }
 .exdaterow .nowbtn { min-height: 34px; }
 .exctl2 { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 10px 0 4px; }
 .exopseg { flex-wrap: wrap; border-radius: 12px; }
@@ -276,3 +276,9 @@ table.jjtt th .exfl { display: block; font-size: .66rem; color: #a0561a; font-we
   .brand .sub { font-size: .72rem; }
   .exdaterow { gap: 6px; }
 }
+/* the page is designed light: keep form controls light even when the phone or computer is in dark mode */
+:root { color-scheme: light; }
+input[type=checkbox] { accent-color: var(--accent); }
+.exdaterow input[type=date], .exdaterow input[type=time] { color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; min-height: 36px; font-size: .92rem; }
+.exdaterow input[type=time]:disabled { background: #f1f3f5; color: var(--muted); }
+.exdaterow .chk { font-weight: 500; }
