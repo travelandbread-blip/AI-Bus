@@ -115,10 +115,22 @@ jst: '* Dates, times and “Now” use Japan time (JST).', tight: 'Tight connect
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   var lang = (I18N[store.get('hvLang')] && store.get('hvLang')) || (I18N[window.HV_LANG] && window.HV_LANG) || ((function (n) { n = (n || '').toLowerCase(); return n.indexOf('zh') === 0 ? 'zh' : n.indexOf('ja') === 0 ? 'ja' : 'en'; })(navigator.language));
   var params = new URLSearchParams(location.search);
-  if (I18N[params.get('lang')]) lang = params.get('lang');
-  var langFromUrl = !!I18N[params.get('lang')];
-  // the plain-HTML text timetable is for search engines and browsers without JavaScript
-  var staticInfo = document.getElementById('static-info'); if (staticInfo) staticInfo.hidden = true;
+  // On the website each language has its own page: / (中文), /ja/, /en/ (window.HV_PAGE_LANG).
+  // There the page decides the language; ?lang= and a remembered choice move the visitor to the matching page.
+  // Elsewhere (single-file copies, previews, local files) the language is switched inside the page.
+  var REAL = location.hostname === 'bus.travelandbread.com' && !!I18N[window.HV_PAGE_LANG];
+  var PAGE_LANG = REAL ? window.HV_PAGE_LANG : null;
+  function langPath(l) { return '/' + (l === 'zh' ? '' : l + '/'); }
+  if (REAL) {
+    var urlLang = I18N[params.get('lang')] ? params.get('lang') : null, saved = I18N[store.get('hvLang')] ? store.get('hvLang') : null;
+    var want = urlLang || (PAGE_LANG === 'zh' && saved && saved !== 'zh' ? saved : PAGE_LANG);
+    if (want !== PAGE_LANG) {
+      var rest = new URLSearchParams(location.search); rest['delete']('lang');
+      location.replace(langPath(want) + (rest.toString() ? '?' + rest.toString() : '') + location.hash);
+      return;
+    }
+    lang = PAGE_LANG;
+  } else if (I18N[params.get('lang')]) lang = params.get('lang');
   function t(k, vars) {
     var s = I18N[lang][k]; if (s == null) s = k;
     if (vars) Object.keys(vars).forEach(function (v) { s = s.replace('{' + v + '}', vars[v]); });
@@ -392,7 +404,8 @@ jst: '* Dates, times and “Now” use Japan time (JST).', tight: 'Tight connect
   // ---- share link ----
   var SITE = 'https://bus.travelandbread.com/', lastQuery = '';
   function copyLink(btn) {
-    var url = SITE + '?' + lastQuery, label = btn.textContent;
+    var qs = new URLSearchParams(lastQuery); qs['delete']('lang');
+    var url = SITE + (lang === 'zh' ? '' : lang + '/') + '?' + qs.toString(), label = btn.textContent;
     var done = function () { btn.textContent = t('copied'); setTimeout(function () { btn.textContent = label; }, 1800); };
     var fallback = function () {
       var ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;opacity:0';
@@ -567,9 +580,6 @@ jst: '* Dates, times and “Now” use Japan time (JST).', tight: 'Tight connect
       ja: '2026-27 白馬バス時刻表：白馬バレーのスキー場シャトルバスと長野⇄白馬の高速バス（アルピコ交通・JAMJAMライナー）の便、乗換検索、運賃、のりば、予約方法。日本語・中文・English。',
       en: 'Hakuba bus timetable 2026-27: Hakuba Valley ski shuttle buses and Nagano–Hakuba express buses (Alpico, JAMJAM Liner) — journeys with transfers, fares, actual stops and how to book. English, 日本語, 中文.' }[lang];
     [['meta[name=description]', desc], ['meta[property="og:description"]', desc], ['meta[property="og:title"]', document.title]].forEach(function (m) { var el = document.querySelector(m[0]); if (el) el.setAttribute('content', m[1]); });
-    // canonical follows the language actually shown: ?lang=xx when the visitor arrived with a language, else the site root
-    var cn = document.querySelector('link[rel=canonical]');
-    if (cn) cn.href = 'https://bus.travelandbread.com/' + (langFromUrl ? '?lang=' + lang : '');
     fillStops(); renderAll();
   }
   function showTab(id) {
@@ -588,7 +598,8 @@ jst: '* Dates, times and “Now” use Japan time (JST).', tight: 'Tight connect
   }
   function syncUrl() {
     var q = new URLSearchParams();
-    q.set('lang', lang); q.set('tab', curTab);
+    if (!REAL) q.set('lang', lang);
+    q.set('tab', curTab);
     if ($('#from').value !== '') q.set('from', $('#from').value);
     if ($('#to').value !== '') q.set('to', $('#to').value);
     q.set('date', $('#date').value);
@@ -617,7 +628,21 @@ jst: '* Dates, times and “Now” use Japan time (JST).', tight: 'Tight connect
   if (params.get('from')) $('#from').value = params.get('from');
   if (params.get('to')) $('#to').value = params.get('to');
 
-  $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); store.set('hvLang', lang); track('change_language', { language: lang }); applyLang(); }); });
+  $$('.lang button').forEach(function (b) { b.addEventListener('click', function () {
+    var l = b.getAttribute('data-lang'); store.set('hvLang', l); track('change_language', { language: l });
+    if (REAL) { if (l !== lang) location.href = langPath(l) + '?' + lastQuery + location.hash; return; } // same query on the other language's page
+    lang = l; applyLang();
+  }); });
+  // a visitor whose browser uses another language, and who has not chosen one yet, gets a link to that page
+  (function () {
+    if (!REAL || store.get('hvLang') || /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+    var n = (navigator.language || '').toLowerCase(), nl = n.indexOf('zh') === 0 ? 'zh' : n.indexOf('ja') === 0 ? 'ja' : n ? 'en' : null;
+    if (!nl || nl === lang) return;
+    var a = document.createElement('a'); a.className = 'langhint'; a.href = langPath(nl);
+    a.textContent = { zh: '切換到中文版 →', ja: '日本語で表示 →', en: 'View in English →' }[nl];
+    a.addEventListener('click', function (e) { e.preventDefault(); store.set('hvLang', nl); location.href = langPath(nl) + '?' + lastQuery; });
+    var top = document.querySelector('header.top'); if (top) top.appendChild(a);
+  })();
   $$('.tabs button').forEach(function (b) { b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); }); });
   ['#from', '#to', '#time', '#allday'].forEach(function (s) { $(s).addEventListener('change', renderAll); });
   $('#date').addEventListener('change', function () { if ($('#date').value !== today) $('#allday').checked = true; renderAll(); });

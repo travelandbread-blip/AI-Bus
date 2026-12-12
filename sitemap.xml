@@ -3,33 +3,25 @@
   <url>
     <loc>https://bus.travelandbread.com/</loc>
     <lastmod>2026-12-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bus.travelandbread.com/?lang=zh"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://bus.travelandbread.com/?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bus.travelandbread.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bus.travelandbread.com/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bus.travelandbread.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bus.travelandbread.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bus.travelandbread.com/"/>
   </url>
   <url>
-    <loc>https://bus.travelandbread.com/?lang=zh</loc>
+    <loc>https://bus.travelandbread.com/ja/</loc>
     <lastmod>2026-12-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bus.travelandbread.com/?lang=zh"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://bus.travelandbread.com/?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bus.travelandbread.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bus.travelandbread.com/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bus.travelandbread.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bus.travelandbread.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bus.travelandbread.com/"/>
   </url>
   <url>
-    <loc>https://bus.travelandbread.com/?lang=ja</loc>
+    <loc>https://bus.travelandbread.com/en/</loc>
     <lastmod>2026-12-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bus.travelandbread.com/?lang=zh"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://bus.travelandbread.com/?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bus.travelandbread.com/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bus.travelandbread.com/"/>
-  </url>
-  <url>
-    <loc>https://bus.travelandbread.com/?lang=en</loc>
-    <lastmod>2026-12-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bus.travelandbread.com/?lang=zh"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://bus.travelandbread.com/?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bus.travelandbread.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://bus.travelandbread.com/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bus.travelandbread.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bus.travelandbread.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bus.travelandbread.com/"/>
   </url>
 </urlset>

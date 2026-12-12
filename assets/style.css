@@ -267,7 +267,6 @@ table.jjtt th .exfl { display: block; font-size: .66rem; color: #a0561a; font-we
   .exopseg button { padding: 5px 9px; font-size: .8rem; }
 }
 /* plain-HTML text timetable (shown only without JavaScript) */
-.static-info[hidden] { display: none !important; }
 .static-info { background: #fff; border-radius: var(--radius); padding: 14px; margin: 14px 0; font-size: .85rem; line-height: 1.6; overflow-x: auto; }
 .static-info h2 { font-size: 1.1rem; } .static-info h3 { font-size: 1rem; margin-top: 18px; } .static-info h4 { font-size: .92rem; margin: 12px 0 4px; }
 .static-info table { border-collapse: collapse; margin: 4px 0 10px; font-size: .78rem; }
@@ -303,3 +302,8 @@ input[type=checkbox]:focus-visible { outline: 2px solid var(--accent); outline-o
 
 /* JAMJAM same-day booking note */
 .exwarn { margin: 4px 0; padding: 5px 8px; border-radius: 8px; background: #fff4e5; color: #8a4b00; font-size: .82rem; font-weight: 600; }
+
+/* text timetable: collapsed at the bottom of every page, readable without JavaScript */
+details.static-info > summary { cursor: pointer; font-weight: 700; font-size: .95rem; padding: 2px 0; }
+details.static-info[open] > summary { margin-bottom: 8px; }
+.langhint { display: block; width: 100%; order: 5; margin: 2px 0 6px; color: #fff; font-size: .85rem; font-weight: 700; text-decoration: underline; }

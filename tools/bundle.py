@@ -5,6 +5,8 @@ rd = lambda p: open(os.path.join(root, p), encoding='utf-8').read()
 html = rd('index.html')
 # the text timetable is for search engines visiting the website; embedded copies do not need it
 html = re.sub(r'<!-- STATIC:BEGIN -->.*?<!-- STATIC:END -->', '', html, flags=re.S)
+# single-file copies switch language inside the page, so they must not claim to be the website's 中文 page
+html = re.sub(r'<script>window\.HV_PAGE_LANG = "\w+";</script>\n?', '', html)
 for p in ('assets/data.js', 'assets/express.js', 'assets/jamjam.js', 'assets/app.js'):
     assert '</script' not in rd(p).lower(), p
 html = re.sub(r'(assets/[\w.-]+)\?v=\w+', r'\1', html)

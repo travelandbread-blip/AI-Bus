@@ -1,4 +1,11 @@
+# Everyone may crawl the site, including search engines and AI search crawlers (Googlebot, Bingbot,
+# OAI-SearchBot, ...). Each language has one page: / (中文), /ja/ (日本語), /en/ (English); URLs with query
+# parameters (?date=, ?from=, ...) point to those pages with <link rel="canonical">.
+# /dist/ holds copies for embedding on other sites; /tools/ and /tests/ are build and test files.
 User-agent: *
 Allow: /
+Disallow: /dist/
+Disallow: /tools/
+Disallow: /tests/
 
 Sitemap: https://bus.travelandbread.com/sitemap.xml

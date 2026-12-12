@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<!-- HEAD:BEGIN -->
+<title>Hakuba Bus Timetable 2026-27 | Hakuba Valley Shuttle Buses &amp; Nagano–Hakuba Express (Alpico, JAMJAM)</title>
+<meta name="description" content="Hakuba bus timetable 2026-27: Hakuba Valley ski shuttle buses and Nagano–Hakuba express buses (Alpico, JAMJAM Liner) — journeys with transfers, fares, actual stops and how to book. English, 日本語, 中文.">
+<meta name="claude:search" content="Trilingual (Chinese / Japanese / English) timetable and journey planner for Hakuba buses, 2026-27 season: Hakuba Valley ski shuttle buses and the Nagano–Hakuba express buses of Alpico Kotsu and JAMJAM Liner. Pick stops and a date to see direct buses, transfers, fares, actual stops with maps and booking links.">
+<link rel="canonical" href="https://bus.travelandbread.com/en/">
+<link rel="alternate" hreflang="zh-Hant" href="https://bus.travelandbread.com/">
+<link rel="alternate" hreflang="ja" href="https://bus.travelandbread.com/ja/">
+<link rel="alternate" hreflang="en" href="https://bus.travelandbread.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://bus.travelandbread.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Travel and Bread">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Hakuba Bus Timetable 2026-27 | Hakuba Valley Shuttle Buses &amp; Nagano–Hakuba Express (Alpico, JAMJAM)">
+<meta property="og:description" content="Hakuba bus timetable 2026-27: Hakuba Valley ski shuttle buses and Nagano–Hakuba express buses (Alpico, JAMJAM Liner) — journeys with transfers, fares, actual stops and how to book. English, 日本語, 中文.">
+<meta property="og:url" content="https://bus.travelandbread.com/en/">
+<meta property="og:image" content="https://bus.travelandbread.com/assets/logo.webp">
+<script>window.HV_PAGE_LANG = "en";</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://travelandbread.com/#org","name":"Travel and Bread","alternateName":"長野玩家・旅行麵包","url":"https://travelandbread.com/","logo":"https://bus.travelandbread.com/assets/logo.webp","address":{"@type":"PostalAddress","addressRegion":"Nagano","addressCountry":"JP"}},{"@type":"WebSite","@id":"https://bus.travelandbread.com/#site","url":"https://bus.travelandbread.com/","name":"白馬巴士時刻表 Hakuba Bus Timetable","inLanguage":["zh-Hant","ja","en"],"publisher":{"@id":"https://travelandbread.com/#org"}},{"@type":"WebPage","@id":"https://bus.travelandbread.com/en/#page","url":"https://bus.travelandbread.com/en/","name":"Hakuba Bus Timetable 2026-27 | Hakuba Valley Shuttle Buses & Nagano–Hakuba Express (Alpico, JAMJAM)","description":"Hakuba bus timetable 2026-27: Hakuba Valley ski shuttle buses and Nagano–Hakuba express buses (Alpico, JAMJAM Liner) — journeys with transfers, fares, actual stops and how to book. English, 日本語, 中文.","inLanguage":"en","isPartOf":{"@id":"https://bus.travelandbread.com/#site"},"mainEntity":{"@id":"https://bus.travelandbread.com/#app"}},{"@type":"WebApplication","@id":"https://bus.travelandbread.com/#app","name":"Hakuba Bus Timetable & Journey Planner 白馬巴士時刻表","url":"https://bus.travelandbread.com/","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript for the journey search","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":["zh-Hant","ja","en"],"description":"Timetables and journey search for the Hakuba Valley ski shuttle buses and the Nagano–Hakuba express buses (Alpico Kotsu, JAMJAM Liner), 2026-27 season.","about":[{"@type":"Place","name":"Hakuba Valley","address":{"@type":"PostalAddress","addressRegion":"Nagano","addressCountry":"JP"}}],"publisher":{"@id":"https://travelandbread.com/#org"}}]}</script>
+<!-- HEAD:END -->
+<link rel="stylesheet" href="../assets/style.css?v=e47b0509">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1 data-i18n="title">Hakuba Valley Ski Shuttle Bus Timetable | Nagano ⇄ Hakuba Express Bus</h1>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="zh">中文</button>
+    <button type="button" data-lang="ja">日本語</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button type="button" role="tab" data-tab="plan" data-i18n="tabPlan">Journey</button>
+  <button type="button" role="tab" data-tab="lines" data-i18n="tabLines">Timetables</button>
+  <button type="button" role="tab" data-tab="info" data-i18n="tabInfo">Fares &amp; Info</button>
+  <button type="button" role="tab" data-tab="express" data-i18n="tabExpress">Nagano ⇄ Hakuba</button>
+</nav>
+
+<main>
+  <section id="tab-plan" class="panel">
+    <form id="planForm" class="card form" autocomplete="off">
+      <div class="stopsel">
+        <label><span data-i18n="from">From</span>
+          <select id="from"></select></label>
+        <button type="button" id="swap" class="swap" aria-label="swap">⇅</button>
+        <label><span data-i18n="to">To</span>
+          <select id="to"></select></label>
+      </div>
+      <div class="skipick"><div class="skihead"><span class="skilbl" id="skiLbl"></span><span id="skiTarget" class="seg" role="group"><button type="button" data-target="from"></button><button type="button" data-target="to"></button></span></div><div class="chiplbl" id="hubLbl"></div><div id="hubChips" class="skichips hubchips"></div><div class="chiplbl" id="skiLbl2"></div><div id="skiChips" class="skichips"></div></div>
+      <div class="row2">
+        <label><span data-i18n="date">Date</span><input type="date" id="date" min="2026-12-01" max="2027-04-30"></label>
+        <label><span data-i18n="departAfter">Depart after</span><span class="timerow"><input type="time" id="time" step="300"><button type="button" id="nowBtn" class="nowbtn" data-i18n="now">Now</button></span></label>
+        <label class="chk"><input type="checkbox" id="allday"> <span data-i18n="allDay">Whole day</span></label>
+      </div>
+      <p class="hint" data-i18n="jst">* Dates, times and “Now” use Japan time (JST).</p>
+    </form>
+    <div id="results"></div>
+  </section>
+
+  <section id="tab-lines" class="panel" hidden>
+    <div class="card">
+      <div id="lineChips" class="chips"></div>
+      <div id="lineHead"></div>
+      <div id="subChips" class="chips small"></div>
+      <label class="chk filt"><input type="checkbox" id="lineDateOnly"> <span data-i18n="onlyDate">Only services running on</span> <span id="lineDateLbl"></span></label>
+    </div>
+    <div id="lineTables"></div>
+  </section>
+
+  <section id="tab-info" class="panel" hidden>
+    <div id="infoBody"></div>
+  </section>
+  <section id="tab-express" class="panel" hidden>
+    <div id="expressBody"></div>
+  </section>
+<!-- STATIC:BEGIN -->
+<details id="static-info" class="static-info card">
+<summary>Text timetable (all lines, no JavaScript needed)</summary>
+<h2>Hakuba bus timetable 2026-27 (text version)</h2>
+<p>Timetables, fares and booking rules for the Hakuba Valley ski shuttle buses and the Nagano Station ⇄ Hakuba express buses (Alpico Kotsu and JAMJAM Liner). Use the search above to find direct buses and transfers by stop and date. Official timetables take precedence; this is not live seat availability. Made by Travel and Bread, a local travel company in Nagano.</p>
+<h3>Nagano ⇄ Hakuba express bus: Alpico Kotsu</h3>
+<p>Winter timetable 2026/12/12～2027/3/26 (2026/10/31 edition). Nagano Sta. East exit, stand 26 (some winter buses use stand 25). Direct buses (Nagano Sta. East exit ⇄ Hakuba Happo Bus Terminal) need no reservation, nor do the 17:10 and 18:20 buses from Nagano. All other buses need a reservation on Highway Bus.com (only accessible from inside Japan) at least 30 minutes before the bus leaves its first stop. “Specific days”: Sat, Sun and holidays 12/12–3/22, and daily 12/29–1/3. On weekdays a 6:30 bus also runs from Hakuba Happo to Nagano Prefectural Office / Nagano Bus Terminal (stop times not published). <a href="https://www.alpico.co.jp/traffic/express/nagano_hakuba/">Alpico official page</a></p>
+<p>Fares (one way, adult, from Nagano Sta. East exit): Senmi ¥1,600; Miasa Pokapokaland ¥1,700; Sansanpark Hakuba ¥2,600; Goryu Escal Plaza, Hakuba Goryu, Hakuba Sta., Snow Peak LAND STATION HAKUBA, Hakuba Happo Bus Terminal, Iwatake Shinden, Hakuba Iwatake Mountain Resort, Kirikubo ¥3,500; Ochikura, Tsugaike Kogen, Hakuba Norikura, Hakuba Cortina ¥3,800.</p>
+<h4>Nagano → Hakuba</h4>
+<div class="ttscroll"><table><thead><tr><th>Type</th><th>Hotel Metropolitan Nagano</th><th>Nagano Sta. (East exit)</th><th>Senmi</th><th>Miasa Pokapokaland</th><th>Sansanpark Hakuba</th><th>Goryu Escal Plaza</th><th>Hakuba Goryu</th><th>Hakuba Sta.</th><th>Snow Peak LAND STATION HAKUBA</th><th>Hakuba Happo Bus Terminal</th><th>Hakuba Iwatake Mountain Resort</th><th>Iwatake Shinden</th><th>Kirikubo</th><th>Ochikura</th><th>Tsugaike Kogen</th><th>Hakuba Norikura</th><th>Hakuba Cortina</th></tr></thead><tbody>
+<tr><td>Reservation 24851</td><td>—</td><td>7:55</td><td>—</td><td>—</td><td>—</td><td>—</td><td>9:00</td><td>9:05</td><td>9:06</td><td>9:10</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Reservation 24801</td><td>7:50</td><td>8:05</td><td>—</td><td>—</td><td>—</td><td>9:10</td><td>—</td><td>—</td><td>—</td><td>9:30</td><td>9:40</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>8:15</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>9:25</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Reservation 24803</td><td>—</td><td>8:25</td><td>9:05</td><td>9:08</td><td>9:18</td><td>—</td><td>9:27</td><td>9:32</td><td>9:33</td><td>—</td><td>—</td><td>9:45</td><td>9:50</td><td>9:55</td><td>10:00</td><td>—</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>9:00</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>10:10</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Reservation 24805</td><td>—</td><td>9:10</td><td>9:50</td><td>9:53</td><td>10:03</td><td>—</td><td>10:12</td><td>10:17</td><td>10:18</td><td>—</td><td>—</td><td>10:30</td><td>10:35</td><td>10:40</td><td>10:45</td><td>—</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>9:30</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>10:40</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Reservation 24807</td><td>9:25</td><td>9:40</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>10:55</td><td>—</td><td>—</td><td>—</td><td>11:05</td><td>11:10</td><td>11:30</td></tr>
+<tr><td>Reservation 24809</td><td>—</td><td>9:50</td><td>10:30</td><td>10:33</td><td>10:43</td><td>—</td><td>10:52</td><td>10:57</td><td>10:58</td><td>—</td><td>—</td><td>11:10</td><td>11:15</td><td>11:20</td><td>11:25</td><td>—</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>10:20</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>11:30</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Reservation 24811</td><td>—</td><td>10:30</td><td>11:10</td><td>11:13</td><td>11:23</td><td>—</td><td>11:32</td><td>11:37</td><td>11:38</td><td>—</td><td>—</td><td>11:50</td><td>11:55</td><td>12:00</td><td>12:05</td><td>—</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>11:20</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>12:30</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Reservation 24813</td><td>—</td><td>11:30</td><td>12:10</td><td>12:13</td><td>12:23</td><td>—</td><td>12:32</td><td>12:37</td><td>12:38</td><td>—</td><td>—</td><td>12:50</td><td>12:55</td><td>13:00</td><td>13:05</td><td>—</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>12:30</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>13:40</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>13:00</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>14:10</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Reservation 24815</td><td>—</td><td>13:10</td><td>13:50</td><td>13:53</td><td>14:03</td><td>—</td><td>14:12</td><td>14:17</td><td>14:18</td><td>—</td><td>—</td><td>14:30</td><td>14:35</td><td>14:40</td><td>14:45</td><td>—</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>13:30</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>14:40</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>14:00</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>15:10</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Reservation 24817</td><td>—</td><td>14:10</td><td>14:50</td><td>14:53</td><td>15:03</td><td>15:17</td><td>15:22</td><td>15:27</td><td>15:28</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>14:30</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>15:40</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>15:10</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>16:20</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Reservation 24819</td><td>—</td><td>15:20</td><td>16:00</td><td>16:03</td><td>16:13</td><td>—</td><td>16:22</td><td>16:27</td><td>16:28</td><td>—</td><td>—</td><td>16:40</td><td>16:45</td><td>16:50</td><td>16:55</td><td>—</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>17:00</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>18:10</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>No reservation</td><td>—</td><td>17:10</td><td>17:50</td><td>17:53</td><td>18:03</td><td>—</td><td>18:12</td><td>18:17</td><td>18:18</td><td>18:25</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>No reservation</td><td>—</td><td>18:20</td><td>19:00</td><td>19:03</td><td>19:13</td><td>—</td><td>19:22</td><td>19:27</td><td>19:28</td><td>19:35</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>20:30</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>21:40</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Reservation 24821</td><td>—</td><td>20:30</td><td>21:10</td><td>21:13</td><td>21:23</td><td>—</td><td>21:32</td><td>21:37</td><td>21:38</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<h4>Hakuba → Nagano</h4>
+<div class="ttscroll"><table><thead><tr><th>Type</th><th>Hakuba Cortina</th><th>Hakuba Norikura</th><th>Tsugaike Kogen</th><th>Ochikura</th><th>Kirikubo</th><th>Iwatake Shinden</th><th>Hakuba Iwatake Mountain Resort</th><th>Hakuba Happo Bus Terminal</th><th>Snow Peak LAND STATION HAKUBA</th><th>Hakuba Sta.</th><th>Hakuba Goryu</th><th>Goryu Escal Plaza</th><th>Sansanpark Hakuba</th><th>Miasa Pokapokaland</th><th>Senmi</th><th>Nagano Sta. (East exit)</th><th>Zenkoji Daimon</th></tr></thead><tbody>
+<tr><td>Reservation · specific days 24852</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>6:30</td><td>6:32</td><td>6:35</td><td>6:42</td><td>—</td><td>6:45</td><td>6:52</td><td>6:55</td><td>7:50</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>8:10</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>9:20</td><td>—</td></tr>
+<tr><td>Reservation 24804</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>8:22</td><td>8:25</td><td>8:32</td><td>—</td><td>8:35</td><td>8:42</td><td>8:45</td><td>9:35</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>9:10</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>10:20</td><td>—</td></tr>
+<tr><td>Reservation 24806</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>9:22</td><td>9:25</td><td>9:32</td><td>—</td><td>9:35</td><td>9:42</td><td>9:45</td><td>10:35</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>10:10</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>11:20</td><td>—</td></tr>
+<tr><td>Reservation 24808</td><td>—</td><td>—</td><td>9:50</td><td>9:54</td><td>9:58</td><td>10:02</td><td>—</td><td>—</td><td>10:17</td><td>10:20</td><td>10:27</td><td>10:32</td><td>10:40</td><td>10:47</td><td>10:50</td><td>11:40</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>10:40</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>11:50</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>11:10</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>12:20</td><td>—</td></tr>
+<tr><td>Reservation 24810</td><td>—</td><td>—</td><td>11:00</td><td>11:04</td><td>11:08</td><td>11:12</td><td>—</td><td>—</td><td>11:22</td><td>11:25</td><td>11:32</td><td>—</td><td>11:35</td><td>11:42</td><td>11:45</td><td>12:35</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>11:40</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>12:50</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>13:40</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>14:50</td><td>—</td></tr>
+<tr><td>Reservation 24812</td><td>—</td><td>—</td><td>13:20</td><td>13:24</td><td>13:28</td><td>13:32</td><td>—</td><td>—</td><td>13:42</td><td>13:45</td><td>13:52</td><td>—</td><td>13:55</td><td>14:02</td><td>14:05</td><td>14:55</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>14:40</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>15:50</td><td>—</td></tr>
+<tr><td>Reservation 24814</td><td>—</td><td>—</td><td>14:20</td><td>14:24</td><td>14:28</td><td>14:32</td><td>—</td><td>—</td><td>14:42</td><td>14:45</td><td>14:52</td><td>—</td><td>14:55</td><td>15:02</td><td>15:05</td><td>15:55</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>15:30</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>16:40</td><td>—</td></tr>
+<tr><td>Reservation 24816</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>15:20</td><td>15:30</td><td>15:32</td><td>15:35</td><td>15:42</td><td>15:47</td><td>15:55</td><td>16:02</td><td>16:05</td><td>16:55</td><td>17:15</td></tr>
+<tr><td>Reservation 24818</td><td>15:15</td><td>15:25</td><td>15:40</td><td>—</td><td>—</td><td>—</td><td>16:00</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>17:20</td><td>—</td></tr>
+<tr><td>Direct · no reservation</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>16:20</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>17:30</td><td>—</td></tr>
+<tr><td>Reservation 24820</td><td>—</td><td>—</td><td>16:00</td><td>16:04</td><td>16:08</td><td>16:12</td><td>—</td><td>—</td><td>16:22</td><td>16:25</td><td>16:32</td><td>—</td><td>16:35</td><td>16:42</td><td>16:45</td><td>17:35</td><td>—</td></tr>
+<tr><td>Reservation 24822</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>16:40</td><td>16:50</td><td>16:52</td><td>16:55</td><td>17:02</td><td>17:07</td><td>17:15</td><td>17:22</td><td>17:25</td><td>18:15</td><td>—</td></tr>
+<tr><td>Reservation 24854</td><td>—</td><td>—</td><td>16:50</td><td>16:54</td><td>16:58</td><td>17:02</td><td>—</td><td>17:10</td><td>17:12</td><td>17:15</td><td>17:22</td><td>—</td><td>17:25</td><td>17:32</td><td>17:35</td><td>18:25</td><td>—</td></tr>
+<tr><td>Reservation 24824</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>17:55</td><td>17:57</td><td>18:00</td><td>18:07</td><td>—</td><td>18:10</td><td>18:17</td><td>18:20</td><td>19:10</td><td>—</td></tr>
+</tbody></table></div>
+<h3>Nagano ⇄ Hakuba express bus: JAMJAM Liner “Snow Liner”</h3>
+<p>Runs daily 2026/12/19～2027/3/14. Fare from ¥3,000 (the official site’s price applies). Every bus needs a reservation on the JAMJAM Liner website by 6:00 on the day of travel. Arrival times are estimates. Its stops differ from Alpico’s: Nagano Sta. (East exit) — Nagano Sta. East Exit bus stop: about 2 min walk from the East exit, on the city road outside the rotary. Not stand 26 (Hakuba-bound) inside the rotary.; Hakuba47 — Hakuba47 base center &quot;Euclid&quot;; Hakuba Happo Bus Terminal — Behind the Happo Information Center, in front of Happo Bunka Kaikan (Hokujo 5732, Hakuba); Hakuba Iwatake (gondola) — Bus terminal in front of the Iwatake gondola (Hokujo 12096, Hakuba); Tsugaike Kogen (A, Central Parking Lot) — Central Parking Lot (Oyanohara) bus stop: on Prefectural Road 433, opposite Tsugaike Kaikan. Not the Alpico stop inside the Tsugaike Kaikan rotary.. <a href="https://jamjamliner.jp/nagano_ski/">JAMJAM Liner website</a></p>
+<h4>Nagano → Hakuba</h4>
+<div class="ttscroll"><table><thead><tr><th>Bus</th><th>Nagano Sta. (East exit)</th><th>Hakuba47</th><th>Hakuba Happo Bus Terminal</th><th>Hakuba Iwatake (gondola)</th><th>Tsugaike Kogen (A, Central Parking Lot)</th></tr></thead><tbody>
+<tr><td><a href="https://jamjamliner.jp/nagano_ski/SL00652_74.html">SL652</a></td><td>9:40</td><td>10:55</td><td>11:10</td><td>11:20</td><td>11:30</td></tr>
+<tr><td><a href="https://jamjamliner.jp/nagano_ski/SL00654_74.html">SL654</a></td><td>12:40</td><td>13:55</td><td>14:10</td><td>14:20</td><td>14:30</td></tr>
+<tr><td><a href="https://jamjamliner.jp/nagano_ski/SL00656_74.html">SL656</a></td><td>17:40</td><td>18:55</td><td>19:10</td><td>19:20</td><td>19:30</td></tr>
+<tr><td><a href="https://jamjamliner.jp/nagano_ski/SL00658_74.html">SL658</a></td><td>19:40</td><td>20:55</td><td>21:10</td><td>21:20</td><td>21:30</td></tr>
+</tbody></table></div>
+<h4>Hakuba → Nagano</h4>
+<div class="ttscroll"><table><thead><tr><th>Bus</th><th>Tsugaike Kogen (A, Central Parking Lot)</th><th>Hakuba Iwatake (gondola)</th><th>Hakuba Happo Bus Terminal</th><th>Hakuba47</th><th>Nagano Sta. (East exit)</th></tr></thead><tbody>
+<tr><td><a href="https://jamjamliner.jp/ski_nagano/SL00651_74.html">SL651</a></td><td>7:00</td><td>7:10</td><td>7:20</td><td>7:35</td><td>8:50</td></tr>
+<tr><td><a href="https://jamjamliner.jp/ski_nagano/SL00653_74.html">SL653</a></td><td>10:00</td><td>10:10</td><td>10:20</td><td>10:35</td><td>11:50</td></tr>
+<tr><td><a href="https://jamjamliner.jp/ski_nagano/SL00655_74.html">SL655</a></td><td>15:00</td><td>15:10</td><td>15:20</td><td>15:35</td><td>16:50</td></tr>
+<tr><td><a href="https://jamjamliner.jp/ski_nagano/SL00657_74.html">SL657</a></td><td>16:00</td><td>16:10</td><td>16:20</td><td>16:35</td><td>17:50</td></tr>
+</tbody></table></div>
+<h3>Hakuba Valley ski shuttle buses</h3>
+<p>Main ski resorts: Happo Nakiyama Slope, Happo Gondola Lift, Happo Sakka Slope, Happo Kokusai Slope Evergreen, Hakuba Iwatake Snow Field, Tsugaike Gondola Lift, Kanenonaruoka Slope, Hakuba Cortina Snow Resort, Hakuba Norikura Onsen Snow Resort, Hakuba47 Mountain Resort, ABLE Hakuba GORYU ESCAL PLAZA, ABLE Hakuba GORYU IIMORI, White Resort HAKUBA SANOSAKA, Kashimayari Ski Resort Family Park (Nakatsuna Slope), Kashimayari Ski Resort Family Park (Central Slope), Jigatake Snow Resort. The free ski-resort shuttles are in principle for trips between accommodation and ski resorts. Source: Hakuba Valley Shuttle Bus 2026-27 New Timetable (v2), <a href="https://www.hakubavalley.com/">Hakuba Valley official website</a>.</p>
+<h4>V — Bound for all ski resorts</h4>
+<p>Runs 2026/12/14～2027/3/26. Adults ¥1,000 / Children ¥500 (free with Hakuba Valley All-Mountain Season Pass / Lift Pass; no cash on board — pay online or tap to pay)</p>
+<div class="ttscroll"><table><thead><tr><th>V1</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Hakuba Happo Bus Terminal</th><td>08:00</td><td>11:20</td><td>17:35</td></tr>
+<tr><th>Echoland (SPICY)</th><td>08:05</td><td>11:25</td><td>—</td></tr>
+<tr><th>Misorano Ent. (Ryusei Kaen)</th><td>08:10</td><td>11:30</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>—</td><td>11:40</td><td>17:45</td></tr>
+<tr><th>White Resort HAKUBA SANOSAKA</th><td>08:28</td><td>11:48</td><td>17:53</td></tr>
+<tr><th>Kashimayari Ski Resort Family Park (Nakatsuna Slope)</th><td>08:43</td><td>12:03</td><td>18:08</td></tr>
+<tr><th>ANA Holiday Inn Resort Shinano Omachi Kuroyon</th><td>—</td><td>—</td><td>18:33</td></tr>
+<tr><th>Omachi Onsenkyo Ent.(Kurobeji)</th><td>—</td><td>—</td><td>18:38</td></tr>
+<tr><th>Omachi Onsenkyo (Tateyama Prince Hotel Intersection)</th><td>—</td><td>—</td><td>18:40</td></tr>
+<tr><th>Jigatake Snow Resort</th><td>09:08</td><td>12:28</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>V1</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Jigatake Snow Resort</th><td>—</td><td>13:00</td><td>15:45</td></tr>
+<tr><th>ANA Holiday Inn Resort Shinano Omachi Kuroyon</th><td>09:40</td><td>13:17</td><td>16:02</td></tr>
+<tr><th>Omachi Onsenkyo Ent.(Kurobeji)</th><td>09:45</td><td>13:22</td><td>—</td></tr>
+<tr><th>Omachi Onsenkyo (Tateyama Prince Hotel Intersection)</th><td>09:47</td><td>13:24</td><td>—</td></tr>
+<tr><th>Kashimayari Ski Resort Family Park (Nakatsuna Slope)</th><td>10:12</td><td>13:49</td><td>16:27</td></tr>
+<tr><th>White Resort HAKUBA SANOSAKA</th><td>10:27</td><td>14:04</td><td>16:42</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>10:35</td><td>14:12</td><td>16:50</td></tr>
+<tr><th>Echoland (SPICY)</th><td>—</td><td>—</td><td>17:05</td></tr>
+<tr><th>Misorano Ent. (Ryusei Kaen)</th><td>—</td><td>—</td><td>17:10</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>10:55</td><td>14:32</td><td>—</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>11:01</td><td>14:38</td><td>17:16</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>V2</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7-1</th><th>7-2</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th><th>27-1</th><th>27-2</th><th>28</th><th>29</th><th>30</th></tr></thead><tbody>
+<tr><th>Hakuba Cortina Snow Resort</th><td>—</td><td>—</td><td>—</td><td>08:10</td><td>—</td><td>09:10</td><td>—</td><td>09:40</td><td>10:10</td><td>—</td><td>11:20</td><td>—</td><td>12:10</td><td>—</td><td>13:10</td><td>—</td><td>—</td><td>14:10</td><td>—</td><td>14:30</td><td>—</td><td>—</td><td>15:10</td><td>—</td><td>15:30</td><td>—</td><td>15:50</td><td>—</td><td>16:10</td><td>16:30</td><td>—</td><td>17:10</td></tr>
+<tr><th>Satomi</th><td>—</td><td>—</td><td>—</td><td>08:17</td><td>—</td><td>09:17</td><td>—</td><td>09:47</td><td>10:17</td><td>—</td><td>11:27</td><td>—</td><td>12:17</td><td>—</td><td>13:17</td><td>—</td><td>—</td><td>14:17</td><td>—</td><td>14:37</td><td>—</td><td>—</td><td>15:17</td><td>—</td><td>15:37</td><td>—</td><td>15:57</td><td>—</td><td>16:17</td><td>16:37</td><td>—</td><td>17:17</td></tr>
+<tr><th>Hakuba Norikura Onsen Snow Resort</th><td>—</td><td>—</td><td>—</td><td>08:20</td><td>—</td><td>09:20</td><td>—</td><td>09:50</td><td>10:20</td><td>—</td><td>11:30</td><td>—</td><td>12:20</td><td>—</td><td>13:20</td><td>—</td><td>—</td><td>14:20</td><td>—</td><td>14:40</td><td>—</td><td>—</td><td>15:20</td><td>—</td><td>15:40</td><td>—</td><td>16:00</td><td>—</td><td>16:20</td><td>16:40</td><td>—</td><td>17:20</td></tr>
+<tr><th>Tsugaike Gondola Lift</th><td>—</td><td>—</td><td>07:57</td><td>08:27</td><td>08:57</td><td>09:27</td><td>09:57</td><td>09:57</td><td>10:27</td><td>10:57</td><td>11:37</td><td>11:57</td><td>12:27</td><td>12:57</td><td>13:27</td><td>13:47</td><td>14:07</td><td>14:27</td><td>14:47</td><td>14:47</td><td>15:07</td><td>15:17</td><td>15:27</td><td>—</td><td>15:47</td><td>15:57</td><td>16:07</td><td>16:27</td><td>16:27</td><td>16:47</td><td>17:07</td><td>17:27</td></tr>
+<tr><th>Ochikura Jizo-mae</th><td>—</td><td>—</td><td>08:03</td><td>08:33</td><td>09:03</td><td>09:33</td><td>10:03</td><td>10:03</td><td>10:33</td><td>11:03</td><td>11:43</td><td>12:03</td><td>12:33</td><td>13:03</td><td>13:33</td><td>13:53</td><td>14:13</td><td>14:33</td><td>14:53</td><td>14:53</td><td>15:13</td><td>15:23</td><td>15:33</td><td>—</td><td>15:53</td><td>16:03</td><td>16:13</td><td>16:33</td><td>16:33</td><td>16:53</td><td>17:13</td><td>17:33</td></tr>
+<tr><th>Hakuba Iwatake Snow Field</th><td>—</td><td>—</td><td>08:12</td><td>08:42</td><td>09:12</td><td>09:42</td><td>10:12</td><td>10:12</td><td>10:42</td><td>11:12</td><td>11:52</td><td>12:12</td><td>12:42</td><td>13:12</td><td>13:42</td><td>14:02</td><td>14:22</td><td>14:42</td><td>15:02</td><td>15:02</td><td>15:22</td><td>15:32</td><td>15:42</td><td>15:52</td><td>16:02</td><td>16:12</td><td>16:22</td><td>16:42</td><td>16:42</td><td>17:02</td><td>17:22</td><td>17:42</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>07:28</td><td>08:08</td><td>08:20</td><td>08:50</td><td>09:20</td><td>09:50</td><td>10:20</td><td>10:20</td><td>10:50</td><td>11:20</td><td>12:00</td><td>12:20</td><td>12:50</td><td>13:20</td><td>13:50</td><td>14:10</td><td>14:30</td><td>14:50</td><td>15:10</td><td>15:10</td><td>15:30</td><td>15:40</td><td>15:50</td><td>16:00</td><td>16:10</td><td>16:20</td><td>16:30</td><td>16:50</td><td>16:50</td><td>17:10</td><td>17:30</td><td>17:50</td></tr>
+<tr><th>JR Hakuba Sta.</th><td>07:22</td><td>08:02</td><td>—</td><td>08:56</td><td>—</td><td>09:56</td><td>—</td><td>10:26</td><td>10:56</td><td>—</td><td>12:06</td><td>—</td><td>12:56</td><td>—</td><td>13:56</td><td>—</td><td>—</td><td>14:56</td><td>—</td><td>15:16</td><td>—</td><td>15:46</td><td>15:56</td><td>16:06</td><td>16:16</td><td>16:26</td><td>16:36</td><td>16:56</td><td>16:56</td><td>17:16</td><td>17:36</td><td>17:56</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>07:33</td><td>08:13</td><td>08:25</td><td>09:04</td><td>09:25</td><td>10:04</td><td>10:25</td><td>10:34</td><td>11:04</td><td>11:25</td><td>12:14</td><td>12:25</td><td>13:04</td><td>13:25</td><td>14:04</td><td>14:15</td><td>14:35</td><td>15:04</td><td>15:15</td><td>15:24</td><td>15:35</td><td>15:54</td><td>16:04</td><td>16:14</td><td>16:24</td><td>16:34</td><td>16:44</td><td>17:04</td><td>17:04</td><td>17:24</td><td>—</td><td>18:04</td></tr>
+<tr><th>Echoland (SPICY)</th><td>07:41</td><td>08:21</td><td>08:33</td><td>09:12</td><td>09:33</td><td>10:12</td><td>10:33</td><td>10:42</td><td>11:12</td><td>11:33</td><td>12:22</td><td>12:33</td><td>13:12</td><td>13:33</td><td>14:12</td><td>14:23</td><td>14:43</td><td>15:12</td><td>15:23</td><td>15:32</td><td>15:43</td><td>16:02</td><td>16:12</td><td>16:22</td><td>16:32</td><td>16:42</td><td>16:52</td><td>17:12</td><td>17:12</td><td>17:32</td><td>—</td><td>18:12</td></tr>
+<tr><th>Hakuba47 Mountain Resort</th><td>07:56</td><td>08:36</td><td>08:48</td><td>09:27</td><td>09:48</td><td>10:27</td><td>—</td><td>10:57</td><td>11:27</td><td>—</td><td>12:37</td><td>—</td><td>13:27</td><td>—</td><td>14:27</td><td>—</td><td>—</td><td>15:27</td><td>—</td><td>15:47</td><td>—</td><td>—</td><td>16:27</td><td>—</td><td>16:47</td><td>—</td><td>17:07</td><td>—</td><td>17:27</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>08:03</td><td>08:43</td><td>08:55</td><td>09:34</td><td>09:55</td><td>10:34</td><td>—</td><td>11:04</td><td>11:34</td><td>—</td><td>12:44</td><td>—</td><td>13:34</td><td>—</td><td>14:34</td><td>—</td><td>—</td><td>15:34</td><td>—</td><td>15:54</td><td>—</td><td>—</td><td>16:34</td><td>16:37</td><td>16:54</td><td>16:57</td><td>17:14</td><td>17:27</td><td>17:34</td><td>17:47</td><td>—</td><td>18:27</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>V2</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20-1</th><th>20-2</th><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th><th>27-1</th><th>27-2</th><th>28</th><th>29</th></tr></thead><tbody>
+<tr><th>Hakuba47 Mountain Resort</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>10:20</td><td>—</td><td>11:20</td><td>—</td><td>12:20</td><td>—</td><td>12:50</td><td>13:20</td><td>—</td><td>14:20</td><td>14:50</td><td>15:20</td><td>15:40</td><td>16:00</td><td>16:00</td><td>16:30</td><td>17:00</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>07:57</td><td>—</td><td>08:17</td><td>—</td><td>08:37</td><td>—</td><td>09:07</td><td>09:27</td><td>—</td><td>10:27</td><td>—</td><td>11:27</td><td>—</td><td>12:27</td><td>—</td><td>12:57</td><td>13:27</td><td>—</td><td>14:27</td><td>14:57</td><td>15:27</td><td>15:47</td><td>16:07</td><td>16:07</td><td>16:37</td><td>17:07</td></tr>
+<tr><th>Echoland (SPICY)</th><td>—</td><td>—</td><td>07:37</td><td>07:57</td><td>—</td><td>08:17</td><td>08:27</td><td>08:37</td><td>08:47</td><td>08:57</td><td>—</td><td>09:27</td><td>09:47</td><td>10:17</td><td>10:47</td><td>11:17</td><td>11:47</td><td>12:17</td><td>12:47</td><td>13:17</td><td>13:17</td><td>13:47</td><td>14:17</td><td>14:47</td><td>15:17</td><td>15:47</td><td>16:07</td><td>16:27</td><td>16:27</td><td>16:57</td><td>17:27</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>—</td><td>—</td><td>07:45</td><td>08:05</td><td>—</td><td>08:25</td><td>—</td><td>08:45</td><td>08:55</td><td>09:05</td><td>—</td><td>09:35</td><td>09:55</td><td>10:25</td><td>10:55</td><td>11:25</td><td>11:55</td><td>12:25</td><td>12:55</td><td>13:25</td><td>13:25</td><td>13:55</td><td>14:25</td><td>14:55</td><td>15:25</td><td>15:55</td><td>16:15</td><td>16:35</td><td>16:35</td><td>17:05</td><td>17:35</td></tr>
+<tr><th>JR Hakuba Sta.</th><td>07:12</td><td>—</td><td>07:52</td><td>08:12</td><td>—</td><td>08:32</td><td>—</td><td>08:52</td><td>—</td><td>09:12</td><td>—</td><td>—</td><td>10:02</td><td>—</td><td>11:02</td><td>—</td><td>12:02</td><td>—</td><td>13:02</td><td>—</td><td>13:32</td><td>14:02</td><td>—</td><td>15:02</td><td>15:32</td><td>16:02</td><td>16:22</td><td>16:42</td><td>16:42</td><td>17:12</td><td>17:42</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>07:18</td><td>07:38</td><td>07:58</td><td>08:18</td><td>08:28</td><td>08:38</td><td>08:43</td><td>08:58</td><td>09:00</td><td>09:18</td><td>09:28</td><td>09:40</td><td>10:08</td><td>10:30</td><td>11:08</td><td>11:30</td><td>12:08</td><td>12:30</td><td>13:08</td><td>13:30</td><td>13:38</td><td>14:08</td><td>14:30</td><td>15:08</td><td>15:38</td><td>16:08</td><td>16:28</td><td>16:48</td><td>16:48</td><td>17:18</td><td>17:48</td></tr>
+<tr><th>Hakuba Iwatake Snow Field</th><td>07:26</td><td>07:46</td><td>08:06</td><td>08:26</td><td>08:36</td><td>08:46</td><td>—</td><td>09:06</td><td>09:08</td><td>09:26</td><td>09:36</td><td>09:48</td><td>10:16</td><td>10:38</td><td>11:16</td><td>11:38</td><td>12:16</td><td>12:38</td><td>13:16</td><td>13:38</td><td>13:46</td><td>14:16</td><td>14:38</td><td>15:16</td><td>15:46</td><td>16:16</td><td>16:36</td><td>16:56</td><td>16:56</td><td>17:26</td><td>—</td></tr>
+<tr><th>Ochikura Jizo-mae</th><td>07:35</td><td>07:55</td><td>08:15</td><td>08:35</td><td>08:45</td><td>08:55</td><td>—</td><td>09:15</td><td>09:17</td><td>09:35</td><td>09:45</td><td>09:57</td><td>10:25</td><td>10:47</td><td>11:25</td><td>11:47</td><td>12:25</td><td>12:47</td><td>13:25</td><td>13:47</td><td>13:55</td><td>14:25</td><td>14:47</td><td>15:25</td><td>15:55</td><td>16:25</td><td>16:45</td><td>—</td><td>17:05</td><td>17:35</td><td>—</td></tr>
+<tr><th>Tsugaike Gondola Lift</th><td>07:41</td><td>08:01</td><td>08:21</td><td>08:41</td><td>08:51</td><td>09:01</td><td>09:06</td><td>09:21</td><td>09:23</td><td>09:41</td><td>09:51</td><td>10:03</td><td>10:31</td><td>10:53</td><td>11:31</td><td>11:53</td><td>12:31</td><td>12:53</td><td>13:31</td><td>13:53</td><td>14:01</td><td>14:31</td><td>14:53</td><td>15:31</td><td>16:01</td><td>16:31</td><td>16:51</td><td>—</td><td>17:11</td><td>17:41</td><td>—</td></tr>
+<tr><th>Hakuba Norikura Onsen Snow Resort</th><td>07:48</td><td>08:08</td><td>08:28</td><td>08:48</td><td>08:58</td><td>09:08</td><td>09:13</td><td>09:28</td><td>—</td><td>09:48</td><td>09:58</td><td>—</td><td>10:38</td><td>—</td><td>11:38</td><td>—</td><td>12:38</td><td>—</td><td>13:38</td><td>—</td><td>14:08</td><td>14:38</td><td>—</td><td>15:38</td><td>—</td><td>16:38</td><td>16:58</td><td>—</td><td>17:18</td><td>17:48</td><td>—</td></tr>
+<tr><th>Satomi</th><td>07:51</td><td>08:11</td><td>08:31</td><td>08:51</td><td>09:01</td><td>09:11</td><td>09:16</td><td>09:31</td><td>—</td><td>09:51</td><td>10:01</td><td>—</td><td>10:41</td><td>—</td><td>11:41</td><td>—</td><td>12:41</td><td>—</td><td>13:41</td><td>—</td><td>14:11</td><td>14:41</td><td>—</td><td>15:41</td><td>—</td><td>16:41</td><td>17:01</td><td>—</td><td>17:21</td><td>17:51</td><td>—</td></tr>
+<tr><th>Hakuba Cortina Snow Resort</th><td>07:58</td><td>08:18</td><td>08:38</td><td>08:58</td><td>09:08</td><td>09:18</td><td>09:23</td><td>09:38</td><td>—</td><td>09:58</td><td>10:08</td><td>—</td><td>10:48</td><td>—</td><td>11:48</td><td>—</td><td>12:48</td><td>—</td><td>13:48</td><td>—</td><td>14:18</td><td>14:48</td><td>—</td><td>15:48</td><td>—</td><td>16:48</td><td>17:08</td><td>—</td><td>17:28</td><td>17:58</td><td>—</td></tr>
+</tbody></table></div>
+<h4>N — Bound for Hakuba Norikura Onsen Snow Resort</h4>
+<p>Runs 2026/12/26～2027/2/28, free. </p>
+<div class="ttscroll"><table><thead><tr><th>N1</th><th>1</th><th>2</th></tr></thead><tbody>
+<tr><th>La Vigne Hakuba North Parking</th><td>08:15</td><td>09:15</td></tr>
+<tr><th>Misorano Rotary</th><td>08:20</td><td>09:20</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>08:25</td><td>09:25</td></tr>
+<tr><th>Hakuba Norikura Onsen Snow Resort</th><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>N1</th><th>1</th></tr></thead><tbody>
+<tr><th>Hakuba Norikura Onsen Snow Resort</th><td>15:30</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>—</td></tr>
+<tr><th>Misorano Rotary</th><td>—</td></tr>
+<tr><th>La Vigne Hakuba North Parking</th><td>—</td></tr>
+</tbody></table></div>
+<h4>T — Bound for Tsugaike Mountain Resort</h4>
+<p>Runs 2026/12/18～2027/3/28, free. </p>
+<div class="ttscroll"><table><thead><tr><th>T1</th><th>1</th><th>2</th></tr></thead><tbody>
+<tr><th>Ryusei Kaen</th><td>07:45</td><td>10:03</td></tr>
+<tr><th>Alpine Chalets Hakuba</th><td>07:48</td><td>10:10</td></tr>
+<tr><th>La Vigne Hakuba North Parking</th><td>07:55</td><td>10:15</td></tr>
+<tr><th>Misorano Rotary</th><td>08:00</td><td>10:18</td></tr>
+<tr><th>Echoland Main Str.</th><td>08:03</td><td>10:20</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>08:08</td><td>10:25</td></tr>
+<tr><th>Sierra Resort Hotel Hakuba</th><td>08:20</td><td>10:37</td></tr>
+<tr><th>Tsugaike Gondola Lift</th><td>08:30</td><td>10:47</td></tr>
+<tr><th>Kanenonaruoka Slope</th><td>08:35</td><td>10:52</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>T1</th><th>1</th><th>2</th></tr></thead><tbody>
+<tr><th>Kanenonaruoka Slope</th><td>14:00</td><td>16:00</td></tr>
+<tr><th>Tsugaike Gondola Lift</th><td>14:05</td><td>16:05</td></tr>
+<tr><th>Sierra Resort Hotel Hakuba</th><td>14:15</td><td>16:15</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>14:25</td><td>16:25</td></tr>
+<tr><th>Echoland Main Str.</th><td>14:30</td><td>16:30</td></tr>
+<tr><th>Misorano Rotary</th><td>14:32</td><td>16:32</td></tr>
+<tr><th>La Vigne Hakuba North Parking</th><td>14:35</td><td>16:35</td></tr>
+<tr><th>Alpine Chalets Hakuba</th><td>14:40</td><td>16:40</td></tr>
+<tr><th>Ryusei Kaen</th><td>14:43</td><td>16:43</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>T2</th><th>1</th></tr></thead><tbody>
+<tr><th>Happo Gondola Lift</th><td>09:00</td></tr>
+<tr><th>Hakuba Mominoki Hotel</th><td>09:03</td></tr>
+<tr><th>Hakuba Tokyu Hotel</th><td>09:05</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>09:10</td></tr>
+<tr><th>Sierra Resort Hotel Hakuba</th><td>09:20</td></tr>
+<tr><th>Tsugaike Gondola Lift</th><td>09:30</td></tr>
+<tr><th>Kanenonaruoka Slope</th><td>09:35</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>T2</th><th>1</th></tr></thead><tbody>
+<tr><th>Kanenonaruoka Slope</th><td>15:00</td></tr>
+<tr><th>Tsugaike Gondola Lift</th><td>15:05</td></tr>
+<tr><th>Sierra Resort Hotel Hakuba</th><td>15:15</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>15:25</td></tr>
+<tr><th>Hakuba Tokyu Hotel</th><td>15:30</td></tr>
+<tr><th>Hakuba Mominoki Hotel</th><td>15:32</td></tr>
+<tr><th>Happo Gondola Lift</th><td>15:35</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>T3</th><th>1</th><th>2</th></tr></thead><tbody>
+<tr><th>Happo Sakka Slope</th><td>08:00</td><td>09:30</td></tr>
+<tr><th>La Naige</th><td>08:05</td><td>09:35</td></tr>
+<tr><th>Hakuba Mominoki Hotel</th><td>08:10</td><td>09:40</td></tr>
+<tr><th>Hakuba Tokyu Hotel</th><td>08:15</td><td>09:45</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>08:25</td><td>10:00</td></tr>
+<tr><th>Sierra Resort Hotel Hakuba</th><td>08:40</td><td>10:15</td></tr>
+<tr><th>Tsugaike Gondola Lift</th><td>08:45</td><td>10:20</td></tr>
+<tr><th>Kanenonaruoka Slope</th><td>08:47</td><td>10:22</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>T3</th><th>1</th><th>2</th></tr></thead><tbody>
+<tr><th>Kanenonaruoka Slope</th><td>14:45</td><td>16:15</td></tr>
+<tr><th>Tsugaike Gondola Lift</th><td>14:50</td><td>16:20</td></tr>
+<tr><th>Sierra Resort Hotel Hakuba</th><td>15:05</td><td>16:25</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>15:20</td><td>16:40</td></tr>
+<tr><th>Hakuba Tokyu Hotel</th><td>15:30</td><td>16:50</td></tr>
+<tr><th>Hakuba Mominoki Hotel</th><td>15:35</td><td>16:55</td></tr>
+<tr><th>La Naige</th><td>15:40</td><td>17:00</td></tr>
+<tr><th>Happo Sakka Slope</th><td>15:45</td><td>17:05</td></tr>
+</tbody></table></div>
+<h4>E — Bound for Hakuba Iwatake Snow Field &amp; Hakuba Happo-One Snow Resort</h4>
+<p>Runs 2026/12/18～2027/3/28, free. </p>
+<div class="ttscroll"><table><thead><tr><th>E1</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>La Vigne Hakuba North Parking</th><td>07:55</td><td>08:55</td><td>09:55</td></tr>
+<tr><th>Misorano Rotary</th><td>08:00</td><td>09:00</td><td>10:00</td></tr>
+<tr><th>Echoland Main Str.</th><td>08:01</td><td>09:01</td><td>10:01</td></tr>
+<tr><th>Snowlines Lodge</th><td>08:04</td><td>09:04</td><td>10:04</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>08:09</td><td>09:09</td><td>10:09</td></tr>
+<tr><th>Hakuba Iwatake Snow Field</th><td>08:22</td><td>09:22</td><td>10:22</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>E1</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Hakuba Iwatake Snow Field</th><td>14:15</td><td>15:15</td><td>16:15</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>14:28</td><td>15:28</td><td>16:28</td></tr>
+<tr><th>Snowlines Lodge</th><td>14:32</td><td>15:32</td><td>16:32</td></tr>
+<tr><th>Echoland Main Str.</th><td>14:37</td><td>15:37</td><td>16:37</td></tr>
+<tr><th>Misorano Rotary</th><td>14:36</td><td>15:36</td><td>16:36</td></tr>
+<tr><th>La Vigne Hakuba North Parking</th><td>14:34</td><td>15:34</td><td>16:34</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>E2</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Courtyard By Marriott Hakuba</th><td>07:50</td><td>08:50</td><td>09:50</td></tr>
+<tr><th>Hotel Oak Forest</th><td>07:55</td><td>08:55</td><td>09:55</td></tr>
+<tr><th>Pension Minamijujisei</th><td>08:00</td><td>09:00</td><td>10:00</td></tr>
+<tr><th>Traumerei</th><td>08:00</td><td>09:00</td><td>10:00</td></tr>
+<tr><th>Ryusei Kaen</th><td>08:04</td><td>09:04</td><td>10:04</td></tr>
+<tr><th>Alpine Chalets Hakuba</th><td>08:08</td><td>09:08</td><td>10:08</td></tr>
+<tr><th>Shirouma Pal House</th><td>08:11</td><td>09:11</td><td>10:11</td></tr>
+<tr><th>Hotel Hakuba</th><td>08:14</td><td>09:14</td><td>10:14</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>08:19</td><td>09:19</td><td>10:19</td></tr>
+<tr><th>Hakuba Iwatake Snow Field</th><td>08:32</td><td>09:32</td><td>10:32</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>E2</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Hakuba Iwatake Snow Field</th><td>14:10</td><td>15:10</td><td>16:10</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>14:23</td><td>15:23</td><td>16:23</td></tr>
+<tr><th>Hotel Hakuba</th><td>14:28</td><td>15:28</td><td>16:28</td></tr>
+<tr><th>Shirouma Pal House</th><td>14:31</td><td>15:31</td><td>16:31</td></tr>
+<tr><th>Alpine Chalets Hakuba</th><td>14:34</td><td>15:34</td><td>16:34</td></tr>
+<tr><th>Ryusei Kaen</th><td>14:38</td><td>15:38</td><td>16:38</td></tr>
+<tr><th>Traumerei</th><td>14:42</td><td>15:42</td><td>16:42</td></tr>
+<tr><th>Pension Minamijujisei</th><td>14:42</td><td>15:42</td><td>16:42</td></tr>
+<tr><th>Hotel Oak Forest</th><td>14:47</td><td>15:47</td><td>16:47</td></tr>
+<tr><th>Courtyard By Marriott Hakuba</th><td>14:49</td><td>15:49</td><td>16:49</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>E3</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Hakuba Highland Hotel</th><td>08:05</td><td>09:05</td><td>10:05</td></tr>
+<tr><th>JR Hakuba Sta.</th><td>08:13</td><td>09:13</td><td>10:13</td></tr>
+<tr><th>Hotel Hakuba</th><td>08:18</td><td>09:18</td><td>10:18</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>08:23</td><td>09:23</td><td>10:23</td></tr>
+<tr><th>Hakuba Iwatake Snow Field</th><td>08:36</td><td>09:36</td><td>10:36</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>E3</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Hakuba Iwatake Snow Field</th><td>14:00</td><td>15:00</td><td>16:00</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>14:13</td><td>15:13</td><td>16:13</td></tr>
+<tr><th>Hotel Hakuba</th><td>14:18</td><td>15:18</td><td>16:18</td></tr>
+<tr><th>JR Hakuba Sta.</th><td>14:23</td><td>15:23</td><td>16:23</td></tr>
+<tr><th>Hakuba Highland Hotel</th><td>14:31</td><td>15:31</td><td>16:31</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>E4</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Hakuba Iwatake Snow Field</th><td>08:00</td><td>09:10</td><td>10:00</td></tr>
+<tr><th>Kirikubo Ent.</th><td>08:01</td><td>09:11</td><td>10:01</td></tr>
+<tr><th>Shinden Kouminkan</th><td>08:04</td><td>09:14</td><td>10:04</td></tr>
+<tr><th>The Gakusui</th><td>08:05</td><td>09:15</td><td>10:05</td></tr>
+<tr><th>Happo Gondola Lift</th><td>08:15</td><td>09:25</td><td>10:15</td></tr>
+<tr><th>Hakuba Mominoki Hotel</th><td>08:17</td><td>09:27</td><td>10:17</td></tr>
+<tr><th>Hakuba Tokyu Hotel</th><td>08:18</td><td>09:28</td><td>10:18</td></tr>
+<tr><th>Hakuba Iwatake Snow Field</th><td>08:25</td><td>09:35</td><td>10:25</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>E4</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Hakuba Iwatake Snow Field</th><td>14:00</td><td>—</td><td>16:00</td></tr>
+<tr><th>Hakuba Tokyu Hotel</th><td>14:07</td><td>—</td><td>16:07</td></tr>
+<tr><th>Hakuba Mominoki Hotel</th><td>14:08</td><td>—</td><td>16:08</td></tr>
+<tr><th>Happo Gondola Lift</th><td>14:15</td><td>15:20</td><td>16:15</td></tr>
+<tr><th>The Gakusui</th><td>14:23</td><td>15:28</td><td>16:23</td></tr>
+<tr><th>Shinden Kouminkan</th><td>14:24</td><td>15:29</td><td>16:24</td></tr>
+<tr><th>Kirikubo Ent.</th><td>14:27</td><td>15:32</td><td>16:27</td></tr>
+<tr><th>Hakuba Iwatake Snow Field</th><td>14:28</td><td>15:33</td><td>16:28</td></tr>
+</tbody></table></div>
+<h4>I — Bound for Hakuba Iwatake Snow Field</h4>
+<p>Runs 2026/12/18～2027/3/28, free. </p>
+<div class="ttscroll"><table><thead><tr><th>I1</th><th>1</th></tr></thead><tbody>
+<tr><th>Happo Sakka Slope</th><td>08:55</td></tr>
+<tr><th>La Naige</th><td>08:57</td></tr>
+<tr><th>Gakuto Villas</th><td>08:58</td></tr>
+<tr><th>Hakuba Iwatake Snow Field</th><td>09:05</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>I1</th><th>1</th></tr></thead><tbody>
+<tr><th>Hakuba Iwatake Snow Field</th><td>15:00</td></tr>
+<tr><th>Gakuto Villas</th><td>15:07</td></tr>
+<tr><th>La Naige</th><td>15:08</td></tr>
+<tr><th>Happo Sakka Slope</th><td>15:10</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>I2</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>Tsugaike Gondola Lift</th><td>07:50</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Iwatake Snow Field</th><td>08:05</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>08:30</td><td>09:30</td><td>10:30</td><td>11:05</td></tr>
+<tr><th>Hakuba Iwatake Snow Field</th><td>08:45</td><td>09:45</td><td>10:45</td><td>11:20</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>I2</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>Hakuba Iwatake Snow Field</th><td>14:25</td><td>14:55</td><td>15:35</td><td>16:20</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>14:40</td><td>15:10</td><td>15:50</td><td>16:35</td></tr>
+<tr><th>Hakuba Iwatake Snow Field</th><td>—</td><td>—</td><td>—</td><td>16:50</td></tr>
+<tr><th>Tsugaike Gondola Lift</th><td>—</td><td>—</td><td>—</td><td>17:05</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>I3</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Hakuba Iwatake Snow Field</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hotel Keyakino-ki</th><td>—</td><td>09:00</td><td>10:00</td></tr>
+<tr><th>Rakuten STAY VILLA Hakuba</th><td>—</td><td>09:01</td><td>10:01</td></tr>
+<tr><th>The Gakusui</th><td>08:10</td><td>09:08</td><td>10:08</td></tr>
+<tr><th>Suisha Goya</th><td>08:11</td><td>09:09</td><td>10:09</td></tr>
+<tr><th>Shinden Kouminkan</th><td>08:12</td><td>09:10</td><td>10:10</td></tr>
+<tr><th>High Village Hakuba</th><td>08:13</td><td>09:11</td><td>10:11</td></tr>
+<tr><th>Hakuba Iwatake Snow Field</th><td>08:16</td><td>09:14</td><td>10:14</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>I3</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>
+<tr><th>Hakuba Iwatake Snow Field</th><td>13:30</td><td>14:30</td><td>15:05</td><td>15:40</td><td>16:15</td></tr>
+<tr><th>High Village Hakuba</th><td>13:33</td><td>14:33</td><td>15:08</td><td>15:43</td><td>16:18</td></tr>
+<tr><th>Shinden Kouminkan</th><td>13:34</td><td>14:34</td><td>15:09</td><td>15:44</td><td>16:19</td></tr>
+<tr><th>Suisha Goya</th><td>13:35</td><td>14:35</td><td>15:10</td><td>15:45</td><td>16:20</td></tr>
+<tr><th>The Gakusui</th><td>13:36</td><td>14:36</td><td>15:11</td><td>15:46</td><td>16:21</td></tr>
+<tr><th>Rakuten STAY VILLA Hakuba</th><td>13:44</td><td>14:44</td><td>15:19</td><td>15:54</td><td>16:29</td></tr>
+<tr><th>Hotel Keyakino-ki</th><td>13:43</td><td>14:43</td><td>15:18</td><td>15:53</td><td>16:28</td></tr>
+<tr><th>Hakuba Iwatake Snow Field</th><td>13:51</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<h4>H — Bound for Hakuba Happo-One Snow Resort</h4>
+<p>Runs 2026/12/19～2027/3/28, free. </p>
+<div class="ttscroll"><table><thead><tr><th>H1</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody>
+<tr><th>Hakuba Happo Bus Terminal</th><td>08:00</td><td>09:00</td><td>10:00</td><td>11:00</td><td>12:00</td><td>13:00</td><td>14:00</td><td>15:00</td><td>16:00</td><td>16:30</td></tr>
+<tr><th>Mount</th><td>08:01</td><td>09:01</td><td>10:01</td><td>11:01</td><td>12:01</td><td>13:01</td><td>14:01</td><td>15:01</td><td>16:01</td><td>16:31</td></tr>
+<tr><th>Happo No.3 Parking</th><td>08:03</td><td>09:03</td><td>10:03</td><td>11:03</td><td>12:03</td><td>13:03</td><td>14:03</td><td>15:03</td><td>16:03</td><td>16:33</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>08:06</td><td>09:06</td><td>10:06</td><td>11:06</td><td>12:06</td><td>13:06</td><td>14:06</td><td>15:06</td><td>16:06</td><td>16:36</td></tr>
+<tr><th>Happo Gondola Lift</th><td>08:11</td><td>09:11</td><td>10:11</td><td>11:11</td><td>12:11</td><td>13:11</td><td>14:11</td><td>15:11</td><td>16:11</td><td>16:41</td></tr>
+<tr><th>Happo Kokusai Slope Evergreen</th><td>08:13</td><td>09:13</td><td>10:13</td><td>11:13</td><td>12:13</td><td>13:13</td><td>14:13</td><td>15:13</td><td>16:13</td><td>16:43</td></tr>
+<tr><th>Hakuba Mominoki Hotel</th><td>08:15</td><td>09:15</td><td>10:15</td><td>11:15</td><td>12:15</td><td>13:15</td><td>14:15</td><td>15:15</td><td>16:15</td><td>16:45</td></tr>
+<tr><th>Hakuba Tokyu Hotel</th><td>08:17</td><td>09:17</td><td>10:17</td><td>11:17</td><td>12:17</td><td>13:17</td><td>14:17</td><td>15:17</td><td>16:17</td><td>16:47</td></tr>
+<tr><th>Gakuto Villas</th><td>08:18</td><td>09:18</td><td>10:18</td><td>11:18</td><td>12:18</td><td>13:18</td><td>14:18</td><td>15:18</td><td>16:18</td><td>16:48</td></tr>
+<tr><th>SPICY Rentals Wadano,upper side</th><td>08:19</td><td>09:19</td><td>10:19</td><td>11:19</td><td>12:19</td><td>13:19</td><td>14:19</td><td>15:19</td><td>16:19</td><td>16:49</td></tr>
+<tr><th>Happo Sakka Slope</th><td>08:21</td><td>09:21</td><td>10:21</td><td>11:21</td><td>12:21</td><td>13:21</td><td>14:21</td><td>15:21</td><td>16:21</td><td>16:51</td></tr>
+<tr><th>Mount</th><td>08:25</td><td>09:25</td><td>10:25</td><td>11:25</td><td>12:25</td><td>13:25</td><td>14:25</td><td>15:25</td><td>16:25</td><td>16:55</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>08:27</td><td>09:27</td><td>10:27</td><td>11:27</td><td>12:27</td><td>13:27</td><td>14:27</td><td>15:27</td><td>16:27</td><td>16:57</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>H2</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody>
+<tr><th>Hakuba Happo Bus Terminal</th><td>08:00</td><td>09:00</td><td>10:00</td><td>11:00</td><td>12:00</td><td>13:00</td><td>14:00</td><td>15:00</td><td>16:00</td><td>16:30</td></tr>
+<tr><th>Mount</th><td>08:01</td><td>09:01</td><td>10:01</td><td>11:01</td><td>12:01</td><td>13:01</td><td>14:01</td><td>15:01</td><td>16:01</td><td>16:31</td></tr>
+<tr><th>Happo Sakka Slope</th><td>08:06</td><td>09:06</td><td>10:06</td><td>11:06</td><td>12:06</td><td>13:06</td><td>14:06</td><td>15:06</td><td>16:06</td><td>16:36</td></tr>
+<tr><th>SPICY Rentals Wadano,upper side</th><td>08:08</td><td>09:08</td><td>10:08</td><td>11:08</td><td>12:08</td><td>13:08</td><td>14:08</td><td>15:08</td><td>16:08</td><td>16:38</td></tr>
+<tr><th>Gakuto Villas</th><td>08:10</td><td>09:10</td><td>10:10</td><td>11:10</td><td>12:10</td><td>13:10</td><td>14:10</td><td>15:10</td><td>16:10</td><td>16:40</td></tr>
+<tr><th>Hakuba Tokyu Hotel</th><td>08:12</td><td>09:12</td><td>10:12</td><td>11:12</td><td>12:12</td><td>13:12</td><td>14:12</td><td>15:12</td><td>16:12</td><td>16:42</td></tr>
+<tr><th>Hakuba Mominoki Hotel</th><td>08:14</td><td>09:14</td><td>10:14</td><td>11:14</td><td>12:14</td><td>13:14</td><td>14:14</td><td>15:14</td><td>16:14</td><td>16:44</td></tr>
+<tr><th>Happo Kokusai Slope Evergreen</th><td>08:15</td><td>09:15</td><td>10:15</td><td>11:15</td><td>12:15</td><td>13:15</td><td>14:15</td><td>15:15</td><td>16:15</td><td>16:45</td></tr>
+<tr><th>Happo Gondola Lift</th><td>08:17</td><td>09:17</td><td>10:17</td><td>11:17</td><td>12:17</td><td>13:17</td><td>14:17</td><td>15:17</td><td>16:17</td><td>16:47</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>08:27</td><td>09:27</td><td>10:27</td><td>11:27</td><td>12:27</td><td>13:27</td><td>14:27</td><td>15:27</td><td>16:27</td><td>16:57</td></tr>
+<tr><th>Happo No.3 Parking</th><td>08:30</td><td>09:30</td><td>10:30</td><td>11:30</td><td>12:30</td><td>13:30</td><td>14:30</td><td>15:30</td><td>16:30</td><td>17:00</td></tr>
+<tr><th>Mount</th><td>08:32</td><td>09:32</td><td>10:32</td><td>11:32</td><td>12:32</td><td>13:32</td><td>14:32</td><td>15:32</td><td>16:32</td><td>17:02</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>08:33</td><td>09:33</td><td>10:33</td><td>11:33</td><td>12:33</td><td>13:33</td><td>14:33</td><td>15:33</td><td>16:33</td><td>17:03</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>H3</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>
+<tr><th>Hotel Oak Forest</th><td>08:20</td><td>09:10</td><td>10:00</td><td>10:50</td><td>13:34</td></tr>
+<tr><th>Skala Inn</th><td>08:21</td><td>09:11</td><td>10:01</td><td>10:51</td><td>13:35</td></tr>
+<tr><th>Courtyard By Marriott Hakuba</th><td>08:22</td><td>09:12</td><td>10:02</td><td>10:52</td><td>13:36</td></tr>
+<tr><th>La Vigne Hakuba North Parking</th><td>08:27</td><td>09:17</td><td>10:07</td><td>10:57</td><td>13:41</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>08:37</td><td>09:27</td><td>10:17</td><td>11:07</td><td>13:51</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>08:43</td><td>09:33</td><td>10:23</td><td>11:13</td><td>13:57</td></tr>
+<tr><th>Happo Sakka Slope</th><td>08:53</td><td>09:43</td><td>10:33</td><td>11:23</td><td>14:07</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>H3</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>
+<tr><th>Happo Sakka Slope</th><td>13:00</td><td>14:15</td><td>15:05</td><td>15:55</td><td>16:45</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>13:08</td><td>14:23</td><td>15:13</td><td>16:03</td><td>16:53</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>13:13</td><td>14:28</td><td>15:18</td><td>16:08</td><td>16:58</td></tr>
+<tr><th>La Vigne Hakuba North Parking</th><td>13:24</td><td>14:39</td><td>15:29</td><td>16:19</td><td>17:09</td></tr>
+<tr><th>Courtyard By Marriott Hakuba</th><td>13:36</td><td>14:51</td><td>15:41</td><td>16:31</td><td>17:21</td></tr>
+<tr><th>Skala Inn</th><td>13:35</td><td>14:50</td><td>15:40</td><td>16:30</td><td>17:20</td></tr>
+<tr><th>Hotel Oak Forest</th><td>13:34</td><td>14:49</td><td>15:39</td><td>16:29</td><td>17:19</td></tr>
+</tbody></table></div>
+<h4>R — Bound for White Resort HAKUBA SANOSAKA &amp; Kashimayari Ski Resort Family Park</h4>
+<p>Runs 2026/12/19～2027/3/22, free. </p>
+<div class="ttscroll"><table><thead><tr><th>R1</th><th>1</th><th>2</th></tr></thead><tbody>
+<tr><th>Pension Minamijujisei</th><td>07:55</td><td>09:40</td></tr>
+<tr><th>Hakuba Amber Resort by Jade Villa</th><td>07:57</td><td>09:42</td></tr>
+<tr><th>Hotel Oak Forest</th><td>08:05</td><td>09:50</td></tr>
+<tr><th>Courtyard By Marriott Hakuba</th><td>08:07</td><td>09:52</td></tr>
+<tr><th>Misorano Rotary</th><td>08:10</td><td>09:55</td></tr>
+<tr><th>Seven Eleven</th><td>08:20</td><td>10:05</td></tr>
+<tr><th>White Resort HAKUBA SANOSAKA</th><td>08:38</td><td>10:23</td></tr>
+<tr><th>Kashimayari Ski Resort Family Park (Nakatsuna Slope)</th><td>08:55</td><td>10:40</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>R1</th><th>1</th><th>2</th></tr></thead><tbody>
+<tr><th>Kashimayari Ski Resort Family Park (Nakatsuna Slope)</th><td>14:30</td><td>16:20</td></tr>
+<tr><th>White Resort HAKUBA SANOSAKA</th><td>14:45</td><td>16:40</td></tr>
+<tr><th>Seven Eleven</th><td>15:02</td><td>16:58</td></tr>
+<tr><th>Misorano Rotary</th><td>15:27</td><td>17:20</td></tr>
+<tr><th>Courtyard By Marriott Hakuba</th><td>15:24</td><td>17:17</td></tr>
+<tr><th>Hotel Oak Forest</th><td>15:16</td><td>17:12</td></tr>
+<tr><th>Hakuba Amber Resort by Jade Villa</th><td>15:11</td><td>17:07</td></tr>
+<tr><th>Pension Minamijujisei</th><td>15:08</td><td>17:04</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>R2</th><th>1</th><th>2</th></tr></thead><tbody>
+<tr><th>Hakuba Highland Hotel</th><td>07:50</td><td>09:40</td></tr>
+<tr><th>Hotel Hakuba</th><td>08:05</td><td>09:55</td></tr>
+<tr><th>Minamiya</th><td>08:10</td><td>10:00</td></tr>
+<tr><th>Hotel La Vigne Hakuba</th><td>08:14</td><td>10:04</td></tr>
+<tr><th>Traumerei</th><td>08:18</td><td>10:08</td></tr>
+<tr><th>Jade Chalet</th><td>08:21</td><td>10:11</td></tr>
+<tr><th>White Resort HAKUBA SANOSAKA</th><td>08:40</td><td>10:30</td></tr>
+<tr><th>Kashimayari Ski Resort Family Park (Nakatsuna Slope)</th><td>08:50</td><td>10:50</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>R2</th><th>1</th><th>2</th></tr></thead><tbody>
+<tr><th>Kashimayari Ski Resort Family Park (Nakatsuna Slope)</th><td>14:30</td><td>16:20</td></tr>
+<tr><th>White Resort HAKUBA SANOSAKA</th><td>14:45</td><td>16:40</td></tr>
+<tr><th>Jade Chalet</th><td>15:05</td><td>17:00</td></tr>
+<tr><th>Traumerei</th><td>15:07</td><td>17:02</td></tr>
+<tr><th>Hotel La Vigne Hakuba</th><td>15:10</td><td>17:05</td></tr>
+<tr><th>Minamiya</th><td>15:15</td><td>17:10</td></tr>
+<tr><th>Hotel Hakuba</th><td>15:20</td><td>17:15</td></tr>
+<tr><th>Hakuba Highland Hotel</th><td>15:35</td><td>17:30</td></tr>
+</tbody></table></div>
+<h4>F — Bound for Hakuba47 Mountain Resort</h4>
+<p>Runs 2026/12/19～2027/3/31, free. </p>
+<div class="ttscroll"><table><thead><tr><th>F1</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>Hotel Oak Forest</th><td>08:00</td><td>09:00</td><td>10:30</td><td>13:30</td></tr>
+<tr><th>Goryu Hon-dorinishi</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Pension Minamijujisei</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Meteor</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Inn Bloom Parking</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Alpine Chalets Hakuba</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba47 Mountain Resort</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>F1</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>Hakuba47 Mountain Resort</th><td>13:00</td><td>14:50</td><td>15:50</td><td>16:50</td></tr>
+<tr><th>Alpine Chalets Hakuba</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Inn Bloom Parking</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Meteor</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Pension Minamijujisei</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Goryu Hon-dorinishi</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hotel Oak Forest</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>F2</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>Skala Inn</th><td>08:00</td><td>09:00</td><td>10:30</td><td>13:30</td></tr>
+<tr><th>Courtyard By Marriott Hakuba</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Misorano Rotary</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Seven Eleven</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba47 Ent.</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba47 Mountain Resort</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>F2</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>Hakuba47 Mountain Resort</th><td>13:00</td><td>14:50</td><td>15:50</td><td>16:50</td></tr>
+<tr><th>Hakuba47 Ent.</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Seven Eleven</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Misorano Rotary</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Courtyard By Marriott Hakuba</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Skala Inn</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>F3</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>Shirouma Pal House</th><td>08:00</td><td>09:00</td><td>10:30</td><td>13:30</td></tr>
+<tr><th>Hotel Hakuba</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Minamiya</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>La Vigne Hakuba North Parking</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Traumerei</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Cultured</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba47 Mountain Resort</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>F3</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>Hakuba47 Mountain Resort</th><td>13:00</td><td>14:50</td><td>15:50</td><td>16:50</td></tr>
+<tr><th>Cultured</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Traumerei</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>La Vigne Hakuba North Parking</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Minamiya</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hotel Hakuba</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Shirouma Pal House</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>F4</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>Lion Café</th><td>08:15</td><td>09:15</td><td>10:45</td><td>13:30</td></tr>
+<tr><th>The Happo</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Yamano Hotel</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Happo No.3 Parking B</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Panorama Hotel</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba47 Mountain Resort</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>F4</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>Hakuba47 Mountain Resort</th><td>13:00</td><td>14:50</td><td>15:50</td><td>16:50</td></tr>
+<tr><th>Panorama Hotel</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Happo No.3 Parking B</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Yamano Hotel</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>The Happo</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Lion Café</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>F5</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>Koharu Resort Hotel &amp; Suites</th><td>08:15</td><td>09:15</td><td>10:45</td><td>13:30</td></tr>
+<tr><th>La Naige</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Gakuto Villas</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Mominoki Hotel</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Tokyu Hotel</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Wadano Gateway</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hotel Ogiya</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba47 Mountain Resort</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>F5</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>Hakuba47 Mountain Resort</th><td>13:00</td><td>14:50</td><td>15:50</td><td>16:50</td></tr>
+<tr><th>Hotel Ogiya</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Wadano Gateway</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Tokyu Hotel</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Mominoki Hotel</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Gakuto Villas</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>La Naige</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Koharu Resort Hotel &amp; Suites</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>F6</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Hakuba Highland Hotel</th><td>08:15</td><td>09:15</td><td>—</td></tr>
+<tr><th>JR Hakuba Sta.</th><td>—</td><td>—</td><td>12:00</td></tr>
+<tr><th>Hotel Keyakino-ki</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Double Black Hotel</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba47 Mountain Resort</th><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>F6</th><th>1</th><th>2</th></tr></thead><tbody>
+<tr><th>Hakuba47 Mountain Resort</th><td>14:50</td><td>15:50</td></tr>
+<tr><th>Double Black Hotel</th><td>—</td><td>—</td></tr>
+<tr><th>Hotel Keyakino-ki</th><td>—</td><td>—</td></tr>
+<tr><th>JR Hakuba Sta.</th><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Highland Hotel</th><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<h4>G — Bound for ABLE Hakuba GORYU</h4>
+<p>Runs 2026/12/19～2027/3/31, free. </p>
+<div class="ttscroll"><table><thead><tr><th>G1</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Hakuba Highland Hotel</th><td>08:00</td><td>09:00</td><td>10:00</td></tr>
+<tr><th>Hotel Hakuba</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Kanemaru</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Kitaharakan</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>JR Kamishiro Sta.</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Goryu Bus Stop</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Goryu No.7 Parking</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Forest Ent.</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G1</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>13:45</td><td>15:00</td><td>16:00</td><td>17:10</td></tr>
+<tr><th>Hakuba Forest Ent.</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Goryu No.7 Parking</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Goryu Bus Stop</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>JR Kamishiro Sta.</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Kitaharakan</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Kanemaru</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hotel Hakuba</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Highland Hotel</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G2</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Hotel Oak Forest</th><td>08:00</td><td>09:00</td><td>10:00</td></tr>
+<tr><th>Skala Inn</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Courtyard By Marriott Hakuba</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Misorano Rotary</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Meteor</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Inn Bloom Parking</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G2</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>13:45</td><td>15:00</td><td>16:00</td><td>17:10</td></tr>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Inn Bloom Parking</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Meteor</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Misorano Rotary</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Courtyard By Marriott Hakuba</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Skala Inn</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hotel Oak Forest</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G3</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Hakuba Happo Bus Terminal</th><td>08:00</td><td>09:00</td><td>10:00</td></tr>
+<tr><th>Hakuba Mominoki Hotel</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Tokyu Hotel</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Seven Eleven</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G3</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>13:45</td><td>15:00</td><td>16:00</td><td>17:10</td></tr>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Seven Eleven</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Tokyu Hotel</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Mominoki Hotel</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G4</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Hotel Keyakino-ki</th><td>08:00</td><td>09:00</td><td>10:00</td></tr>
+<tr><th>Rakuten STAY VILLA Hakuba</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Lion Café</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Alpine Chalets Hakuba</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G4</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>13:45</td><td>15:00</td><td>16:00</td><td>17:10</td></tr>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Alpine Chalets Hakuba</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Lion Café</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Rakuten STAY VILLA Hakuba</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hotel Keyakino-ki</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G5</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Happo No.3 Parking B</th><td>08:00</td><td>09:00</td><td>10:00</td></tr>
+<tr><th>Panorama Hotel</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Minamiya</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>La Vigne Hakuba North Parking</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Traumerei</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G5</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>13:45</td><td>15:00</td><td>16:00</td><td>17:10</td></tr>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Traumerei</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>La Vigne Hakuba North Parking</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Minamiya</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Panorama Hotel</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Happo No.3 Parking B</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G6</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Pension Minamijujisei</th><td>08:00</td><td>09:00</td><td>10:00</td></tr>
+<tr><th>Goryu Hon-dorinishi</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Misorano Rotary</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Meteor</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Inn Bloom Parking</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Alpine Chalets Hakuba</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G6</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>13:45</td><td>15:00</td><td>16:00</td><td>17:05</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Alpine Chalets Hakuba</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Inn Bloom Parking</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Meteor</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Misorano Rotary</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Goryu Hon-dorinishi</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Pension Minamijujisei</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G7</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>Pals Inn Raicho</th><td>07:50</td><td>08:35</td><td>09:15</td><td>10:00</td></tr>
+<tr><th>Rantanrirun</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Bosco</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Cook</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hotel St. Malte</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Mont Blanc Hakuba</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Forest Ent.</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Nonnel</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G7</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>13:45</td><td>15:00</td><td>16:00</td><td>17:05</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Nonnel</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hakuba Forest Ent.</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Mont Blanc Hakuba</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Hotel St. Malte</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Cook</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Bosco</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Rantanrirun</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Pals Inn Raicho</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G8</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Koharu Resort Hotel &amp; Suites</th><td>08:00</td><td>09:00</td><td>10:00</td></tr>
+<tr><th>La Naige</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Gakuto Villas</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Minamiya</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>La Vigne Hakuba North Parking</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Juro Onsen</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G8</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>13:45</td><td>15:00</td><td>16:00</td><td>17:05</td></tr>
+<tr><th>Juro Onsen</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>La Vigne Hakuba North Parking</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Minamiya</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Gakuto Villas</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>La Naige</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Koharu Resort Hotel &amp; Suites</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G9</th><th>1</th><th>2</th></tr></thead><tbody>
+<tr><th>ANA Holiday Inn Resort Shinano Omachi Kuroyon</th><td>08:25</td><td>10:00</td></tr>
+<tr><th>Omachi Onsenkyo Ent.(Cafe Hinoki)</th><td>—</td><td>—</td></tr>
+<tr><th>Omachi Onsenkyo (Tateyama Prince Hotel Intersection)</th><td>—</td><td>—</td></tr>
+<tr><th>Alpine Route Hotel / Kanouya</th><td>—</td><td>—</td></tr>
+<tr><th>Kurobe View Hotel</th><td>—</td><td>—</td></tr>
+<tr><th>Kai Alps Hotel</th><td>—</td><td>—</td></tr>
+<tr><th>Ryokusuitei Keisui</th><td>—</td><td>—</td></tr>
+<tr><th>Kurobe Kanko Hotel</th><td>—</td><td>—</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>G9</th><th>1</th><th>2</th></tr></thead><tbody>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>15:00</td><td>16:40</td></tr>
+<tr><th>Kurobe Kanko Hotel</th><td>—</td><td>—</td></tr>
+<tr><th>Ryokusuitei Keisui</th><td>—</td><td>—</td></tr>
+<tr><th>Kai Alps Hotel</th><td>—</td><td>—</td></tr>
+<tr><th>Kurobe View Hotel</th><td>—</td><td>—</td></tr>
+<tr><th>Alpine Route Hotel / Kanouya</th><td>—</td><td>—</td></tr>
+<tr><th>Omachi Onsenkyo (Tateyama Prince Hotel Intersection)</th><td>—</td><td>—</td></tr>
+<tr><th>Omachi Onsenkyo Ent.(Cafe Hinoki)</th><td>—</td><td>—</td></tr>
+<tr><th>ANA Holiday Inn Resort Shinano Omachi Kuroyon</th><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<h4>L — Bound for ABLE Hakuba GORYU &amp; Hakuba47 Mountain Resort</h4>
+<p>Runs 2026/12/19～2027/3/31, free. </p>
+<div class="ttscroll"><table><thead><tr><th>L1</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr></thead><tbody>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>08:40</td><td>09:15</td><td>10:00</td><td>11:10</td><td>11:40</td><td>12:00</td><td>13:20</td><td>14:00</td><td>14:30</td><td>15:30</td><td>16:00</td></tr>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>08:45</td><td>09:20</td><td>10:05</td><td>11:15</td><td>11:45</td><td>12:05</td><td>13:25</td><td>14:05</td><td>14:35</td><td>15:35</td><td>16:05</td></tr>
+<tr><th>Hakuba47 Mountain Resort</th><td>08:50</td><td>09:25</td><td>10:10</td><td>—</td><td>—</td><td>12:10</td><td>—</td><td>—</td><td>14:40</td><td>15:40</td><td>16:10</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>L1</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead><tbody>
+<tr><th>Hakuba47 Mountain Resort</th><td>08:30</td><td>09:25</td><td>10:10</td><td>—</td><td>—</td><td>12:10</td><td>—</td><td>—</td><td>14:40</td><td>15:20</td><td>16:10</td><td>17:00</td></tr>
+<tr><th>ABLE Hakuba GORYU IIMORI</th><td>08:35</td><td>09:30</td><td>10:15</td><td>11:15</td><td>11:45</td><td>12:15</td><td>13:25</td><td>14:05</td><td>14:45</td><td>15:25</td><td>16:15</td><td>17:05</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>08:40</td><td>09:35</td><td>10:20</td><td>11:20</td><td>11:50</td><td>12:20</td><td>13:30</td><td>14:10</td><td>14:50</td><td>15:30</td><td>16:20</td><td>17:10</td></tr>
+</tbody></table></div>
+<h4>O — Bound for Kashimayari Ski Resort Family Park &amp; Jigatake Snow Resort</h4>
+<p>Runs 2026/12/12～2027/3/22, free. </p>
+<div class="ttscroll"><table><thead><tr><th>O1</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody>
+<tr><th>JR Shinano Omachi Sta.</th><td>07:15</td><td>08:30</td><td>09:30</td><td>—</td><td>11:30</td><td>—</td><td>15:30</td></tr>
+<tr><th>Yupuru Kizakiko</th><td>07:25</td><td>08:40</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ANA Holiday Inn Resort Shinano Omachi Kuroyon</th><td>—</td><td>08:55</td><td>09:50</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Kurobeji</th><td>07:30</td><td>09:00</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Yakushinoyu</th><td>07:32</td><td>09:02</td><td>09:55</td><td>10:48</td><td>11:48</td><td>12:48</td><td>15:48</td></tr>
+<tr><th>Omachi Onsenkyo</th><td>07:35</td><td>09:05</td><td>09:57</td><td>10:50</td><td>11:50</td><td>12:50</td><td>15:50</td></tr>
+<tr><th>Kai Alps Hotel</th><td>—</td><td>—</td><td>09:57</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Jigatake Snow Resort</th><td>07:45</td><td>09:15</td><td>10:05</td><td>11:00</td><td>12:00</td><td>13:00</td><td>16:00</td></tr>
+<tr><th>Kashimayari Ski Resort Family Park (Central Slope)</th><td>08:00</td><td>09:30</td><td>10:20</td><td>11:15</td><td>12:15</td><td>13:15</td><td>16:15</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>O1</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody>
+<tr><th>Kashimayari Ski Resort Family Park (Central Slope)</th><td>08:30</td><td>10:20</td><td>13:00</td><td>14:40</td><td>15:45</td><td>16:45</td></tr>
+<tr><th>Jigatake Snow Resort</th><td>—</td><td>10:35</td><td>13:15</td><td>14:55</td><td>16:00</td><td>17:00</td></tr>
+<tr><th>Kai Alps Hotel</th><td>—</td><td>—</td><td>—</td><td>15:05</td><td>—</td><td>—</td></tr>
+<tr><th>Omachi Onsenkyo</th><td>08:55</td><td>10:45</td><td>13:25</td><td>15:10</td><td>16:10</td><td>17:10</td></tr>
+<tr><th>Yakushinoyu</th><td>08:57</td><td>10:47</td><td>13:27</td><td>15:12</td><td>16:12</td><td>17:12</td></tr>
+<tr><th>Kurobeji</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>ANA Holiday Inn Resort Shinano Omachi Kuroyon</th><td>—</td><td>—</td><td>13:35</td><td>—</td><td>—</td><td>17:20</td></tr>
+<tr><th>Yupuru Kizakiko</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>17:30</td></tr>
+<tr><th>JR Shinano Omachi Sta.</th><td>09:10</td><td>11:00</td><td>13:55</td><td>15:30</td><td>—</td><td>17:40</td></tr>
+</tbody></table></div>
+<h4>GO — Omachi ↔ Hakuba Gurutto Bus (Omachi-Hakuba Community Ski Shuttle)</h4>
+<p>Runs 2026/12/26～2027/2/21, free. </p>
+<div class="ttscroll"><table><thead><tr><th>GO</th><th>1</th></tr></thead><tbody>
+<tr><th>JR Shinano Omachi Sta.</th><td>—</td></tr>
+<tr><th>ANA Holiday Inn Resort Shinano Omachi Kuroyon</th><td>08:30</td></tr>
+<tr><th>Omachi Onsenkyo (Tateyama Prince Hotel Intersection)</th><td>08:40</td></tr>
+<tr><th>Omachi Onsenkyo</th><td>08:45</td></tr>
+<tr><th>White Resort HAKUBA SANOSAKA</th><td>09:15</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>09:30</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>09:50</td></tr>
+<tr><th>Hakuba Iwatake Snow Field</th><td>10:05</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>GO</th><th>1</th></tr></thead><tbody>
+<tr><th>Hakuba Iwatake Snow Field</th><td>16:30</td></tr>
+<tr><th>Happo Nakiyama Slope</th><td>16:45</td></tr>
+<tr><th>ABLE Hakuba GORYU ESCAL PLAZA</th><td>17:05</td></tr>
+<tr><th>White Resort HAKUBA SANOSAKA</th><td>17:20</td></tr>
+<tr><th>Omachi Onsenkyo</th><td>17:50</td></tr>
+<tr><th>Omachi Onsenkyo (Tateyama Prince Hotel Intersection)</th><td>17:55</td></tr>
+<tr><th>ANA Holiday Inn Resort Shinano Omachi Kuroyon</th><td>18:05</td></tr>
+<tr><th>JR Shinano Omachi Sta.</th><td>18:30</td></tr>
+</tbody></table></div>
+<h4>KN — Otari ↔ Hakuba &quot;Konayuki&quot; Night Bus</h4>
+<p>Runs 2026/12/19～2027/2/21. Adults ¥500 / Children ¥250</p>
+<div class="ttscroll"><table><thead><tr><th>KN</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>Hakuba Happo Bus Terminal</th><td>17:35</td><td>19:32</td><td>21:30</td></tr>
+<tr><th>Ochikura Jizo-mae</th><td>17:45</td><td>19:42</td><td>21:40</td></tr>
+<tr><th>Tsugaike Ent. (Uchikawa Sports)</th><td>17:47</td><td>19:44</td><td>21:42</td></tr>
+<tr><th>Tsugaike Gondola Lift</th><td>17:49</td><td>19:46</td><td>21:44</td></tr>
+<tr><th>Hakuba Norikura Onsen Snow Resort</th><td>17:55</td><td>19:52</td><td>21:50</td></tr>
+<tr><th>Satomi</th><td>17:57</td><td>19:54</td><td>21:52</td></tr>
+<tr><th>Hakuba Cortina Snow Resort</th><td>18:05</td><td>20:02</td><td>22:00</td></tr>
+<tr><th>JR Minami Otari Sta.</th><td>18:21</td><td>20:18</td><td>—</td></tr>
+</tbody></table></div>
+<div class="ttscroll"><table><thead><tr><th>KN</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>JR Minami Otari Sta.</th><td>18:36</td><td>20:30</td><td>—</td></tr>
+<tr><th>Hakuba Cortina Snow Resort</th><td>18:52</td><td>20:46</td><td>22:10</td></tr>
+<tr><th>Satomi</th><td>19:00</td><td>20:54</td><td>22:18</td></tr>
+<tr><th>Hakuba Norikura Onsen Snow Resort</th><td>19:02</td><td>20:56</td><td>22:20</td></tr>
+<tr><th>Tsugaike Gondola Lift</th><td>19:08</td><td>21:02</td><td>22:26</td></tr>
+<tr><th>Tsugaike Ent. (Uchikawa Sports)</th><td>19:10</td><td>21:04</td><td>22:28</td></tr>
+<tr><th>Ochikura Jizo-mae</th><td>19:12</td><td>21:06</td><td>22:30</td></tr>
+<tr><th>Hakuba Happo Bus Terminal</th><td>19:22</td><td>21:16</td><td>22:40</td></tr>
+</tbody></table></div>
+<h4>HAS — Hakuba Après-ski Shuttle</h4>
+<p>Runs 2026/12/18～2027/2/28. Adult / Children ¥500 each</p>
+<p>Hakuba Happo Bus Terminal ⇄ Echoland (SPICY)：16:00–23:00, about every 10 min.</p>
+</details>
+<!-- STATIC:END -->
+</main>
+
+<footer class="foot">
+  <p data-i18n="disclaimer">* The timetable is for reference only. Delays may occur due to weather, road conditions or traffic. Please wait at each stop according to the scheduled time. Scan the Hakuba Valley QR code for real-time bus locations.</p>
+  <p class="src"><span data-i18n="source">Source: Hakuba Valley Shuttle Bus 2026-27 New Timetable (v2). Official notices take precedence.</span> <span data-i18n="updated">Timetable data last checked: 2026/12/11</span> <a class="srclink" href="https://www.hakubavalley.com/" target="_blank" rel="noopener" data-i18n="srcLink">Hakuba Valley official website ↗</a></p>
+  <p class="credit"><img src="../assets/logo.webp?v=270c35a0" width="69" height="30" alt=""><span class="credtxt"><b data-i18n="credit">About Us</b><span class="intro" data-i18n="intro">This free bus timetable search tool was created by Travel and Bread, a local travel company based in Nagano, Japan, to help visitors get around Hakuba more easily.</span><span class="intro" data-i18n="hope">We hope you enjoy your time in Hakuba!</span><span class="dev" data-i18n="dev">Developed by Travel and Bread</span></span><a class="about" href="https://travelandbread.com/" target="_blank" rel="noopener" data-i18n="about">More about Travel &amp; Bread →</a></p>
+</footer>
+
+<script src="../assets/data.js?v=0abacfde"></script>
+<script src="../assets/express.js?v=b1e7f3fc"></script>
+<script src="../assets/jamjam.js?v=4c034e29"></script>
+<script src="../assets/app.js?v=33c61649"></script>
+</body>
+</html>

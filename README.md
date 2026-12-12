@@ -22,13 +22,13 @@ https://bus.travelandbread.com — 免費的白馬交通查詢工具，中文 / 
 
 ## 網址參數
 
-`lang=zh|ja|en`、`tab=plan|lines|info|express`、`from`、`to`、`date`、`time`、`all=1`、`sort`、`line`、`sub`、`only=1`；長野⇄白馬：`exdir=down|up`、`exfrom`、`exto`、`exdate`、`extime`、`exall=1`、`exf=all|free|rsv|a|j`、`exsort=dep|arr|dur|fare`。網頁上的「複製查詢連結」會帶上目前所有條件。
+三種語言各有一頁：`/`（中文，也是 x-default）、`/ja/`、`/en/`，由 `tools/prerender.js` 產生，各有自己的 title、description、H1、canonical、hreflang 與文字版時刻表。`?lang=zh|ja|en` 仍可用，在正式網站會轉到對應頁面（單一檔案版則在頁內切換）。其他參數：`tab=plan|lines|info|express`、`from`、`to`、`date`、`time`、`all=1`、`sort`、`line`、`sub`、`only=1`；長野⇄白馬：`exdir=down|up`、`exfrom`、`exto`、`exdate`、`extime`、`exall=1`、`exf=all|free|rsv|a|j`、`exsort=dep|arr|dur|fare`。網頁上的「複製查詢連結」會帶上目前所有條件。
 
 ## 檔案
 
 | 檔案 | 內容 |
 |---|---|
-| `index.html` | 頁面、SEO 標籤、給搜尋引擎的純文字時刻表（由 `tools/prerender.js` 產生） |
+| `index.html`、`ja/index.html`、`en/index.html` | 中文、日文、英文頁面：SEO 標籤與文字版時刻表由 `tools/prerender.js` 產生（`ja/`、`en/` 不要手改） |
 | `assets/app.js` | 介面與查詢程式、三語文字 |
 | `assets/style.css` | 樣式 |
 | `assets/data.js` | 白馬谷接駁巴士資料（由 `tools/` 從官方 PDF 產生，不要手改） |
