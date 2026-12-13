@@ -28,7 +28,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 // words used in the text timetable
 const W = {
   zh: {
-    summary: '文字版時刻表（全部路線，免 JavaScript）', h2: '白馬巴士時刻表 2026-27（文字版）',
+    summary: '文字版時刻表（全部路線）', h2: '白馬巴士時刻表 2026-27（文字版）',
     intro: '本頁整理白馬谷滑雪接駁巴士，以及長野站 ⇄ 白馬的高速巴士（Alpico 交通、JAMJAM Liner）的時刻、票價與預約方式。上方可依上下車地點、日期查詢直達與轉乘班次。時刻以官方公告為準；這裡是時刻表，不是即時空位資訊。由長野的在地旅遊公司 Travel and Bread 製作。',
     aTitle: '長野 ⇄ 白馬 高速巴士：Alpico 交通 特急巴士',
     aText: (p, e) => '冬季時刻表 ' + p + '（' + e + ' 版）。長野站東口 26 號乘車處（冬季部分班次在 25 號）。直達車（長野站東口 ⇄ 白馬八方巴士總站）免預約；去程長野站 17:10、18:20 發車的班次免預約；其他班次都需預約，最晚在始發站發車 30 分鐘前，在 Highway Bus.com 預約（只能在日本境內連線）。「特定日」：12/12～3/22 的週六、週日、國定假日，以及 12/29～1/3 每天。平日另有八方 6:30 發、開往長野縣廳・長野巴士總站的班次（官方未公布各站時刻）。',
@@ -43,7 +43,7 @@ const W = {
     hvLink: 'Hakuba Valley 官方網站', period: '運行期間 ', free: '，免費。', every: (a, b, n) => a + '～' + b + '，約每 ' + n + ' 分鐘一班。',
   },
   ja: {
-    summary: 'テキスト版時刻表（全路線・JavaScript 不要）', h2: '白馬バス時刻表 2026-27（テキスト版）',
+    summary: 'テキスト版時刻表（全路線）', h2: '白馬バス時刻表 2026-27（テキスト版）',
     intro: '白馬バレーのスキー場シャトルバスと、長野駅 ⇄ 白馬の高速バス（アルピコ交通・JAMJAMライナー）の時刻・運賃・予約方法をまとめています。上の検索で、乗降停留所と日付から直通便と乗換を探せます。時刻は公式発表が優先します。空席情報ではありません。長野の地元旅行会社 Travel and Bread が制作しています。',
     aTitle: '長野 ⇄ 白馬 高速バス：アルピコ交通 特急バス',
     aText: (p, e) => '冬ダイヤ ' + p + '（' + e + ' 版）。長野駅東口 26 番のりば（冬ダイヤの一部便は 25 番）。直通便（長野駅東口 ⇄ 白馬八方バスターミナル）は予約不要。長野駅 17:10・18:20 発の便も予約不要。その他の便は予約制で、始発の発車 30 分前までにハイウェイバスドットコムで予約（日本国内からのみ利用可）。「特定日」：12/12～3/22 の土日祝と 12/29～1/3 の毎日。平日は白馬八方 6:30 発 長野県庁・長野バスターミナル行きもあります（各停留所の時刻は非公表）。',
@@ -58,7 +58,7 @@ const W = {
     hvLink: 'Hakuba Valley 公式サイト', period: '運行期間 ', free: '、無料。', every: (a, b, n) => a + '～' + b + '、約 ' + n + ' 分間隔。',
   },
   en: {
-    summary: 'Text timetable (all lines, no JavaScript needed)', h2: 'Hakuba bus timetable 2026-27 (text version)',
+    summary: 'Text timetable (all lines)', h2: 'Hakuba bus timetable 2026-27 (text version)',
     intro: 'Timetables, fares and booking rules for the Hakuba Valley ski shuttle buses and the Nagano Station ⇄ Hakuba express buses (Alpico Kotsu and JAMJAM Liner). Use the search above to find direct buses and transfers by stop and date. Official timetables take precedence; this is not live seat availability. Made by Travel and Bread, a local travel company in Nagano.',
     aTitle: 'Nagano ⇄ Hakuba express bus: Alpico Kotsu',
     aText: (p, e) => 'Winter timetable ' + p + ' (' + e + ' edition). Nagano Sta. East exit, stand 26 (some winter buses use stand 25). Direct buses (Nagano Sta. East exit ⇄ Hakuba Happo Bus Terminal) need no reservation, nor do the 17:10 and 18:20 buses from Nagano. All other buses need a reservation on Highway Bus.com (only accessible from inside Japan) at least 30 minutes before the bus leaves its first stop. “Specific days”: Sat, Sun and holidays 12/12–3/22, and daily 12/29–1/3. On weekdays a 6:30 bus also runs from Hakuba Happo to Nagano Prefectural Office / Nagano Bus Terminal (stop times not published).',
